@@ -288,3 +288,7 @@ details p {margin:0 0 1rem;padding-left:2rem;color:var(--muted)}
   a {text-decoration:none}summary:after {display:none}
 }
 
+@media (min-width: 960px) {
+  .home .cards:has(> :nth-child(4)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.home .lecture-card h3 { overflow-wrap: anywhere; }
