@@ -2,6 +2,14 @@
 (() => {
   "use strict";
   const root = document.documentElement;
+  const logo = document.querySelector(".brand-logo");
+  if (logo && !document.querySelector('link[rel~="icon"]')) {
+    const icon = document.createElement("link");
+    icon.rel = "icon";
+    icon.type = "image/png";
+    icon.href = logo.src;
+    document.head.append(icon);
+  }
   const ru = root.lang === "ru";
   const key = "cs-course.reader.v1";
   const url = new URL(location.href);
