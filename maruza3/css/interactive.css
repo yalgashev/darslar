@@ -1,0 +1,181 @@
+/* Lecture 3 activities inherit the course theme and the reader's font size. */
+.lecture-lab {
+  min-width: 0;
+  margin: 1.4rem 0;
+  padding: clamp(.85rem, 2.5vw, 1.5rem);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--panel);
+  color: var(--ink);
+  --lab-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+.lecture-lab:empty {display: none}
+.lecture-lab [hidden] {display: none !important}
+.textbook .lecture-lab .lab-heading {margin: 0 0 .55rem; color: var(--accent); font-size: 1.29rem}
+.textbook .lecture-lab p {margin: .45rem 0}
+.lecture-lab .lab-help, .lecture-lab .lab-summary, .lecture-lab .lab-line-note {
+  color: var(--muted);
+  font-size: .94rem;
+  line-height: 1.55;
+}
+.lecture-lab .lab-field {display: grid; gap: .3rem; min-width: 0}
+.lecture-lab .lab-field-label {color: var(--muted); font-size: .89rem; font-weight: 700}
+.lecture-lab > .lab-field, .lecture-lab .lab-pair {margin: .95rem 0 .65rem}
+.lecture-lab input {background: var(--paper); color: var(--ink); width: min(100%, 26rem); min-height: 2.7rem; border: 1px solid var(--line); border-radius: 6px; padding: .42rem .7rem; font: 1rem/1.4 var(--lab-mono)}
+.lecture-lab input[aria-invalid=true] {border-color: var(--negative)}
+.lecture-lab :is(input, button, pre):focus-visible {outline: 2px solid var(--accent); outline-offset: 3px}
+.lecture-lab .lab-button {
+  min-height: 2.4rem;
+  padding: .38rem .8rem;
+  text-align: center;
+  font: 700 .87rem/1.25 "IBM Plex Sans", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.lecture-lab .lab-button:disabled {cursor: default; opacity: .52}
+.lecture-lab .lab-button:hover:not(:disabled) {background: var(--tint)}
+.lecture-lab .lab-presets, .lecture-lab .lab-tabs, .lecture-lab .lab-scene-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .4rem;
+}
+.lecture-lab .lab-presets .lab-button {
+  font-family: var(--lab-mono);
+  font-weight: 400;
+  min-width: 2.25rem;
+  min-height: 2.12rem;
+  padding: .32rem .6rem;
+  overflow-wrap: anywhere;
+}
+.lecture-lab .lab-feedback {
+  display: grid;
+  gap: .15rem;
+  margin-top: .8rem;
+  padding: .62rem .85rem;
+  background: var(--faint);
+  border-left: 3px solid var(--line);
+  border-radius: 4px;
+}
+.lecture-lab .lab-feedback[data-state=valid] {background: var(--success-bg); border-color: var(--positive)}
+.lecture-lab .lab-feedback:is([data-state=invalid],[data-state=keyword],[data-state=reserved]) {background: var(--error-bg); border-color: var(--negative)}
+.lecture-lab .lab-feedback strong {font-size: .94rem}
+.lecture-lab .lab-summary {margin-top: 1rem}
+.lecture-lab .lab-encodings {display: grid; gap: .4rem; margin-top: .4rem}
+.lecture-lab .lab-encoding-row {
+  display: grid;
+  grid-template-columns: max-content minmax(6rem, 1fr) minmax(6rem, 1fr);
+  align-items: center;
+  gap: .7rem;
+  padding: .55rem .7rem;
+  background: var(--faint);
+  border-radius: 6px;
+}
+.lecture-lab .lab-glyph {font-size: 1.18rem; min-width: 2rem; text-align: center}
+.lecture-lab .lab-encoding-row :is(small, code) {display: block}
+.lecture-lab .lab-encoding-row small {color: var(--muted); font-size: .82rem}
+.lecture-lab .lab-encoding-row code {font-size: .91rem; overflow-wrap: anywhere}
+.lecture-lab .lab-tabs {margin: .9rem 0 .65rem}
+.lecture-lab .lab-tabs [aria-selected=true], .lecture-lab [role=switch][aria-checked=true] {
+  color: var(--accent);
+  background: var(--tint);
+  border-color: var(--accent);
+}
+.lecture-lab [role=tabpanel] {display: flex; flex-wrap: wrap; gap: .65rem}
+.lecture-lab .lab-pane {
+  flex: 1 1 15rem;
+  min-width: 0;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: .55rem;
+}
+.textbook .lecture-lab .lab-pane h4 {font-size: 1rem; margin: .1rem .3rem .4rem}
+.lecture-lab .lab-lines {display: grid; gap: 2px}
+.lecture-lab .lab-lines .lab-button {
+  display: flex;
+  align-items: baseline;
+  gap: .55rem;
+  padding: .45rem;
+  text-align: left;
+  background: var(--paper);
+  border-color: transparent;
+  border-left-width: 3px;
+  font-weight: 400;
+}
+.lecture-lab .lab-lines .lab-button[aria-pressed=true] {background: var(--tint); border-left-color: var(--accent)}
+.lecture-lab .lab-lines code {font-size: .91rem; color: var(--ink); overflow-wrap: anywhere}
+.lecture-lab .lab-line-number {min-width: 1ch; font: .8rem var(--lab-mono); color: var(--muted)}
+.lecture-lab .lab-line-note {padding: .55rem .3rem .12rem}
+.lecture-lab .lab-pair, .lecture-lab .lab-quotients {display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12.3rem), 1fr)); gap: .6rem}
+.lecture-lab .lab-quotient {min-width: 0; background: var(--tint); padding: .7rem .8rem; border-radius: 6px}
+.lecture-lab .lab-quotient code {display: block; font-size: .86rem; overflow-wrap: anywhere}
+.lecture-lab .lab-quotient strong {display: block; color: var(--accent); font: 700 1.25rem/1.5 "IBM Plex Sans", sans-serif; overflow-wrap: anywhere}
+.lecture-lab .lab-error {color: var(--negative); background: var(--error-bg); padding: .65rem .8rem; border-radius: 5px}
+.lecture-lab [role=switch] {margin: .6rem 0}
+.lecture-lab [role=switch]::before {
+  content: "";
+  display: inline-block;
+  width: 1.75rem;
+  height: 1rem;
+  margin-right: .45rem;
+  vertical-align: -.16rem;
+  border: 1px solid var(--muted);
+  border-radius: 2rem;
+  background: radial-gradient(circle at .46rem 50%, var(--muted) .29rem, transparent .31rem);
+}
+.lecture-lab [role=switch][aria-checked=true]::before {background: radial-gradient(circle at 1.18rem 50%, var(--accent) .29rem, transparent .31rem)}
+.lecture-lab .lab-listing {padding: .7rem 0; background: #182c26; color: #f0f3e6; border-radius: 6px; line-height: 1.55; font-size: .9rem; scrollbar-width: thin}
+.lecture-lab .lab-listing code {display: block; min-width: max-content; white-space: normal}
+.lecture-lab .lab-source-line {display: block; min-height: 1.55em; white-space: pre; padding-inline: .8rem; border-left: 3px solid transparent}
+.lecture-lab .lab-source-line[data-improvement=true] {background: #244437; border-left-color: #dcb478}
+.lecture-lab .lab-drawing {display: block; width: min(100%, 39rem); height: auto; margin: .3rem auto; overflow: visible}
+.lecture-lab .lab-svg-cell {fill: var(--faint); stroke: var(--line); stroke-width: 2}
+.lecture-lab .lab-svg-current, .lecture-lab .lab-svg-fixed {fill: var(--tint); stroke: var(--accent)}
+.lecture-lab .lab-svg-cell, .lecture-lab .lab-arrow {stroke-linejoin: round}
+.lecture-lab .lab-drawing text {font-family: "IBM Plex Sans", sans-serif; fill: var(--ink)}
+.lecture-lab .lab-drawing .lab-svg-type, .lecture-lab .lab-drawing .lab-svg-binary, .lecture-lab .lab-drawing .lab-svg-digit {font-family: var(--lab-mono)}
+.lecture-lab .lab-svg-type, .lecture-lab .lab-svg-label {font-size: 19px}
+.lecture-lab .lab-svg-binary {font-size: 24px}
+.lecture-lab .lab-svg-value {font-size: 35px; font-weight: 700; font-variant-numeric: tabular-nums}
+.lecture-lab .lab-arrow {stroke: var(--muted); stroke-width: 2.6; fill: none; stroke-linecap: round}
+.lecture-lab .lab-arrow-active, .lecture-lab .lab-lock {stroke: var(--accent)}
+.lecture-lab .lab-lock {fill: none; stroke-width: 3}
+.lecture-lab .lab-lock-body {fill: var(--accent)}
+.lecture-lab .lab-lock-denied .lab-lock {stroke: var(--negative)}
+.lecture-lab .lab-lock-denied .lab-lock-body {fill: var(--negative)}
+.lecture-lab .lab-drawing .lab-svg-attempt, .lecture-lab .lab-drawing .lab-fraction {fill: var(--negative); font-size: 23px; font-weight: 700}
+.lecture-lab .lab-stop {fill: none; stroke: var(--negative); stroke-width: 3; stroke-linecap: round}
+.lecture-lab .lab-odo-body {fill: var(--tint); stroke: var(--accent); stroke-width: 2}
+.lecture-lab .lab-odo-window {fill: var(--panel); stroke: var(--line); stroke-width: 1.5}
+.lecture-lab .lab-drawing .lab-svg-digit {font-size: 49px; fill: var(--accent)}
+.lecture-lab .lab-svg-range {font-size: 19px; letter-spacing: .035em}
+.lecture-lab .lab-digit-roll {transform: translateY(-58px)}
+.lecture-lab .lab-scene-controls {margin-top: .75rem}
+.lecture-lab .lab-progress {margin-inline-start: auto; font-size: .86rem; color: var(--muted); white-space: nowrap}
+.lecture-lab .lab-scene-note {display: grid; gap: .35rem; padding: .7rem .85rem; background: var(--faint); border-radius: 6px}
+.lecture-lab .lab-scene-note code {font-size: .94rem; font-weight: 400; color: var(--accent); overflow-wrap: anywhere}
+.lecture-lab .lab-scene-note span {font-size: .95rem}
+@media (max-width: 500px) {
+  .lecture .chapter-hero h1, .lecture .textbook :is(h2, h3, h4) {hyphens: auto; overflow-wrap: anywhere}
+  .lecture-lab .lab-encoding-row {grid-template-columns: minmax(0, auto) minmax(0, 1fr); gap: .15rem .55rem}
+  .lecture-lab .lab-glyph {grid-row: span 2; max-width: 4.5rem; overflow-wrap: anywhere}
+  .lecture-lab .lab-progress {margin: 0 .15rem}
+  .lecture-lab .lab-drawing {width: 100%}
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lecture-lab .lab-assign-enter {animation: l3-assign-enter .65s ease-out}
+  .lecture-lab .lab-value-enter {animation: l3-value-enter .48s ease-out}
+  .lecture-lab .lab-blocked {animation: l3-blocked .6s ease-out}
+  .lecture-lab .lab-digit-roll {animation: l3-digit-roll .48s cubic-bezier(.25,.8,.28,1)}
+  .lecture-lab .lab-fraction-fall {animation: l3-fraction-fall .55s ease-out}
+}
+@keyframes l3-assign-enter {0% {opacity: .2; transform: translate(-85px, -91px)} 55% {opacity: 1; transform: translate(-63px, -13px)} 100% {transform: translate(0, 0)}}
+@keyframes l3-value-enter {from {opacity: .15; transform: translateY(-20px)} to {opacity: 1; transform: translateY(0)}}
+@keyframes l3-blocked {0% {opacity: .3; transform: translateY(-14px)} 55% {opacity: 1; transform: translateY(5px)} 100% {transform: translateY(0)}}
+@keyframes l3-digit-roll {from {transform: translateY(0)} to {transform: translateY(-58px)}}
+@keyframes l3-fraction-fall {from {opacity: .25; transform: translateY(-31px)} to {opacity: 1; transform: translateY(0)}}
+@media print {
+  .lecture-lab {display: none !important}
+}
