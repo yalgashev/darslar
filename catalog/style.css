@@ -1,0 +1,65 @@
+/* The university catalog shares the reading controls, fonts and theme of the courses. */
+.catalog-main { max-width: 1184px; }
+.catalog-hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  display: flex; align-items: center; min-height: clamp(13rem,22vw,17rem);
+  padding: clamp(1.5rem,4.8vw,4rem);
+  border-radius: 14px; background: linear-gradient(110deg,#183d32 15%,#204939 75%,#2d5841);
+  color: #f6f6e9;
+}
+.catalog-heading { position: relative; z-index: 1; }
+.catalog-heading h1 { max-width: 17ch; margin: 0; font-size: clamp(2.45rem,5vw,4.1rem); line-height: 1.05; letter-spacing: -.047em; }
+.catalog-heading p { margin: .9rem 0 0; color: #d7e7d3; font-size: 1.04rem; font-weight: 500; }
+.shelf { position: absolute; display: flex; align-items: end; gap: 8px; right: 4.5%; bottom: 13%; height: 74%; width: 31%;
+  padding: 0 4% 8px 3%; border-bottom: 2px solid #80a68e; transform: skewY(-4deg); pointer-events: none; }
+.shelf i { position: relative; width: 17%; height: 86%; border: 1.5px solid #8caf93; border-radius: 4px 4px 1px 1px; background: #285344; }
+.shelf i::before,.shelf i::after { content:""; position:absolute; left:10%; right:10%; height:9%; border-block:1px solid #a5b995; }
+.shelf i::before { top:8%; }.shelf i::after { bottom:8%; }
+.shelf i:nth-child(2) { height:70%; background:#365c4b; }
+.shelf i:nth-child(3) { height:93%; border-color:#ccac6c; background:#315344; }
+.shelf i:nth-child(3)::before,.shelf i:nth-child(3)::after { border-color:#ccac6c; }
+.shelf i:nth-child(4) { height:81%; }.shelf i:nth-child(5) { height:66%; }
+.shelf i:last-child { height:72%; transform-origin:bottom left; transform:rotate(-12deg) translateX(60%); }
+.subjects { list-style:none; display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,24rem),1fr)); gap:1.2rem; padding:0; margin:1.5rem 0 0; }
+.subjects>li { min-width:0; display:flex; }
+.subject {
+  --subject-accent:var(--accent); --subject-fill:var(--tint); --subject-edge:#739782;
+  position:relative; width:100%; display:flex; flex-direction:column;
+  background:var(--panel); border:1px solid var(--line); border-top:3px solid var(--subject-edge);
+  border-radius:12px; padding:clamp(1.25rem,2.5vw,2.1rem);
+}
+.subject-cluster { --subject-accent:#305c73; --subject-fill:#e5eff3; --subject-edge:#7094a5; }
+[data-theme=dark] .subject-cluster { --subject-accent:#a8d0e2; --subject-fill:#263e47; }
+.subject-meta { display:flex; align-items:center; justify-content:space-between; gap:1rem; margin-bottom:1.3rem; color:var(--muted); font-size:.9rem; }
+.subject-icon { display:grid; place-items:center; width:3.2rem; height:3.2rem; color:var(--subject-accent); background:var(--subject-fill); border-radius:.63rem; }
+.subject-icon svg { width:2rem; height:2rem; }
+.subject h2 { color:var(--ink); font-size:clamp(1.45rem,2.3vw,2.15rem); line-height:1.13; letter-spacing:-.028em; margin:0 0 .65rem; overflow-wrap:anywhere; }
+.subject-description { color:var(--muted); margin:0; line-height:1.5; max-width:54ch; }
+.subject-bottom { margin-top:auto; padding-top:1.5rem; }
+.subject-stats { display:flex; flex-wrap:wrap; align-items:baseline; gap:.2rem .9rem; color:var(--muted); font-size:.9rem; margin:0 0 1rem; }
+.subject-stats span+span { border-left:1px solid var(--line); padding-left:.9rem; }
+.subject-link { display:inline-flex; padding:.52rem .85rem; border:1px solid var(--line); border-radius:6px; background:var(--subject-fill);
+  color:var(--subject-accent); text-decoration:none; font-weight:600; line-height:1.4; }
+.subject-link::after { content:""; position:absolute; inset:0; border-radius:12px; }
+.subject:focus-within,.subject:hover { border-color:var(--subject-edge); }
+.subject-link:focus-visible { outline:2px solid var(--subject-accent); }
+.subject-link:hover span { text-decoration:underline; }
+@media(max-width:760px) {
+  .catalog-hero {min-height:12rem;}
+  .catalog-heading {max-width:65%;}
+  .shelf {right:6%; width:27%; height:53%; padding-inline:0 2%; gap:4px;}
+}
+@media(max-width:480px) {
+  .catalog-heading {max-width:100%;}
+  .shelf {display:none;}
+  .catalog-hero {min-height:10rem;}
+  .subjects {gap:1rem; margin-top:1rem;}
+  .subject-meta {margin-bottom:1rem;}
+}
+@media print {
+  .catalog-hero {display:block; min-height:0; background:none; padding:0; color:#111;}
+  .catalog-heading p {color:#333;}
+  .shelf {display:none;}
+  .subjects {display:block;}
+  .subject {margin-top:1rem; break-inside:avoid;}
+}

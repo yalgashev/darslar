@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="$lang">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#193f34">
+  <title>$catalog · $university</title>
+  <link rel="icon" type="image/png" href="assets/samdu-logo.png">
+  <link rel="alternate" hreflang="uz" href="index.html">
+  <link rel="alternate" hreflang="ru" href="index_ru.html">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="catalog/style.css">
+  <script defer src="js/main.js"></script>
+</head>
+<body class="catalog">
+  <a class="skip" href="#main">$skip</a>
+  <div class="read-progress" aria-hidden="true"></div>
+  <header class="top"><div class="top-in">
+    <a class="brand" href="$home"><img class="brand-logo" src="assets/samdu-logo.png" width="48" height="48" alt=""><span>$university</span></a>
+    <div class="right"><div class="controls">
+      <div class="font-tools" role="group" aria-label="$size">
+        <button type="button" data-size="-2" title="$smaller" aria-label="$smaller">A−</button>
+        <button type="button" data-size="0" title="$normal" aria-label="$normal">A</button>
+        <button type="button" data-size="2" title="$larger" aria-label="$larger">A+</button>
+      </div>
+      <button type="button" class="theme" aria-pressed="false" aria-label="$dark" title="$dark">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 14A8 8 0 0 1 10 4a8.5 8.5 0 1 0 10 10Z"/></svg>
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>
+      </button>
+      <nav class="langs" aria-label="$language">$languages</nav>
+    </div></div>
+  </div></header>
+  <main id="main" class="wrap catalog-main">
+    <header class="catalog-hero">
+      <div class="catalog-heading"><h1>$catalog</h1><p>$counts</p></div>
+      <div class="shelf" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </header>
+    <ul class="subjects" aria-label="$catalog">
+$cards
+    </ul>
+  </main>
+  <button type="button" class="to-top" aria-label="$top" title="$top" hidden>↑</button>
+</body>
+</html>

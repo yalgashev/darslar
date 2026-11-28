@@ -1,0 +1,40 @@
+.chapter-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(130px,24%);gap:1.5rem;align-items:center}
+.chapter-hero h1{line-height:1.08;letter-spacing:-.04em}
+.chapter-hero .hero-graphic{width:100%;max-height:150px}
+.chapter-hero .eyebrow{color:#deebda}
+.chapter-hero .chapter-jump{margin-top:.65rem}
+.toc nav a:not(.nav-test){overflow-wrap:anywhere}
+.textbook .standfirst{font-size:1.1rem}
+.textbook .refs-inline{font-size:.82rem;color:var(--muted)}
+.refs-inline a{font-variant-numeric:tabular-nums}
+.textbook .lab-box{padding:clamp(.9rem,3vw,1.6rem);border:1px solid var(--line);border-radius:12px;background:var(--panel);margin:1.45rem 0}
+.lab-box h3{margin:0 0 .6rem}.lab-box .lab-prompt{margin-bottom:1rem}
+.control-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.9rem;margin:.8rem 0}
+.control-grid label,.lab-box select{display:block;width:100%}
+.control-grid label{font-weight:600}
+.lab-box select{margin-top:.28rem;padding:.58rem .7rem;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:.4rem;font:inherit}
+.lab-box select:focus-visible,input:focus-visible{outline:3px solid #ad7933;outline-offset:2px}
+.lab-box input[type=range]{width:100%;accent-color:var(--accent);display:block;min-height:35px}
+.lab-numbers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:1rem 0}
+.lab-numbers div{padding:.65rem;background:var(--faint);border-radius:.45rem}
+.lab-numbers dt{color:var(--muted);font-size:.85rem}.lab-numbers dd{font-family:'IBM Plex Mono',monospace;font-size:1.1rem;font-weight:600;margin:.15rem 0 0}
+.lab-status{padding:.65rem .9rem;border-left:3px solid var(--accent);background:var(--tint)}
+.lab-box .lab-desc{font-size:.9rem;color:var(--muted)}
+.node-list{display:flex;gap:.45rem;margin:.8rem 0;flex-wrap:wrap}
+.node-list span{display:inline-grid;place-items:center;min-height:2.4rem;padding:.2rem .63rem;border:1px solid var(--accent);color:var(--accent);border-radius:4px;font-weight:600}
+.lab-actions button{font:inherit;min-height:2.4rem}
+.figure-notes li,.source-list li{margin:.3rem 0}.figure-notes{font-size:.94rem}
+figure a img{display:block}figure a:focus-visible{display:block}
+.source-list{padding-left:1.65rem}.source-list li{margin:.72rem 0}
+.quiz-question{min-width:0;margin:1.25rem 0;padding:1rem 1.15rem 1.05rem;border-radius:.65rem;border:1px solid var(--line);background:var(--panel)}
+.quiz-question legend{padding:0 .35rem;font-weight:700;max-width:100%}
+.quiz-question label{cursor:pointer;display:flex;align-items:baseline;gap:.55rem;padding:.48rem .35rem}
+.quiz-question input{accent-color:var(--accent);flex:none}
+.is-correct{border-color:var(--positive)}.is-wrong,.is-missing{border-color:var(--negative)}.quiz-question .feedback{background:var(--tint);padding:.6rem .8rem}
+.quiz-question.is-wrong .feedback,.quiz-question.is-missing .feedback{background:var(--error-bg)}
+#quiz-result:not(:empty){padding:.65rem .8rem;background:var(--tint);font-weight:700;border-radius:.4rem;margin-bottom:1rem}
+details > :last-child:not(summary){margin-bottom:1rem}
+@media(max-width:760px){.chapter-hero{grid-template-columns:minmax(0,1fr) 20%;gap:.5rem}.chapter-hero h1{font-size:clamp(1.75rem,6.25vw,2.4rem)}.lab-actions button{flex-grow:1}.quiz-question{padding:.65rem}.textbook h2{overflow-wrap:anywhere}}
+@media(max-width:540px){.chapter-hero{display:block}.hero-graphic{display:none}.control-grid{grid-template-columns:1fr}.lab-numbers dt{font-size:.8rem}.lab-numbers div{padding:.45rem}.brand span{font-size:.97rem}.top-in .brand{flex-basis:auto}.top-in .right{margin-left:auto}.top-in{row-gap:.45rem}.top-in .home-link{display:none}.toc-toggle span{display:block;font-size:.82rem}.toc-toggle{gap:.2rem}.lab-box .lab-status{margin:.5rem 0}}
+@media (prefers-reduced-motion:no-preference){.node-list span{animation:appear .26s ease-out}@keyframes appear{from{opacity:.45;transform:translateY(3px)}to{opacity:1;transform:translateY(0)}}}
+@media print{.hero-graphic,.lab-box,.refs-inline{display:none}.chapter-hero{display:block}}

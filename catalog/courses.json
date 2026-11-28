@@ -1,0 +1,26 @@
+[
+  {
+    "slug": "dasturlash-1",
+    "icon": "terminal",
+    "lectures": 15,
+    "questions": 225,
+    "editions": {"uz": "dasturlash-1/index.html", "ru": "dasturlash-1/index_ru.html"},
+    "title": {"uz": "Dasturlaş I", "ru": "Программирование I"},
+    "summary": {
+      "uz": "C++ da algoritm tuziş, funksiyalar va massivlar bilan işlaş, dasturni sinaş.",
+      "ru": "Алгоритмы на C++, функции, массивы и проверка программ."
+    }
+  },
+  {
+    "slug": "cloud-native",
+    "icon": "cluster",
+    "lectures": 21,
+    "questions": 315,
+    "editions": {"uz": "cloud-native/index.html"},
+    "title": {"uz": "Cloud-native tizimlar va konteyner orkestratsiyasi", "ru": "Cloud-native системы и оркестрация контейнеров"},
+    "summary": {
+      "uz": "Konteyner obrazini yaratiş, Kubernetes klasterida ilovani joylaştiriş va uning holatini kuzatiş.",
+      "ru": "Сборка контейнерных образов, развёртывание приложений в Kubernetes и наблюдение за их состоянием."
+    }
+  }
+]
