@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 245" width="800" height="245" role="img" aria-labelledby="title">
+  <title id="title">Обновляется только reading.</title>
+  <rect width="800" height="245" fill="#fff"/>
+  <defs><marker id="end" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#242424"/></marker></defs>
+  <g font-family="Arial, sans-serif" fill="#161616" text-anchor="middle">
+    <text x="152" y="34" font-size="22" font-weight="bold">После первого ввода</text>
+    <text x="648" y="34" font-size="22" font-weight="bold">После второго ввода</text>
+    <g stroke="#242424" fill="#fafafa" stroke-width="2">
+      <rect x="22" y="53" width="260" height="104" rx="4"/><rect x="518" y="53" width="260" height="104" rx="4"/>
+      <path d="M22 105 H282 M518 105 H778"/>
+    </g>
+    <g font-family="Consolas, monospace" font-size="24">
+      <text x="152" y="87">channel = 'B'</text><text x="152" y="140">reading = -3.75</text>
+      <text x="648" y="87">channel = 'B'</text><text x="648" y="140" font-weight="bold">reading = 0.5</text>
+    </g>
+    <text x="400" y="77" font-size="18">Второй ввод</text>
+    <text x="400" y="102" font-family="Consolas, monospace" font-size="21" font-weight="bold">0.5</text>
+    <path d="M301 119 H494" stroke="#242424" stroke-width="2.5" marker-end="url(#end)"/>
+    <text x="400" y="212" font-size="22">Обновляется только reading.</text>
+  </g>
+</svg>
+

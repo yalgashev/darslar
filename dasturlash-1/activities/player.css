@@ -1,0 +1,206 @@
+.lesson-activity {
+  scroll-margin-top: 1rem;
+}
+
+.lesson-activity .activity-intro {
+  margin-bottom: 1rem;
+}
+
+.activity-panel {
+  background: var(--panel, #fff);
+  color: var(--ink, #1e3029);
+  border: 1px solid var(--line, #d5ded5);
+  border-radius: .8rem;
+  min-width: 0;
+}
+
+.activity-form,
+.activity-trace {
+  padding: clamp(1rem, 3vw, 1.55rem);
+}
+
+.activity-form {
+  display: grid;
+  gap: .6rem;
+  min-width: 0;
+}
+
+.activity-preset {
+  display: flex;
+  gap: .65rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: .38rem;
+}
+
+.activity-preset-label {
+  color: var(--muted, #57685f);
+}
+
+.activity-select,
+.activity-input,
+.activity-button {
+  box-sizing: border-box;
+  font: inherit;
+  border: 1px solid var(--line, #d5ded5);
+  border-radius: .38rem;
+  color: var(--ink, #1e3029);
+  background: var(--panel, #fff);
+}
+
+.activity-select {
+  min-height: 2.75rem;
+  max-width: 100%;
+  padding: .4rem .6rem;
+}
+
+.activity-label {
+  font-weight: 700;
+}
+
+.activity-input,
+.activity-value {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  line-height: 1.55;
+  tab-size: 4;
+}
+
+.activity-input {
+  display: block;
+  width: 100%;
+  min-height: 5.5rem;
+  padding: .65rem .8rem;
+  resize: vertical;
+  background: var(--paper, #f6f7f2);
+}
+
+.activity-button {
+  min-height: 2.75rem;
+  padding: .48rem .95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.activity-form > .activity-button {
+  justify-self: start;
+  margin-top: .15rem;
+}
+
+.activity-button:not(:disabled):hover {
+  border-color: var(--accent, #225c45);
+  background: var(--tint, #e7f0e6);
+}
+
+.activity-button.activity-primary {
+  color: var(--panel, #fff);
+  border-color: var(--accent, #225c45);
+  background: var(--accent, #225c45);
+}
+
+.activity-button.activity-primary:hover {
+  color: var(--accent, #225c45);
+}
+
+.activity-button:disabled {
+  cursor: default;
+  opacity: .48;
+}
+
+.activity-trace {
+  border-top: 1px solid var(--line, #d5ded5);
+}
+
+.activity-step {
+  border-radius: .25rem;
+  scroll-margin-block: 6rem 1rem;
+}
+
+.lesson-activity .activity-counter {
+  color: var(--accent, #225c45);
+  font-weight: 700;
+  margin: 0;
+}
+
+.activity-track {
+  margin: .4rem 0 1rem;
+  height: .28rem;
+  background: var(--faint, #eff2ec);
+  overflow: hidden;
+  border-radius: 1rem;
+}
+
+.activity-fill {
+  height: 100%;
+  background: var(--accent, #225c45);
+}
+
+.lesson-activity .activity-step-title {
+  margin: 0 0 .55rem;
+  color: var(--ink, #1e3029);
+  font-size: 1.17rem;
+}
+
+.activity-value {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: .75rem .85rem;
+  border-inline-start: .2rem solid var(--accent, #225c45);
+  background: var(--tint, #e7f0e6);
+}
+
+.activity-actions {
+  display: flex;
+  gap: .6rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.activity-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.lesson-activity .activity-error {
+  margin: 0;
+  color: var(--negative, #942e2e);
+  font-weight: 700;
+}
+
+.activity-input[aria-invalid=true] {
+  border-color: var(--negative, #942e2e);
+}
+
+.lesson-activity :is(button, select, textarea, [tabindex]):focus-visible {
+  outline: 3px solid var(--accent, #225c45);
+  outline-offset: 3px;
+}
+
+.lesson-activity [hidden] {
+  display: none !important;
+}
+
+@media (max-width: 34rem) {
+  .activity-select {
+    width: 100%;
+  }
+
+  .activity-actions > button {
+    flex: 1 1 8rem;
+  }
+}
+
+@media print {
+  .activity-preset,
+  .activity-form > button,
+  .activity-actions {
+    display: none;
+  }
+
+  .activity-input {
+    resize: none;
+  }
+}

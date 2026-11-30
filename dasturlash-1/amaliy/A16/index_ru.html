@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Практическая работа A16. Примеры обработки символов и строк, поиска и замены в тексте</title><link rel="stylesheet" href="../../../css/style.css"><link rel="stylesheet" href="../../../dasturlash-1/amaliy/practice.css"><script defer src="../../../js/main.js"></script></head>
+<body><a class="skip" href="#main">К содержанию</a><div class="read-progress" aria-hidden="true"></div><header class="top"><div class="top-in"><a class="brand" href="../../../index_ru.html"><img class="brand-logo" src="../../../assets/samdu-logo.png" width="48" height="48" alt=""><span>Самаркандский государственный университет</span></a><a class="home-link" href="../index_ru.html">← Все практические работы</a><div class="right"><button class="toc-toggle" data-toc-toggle aria-controls="contents" aria-expanded="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m3-12h5m-5 4h5m-5 4h3"/></svg><span>Содержание</span></button><div class="controls"><div class="font-tools" role="group" aria-label="Размер текста">
+<button data-size="-2" title="Уменьшить текст">A−</button><button data-size="0" title="Обычный размер">A</button><button data-size="2" title="Увеличить текст">A+</button></div>
+<button class="theme" aria-pressed="false" aria-label="Тёмная тема" title="Тёмная тема"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14A8 8 0 0110 4a8.5 8.5 0 1010 10z"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<div class="langs" aria-label="Язык"><a lang="uz" hreflang="uz" href="index.html" >UZ</a><a lang="ru" hreflang="ru" href="index_ru.html" aria-current="page">RU</a></div></div></div></div></header>
+<main id="main" class="wrap practice-main"><div class="chapter-hero practical-cover"><p class="eyebrow">Практическая работа A16</p><h1>Примеры обработки символов и строк, поиска и замены в тексте</h1><div class="resource-actions"><a download href="A16.uz-ru.docx">Скачать Word</a><a href="../../../maruza12/index_ru.html#interactive-lab">Интерактивное задание лекции 12</a></div></div><div class="reading-layout"><aside id="contents" class="toc"><div class="toc-head"><b>Содержание</b><button data-toc-close aria-label="Закрыть">×</button></div><nav aria-label="Содержание"><a href="#plan" data-spy="plan">План работы</a><a href="#section-1" data-spy="section-1">1. Цель работы и ожидаемые результаты</a><a href="#section-2" data-spy="section-2">2. Краткие теоретические сведения</a><a href="#section-3" data-spy="section-3">3. Разбор типовых задач</a><a href="#section-4" data-spy="section-4">4. Учебные упражнения</a><a href="#section-5" data-spy="section-5">5. Практический кейс</a><a href="#section-6" data-spy="section-6">6. Задания для самостоятельной работы</a><a href="#section-7" data-spy="section-7">7. Проверка решений и типичные ошибки</a><a href="#section-8" data-spy="section-8">8. Контрольные вопросы и самопроверка</a><a href="#section-9" data-spy="section-9">9. Требования к результатам работы и критерии оценивания</a><a href="#section-10" data-spy="section-10">10. Ответы и указания для самопроверки</a><a href="#references" data-spy="references">Список использованной литературы</a></nav></aside><div class="scrim" hidden></div><article class="textbook practical-text">
+<p>Где в строке <code>aaaa</code> встречается <code>aa</code>? Начальные индексы — 0, 1 и 2. Если каждый символ можно заменить только один раз, останутся два совпадения. Ответ зависит от правила поиска.</p>
+<section id="plan"><h2>План работы</h2>
+<ol>
+<li>Прочитать строку с пробелами и определить индексы.</li>
+<li>Найти подстроки и собрать из результата новый текст.</li>
+<li>Проверить пересечения, пустой результат и повторяющиеся символы.</li>
+</ol>
+</section><section id="section-1"><h2>1. Цель работы и ожидаемые результаты</h2>
+<p>Примените индексы из A12 и поиск из A14, чтобы найти и изменить часть последовательности символов. <a href="#ref-1">[1]</a></p>
+<ul>
+<li>различаете отдельный <code>char</code> и подстроку <code>std::string</code>;</li>
+<li>строите результат, последовательно продвигаясь по исходной строке;</li>
+<li>проверяете отсутствие совпадения, слишком длинный образец и пустую замену.</li>
+</ul>
+</section><section id="section-2"><h2>2. Краткие теоретические сведения</h2>
+<p><code>std::getline(std::cin, text)</code> считывает строку вместе с пробелами и отбрасывает завершающий перевод строки. <code>text.size()</code> возвращает число единиц хранения. В этой работе используются печатные символы ASCII, поэтому один байт соответствует одному символу, индексы начинаются с нуля. В § 3.3 пособия Назирова и соавторов при удалении символа позиции чтения и записи изменяются раздельно. Тот же принцип применим при сборке новой строки. <a href="#ref-2">[2]</a></p>
+<p><code>text.find(pattern, cursor)</code> находит первый индекс образца начиная с <code>cursor</code>. При отсутствии совпадения возвращается <code>std::string::npos</code>. Проверьте его до арифметики с позицией. Перенесите фрагмент до совпадения, затем текст замены. Следующий поиск начинайте в <strong>исходной</strong> строке с <code>pos + pattern.size()</code>. Непустой образец гарантирует продвижение. <a href="#ref-3">[3]</a></p>
+<p>На рисунке 1 позиция <code>cursor</code> относится к исходному тексту. Результат накапливается отдельно.</p>
+<p><img src="figures/scan.ru.svg" alt="Пошаговая замена двух непересекающихся совпадений." /></p>
+<p><em>Рисунок 1. Пошаговая замена двух непересекающихся совпадений.</em></p>
+</section><section id="section-3"><h2>3. Разбор типовых задач</h2>
+<h3 id="section-4">3.1. Подсчёт замен при обработке строки</h3>
+<p>Даны три строки: текст <code>T</code> (0–200 символов), непустой образец <code>P</code> (1–20 символов) и замена <code>R</code> (0–20 символов). Регистр важен. Замените все непересекающиеся вхождения <code>P</code> слева направо на <code>R</code>. Выведите число замен, затем результирующий текст отдельной строкой. Вторую строку выведите и при пустом результате.</p>
+<p>Участок от <code>cursor</code> до <code>pos</code> копируется без изменений. После последнего совпадения остаётся перенести хвост от <code>cursor</code> до конца.</p>
+<p><strong>Полная программа на C++17.</strong> <a href="examples/replace_text.cpp">Исходный файл</a></p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+int main() {
+    std::string text, pattern, replacement;
+    std::getline(std::cin, text);
+    std::getline(std::cin, pattern);
+    std::getline(std::cin, replacement);
+    if (pattern.empty()) return 1;
+
+    std::string result;
+    std::size_t cursor = 0;
+    int count = 0;
+    while (true) {
+        std::size_t pos = text.find(pattern, cursor);
+        if (pos == std::string::npos) break;
+        result.append(text, cursor, pos - cursor);
+        result += replacement;
+        cursor = pos + pattern.size();
+        ++count;
+    }
+    result.append(text, cursor, std::string::npos);
+    std::cout &lt;&lt; count &lt;&lt; '\n' &lt;&lt; result &lt;&lt; '\n';
+}
+</code></pre>
+<p><strong>Ввод</strong></p>
+<pre><code class="language-text">aaaaa
+aa
+X
+</code></pre>
+<p><strong>Ожидаемый вывод</strong></p>
+<pre><code class="language-text">2
+XXa
+</code></pre>
+<p>После пар на индексах 0 и 2 остаётся <code>a</code> на индексе 4. Вставленные <code>X</code> в поиске не участвуют.</p>
+</section><section id="section-4"><h2>4. Учебные упражнения</h2>
+<p><strong>4.1.</strong> Найдите <code>ana</code> в <code>banana</code> сначала с пересечениями, затем без них. Выпишите начальные индексы.</p>
+<p><strong>4.2.</strong> Пусть <code>P = a</code>, <code>R = aa</code>. Что произойдёт, если каждый раз искать в изменённой строке с нуля?</p>
+<p><strong>4.3.</strong> Прочитайте <code>A B</code> сначала через <code>&gt;&gt;</code>, затем в отдельном запуске через <code>getline</code>. Сколько символов сохранено?</p>
+</section><section id="section-5"><h2>5. Практический кейс</h2>
+<p><strong>Подготовка объявления о ярмарке.</strong> Редактор подставляет в объявление значения зала и ряда вместо <code>#H#</code> и <code>#R#</code>. Прочитайте три строки: объявление из 0–200 символов, значение зала и значение ряда длиной 0–20 каждое. Символы печатные ASCII. Метки регистрозависимы. Пройдите исходный текст слева направо один раз, не раскрывая метки внутри подстановки. Сохраните остальные символы, включая пробелы.</p>
+<p>На первой строке напечатайте числа подстановок <code>#H#</code> и <code>#R#</code> в этом порядке, на второй — объявление. Условия приёмки включают порядок, количество совпадений в исходнике и сохранение каждого пробела. Дополнение: выведите длину готового объявления в третьей строке.</p>
+<p><em>Таблица 1. Проверки для кейса. ↵ обозначает переход на новую строку, ∅ — пустую строку.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Ввод</th>
+<th>Ожидаемый вывод</th>
+<th>Что проверяется</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#H#/#R#/#H#</code> ↵ <code>B</code> ↵ <code>12</code></td>
+<td><code>2 1</code> ↵ <code>B/12/B</code></td>
+<td>Повтор и порядок</td>
+</tr>
+<tr>
+<td><code>No labels</code> ↵ <code>A</code> ↵ <code>2</code></td>
+<td><code>0 0</code> ↵ <code>No labels</code></td>
+<td>Без меток</td>
+</tr>
+<tr>
+<td><code>#H##R#</code> ↵ <code>#R#</code> ↵ <code>Z</code></td>
+<td><code>1 1</code> ↵ <code>#R#Z</code></td>
+<td>Метка в подстановке</td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-6"><h2>6. Задания для самостоятельной работы</h2>
+<p>Первая строка — <code>T</code> (0–200 печатных ASCII-символов). Если указан <code>P</code>, вторая строка содержит непустой образец (1–20 символов). Если требуется <code>R</code>, третья строка — замена (0–20 символов). Индексация с нуля, регистр важен, поиск идёт слева направо. Если не указано иное, совпадения не пересекаются. Для отсутствующего индекса печатайте <code>-1</code>, для нулевого количества — <code>0</code>. Вход соответствует условиям.</p>
+<p>Выполните один назначенный вариант. К образцу добавьте граничную проверку и собственный тест. Для каждого заранее запишите ожидаемый вывод.</p>
+<p><em>Таблица 2. Индивидуальные варианты. ↵ обозначает переход на новую строку, ∅ — пустую строку.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>№ и задание</th>
+<th>Пример ввода</th>
+<th>Ожидаемый вывод</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. <code>T, P</code>. Для надписи на панели выведите первый индекс <code>P</code>, затем число вхождений отдельной строкой.</td>
+<td><code>ABABAX</code> ↵ <code>ABA</code></td>
+<td><code>0</code> ↵ <code>1</code></td>
+</tr>
+<tr>
+<td>2. <code>T, P</code>. Выведите начальный индекс последнего из непересекающихся совпадений, найденных слева, затем их количество.</td>
+<td><code>aaaaa</code> ↵ <code>aa</code></td>
+<td><code>2</code> ↵ <code>2</code></td>
+</tr>
+<tr>
+<td>3. <code>T, P</code>. Посчитайте вхождения с разрешённым пересечением.</td>
+<td><code>banana</code> ↵ <code>ana</code></td>
+<td><code>2</code></td>
+</tr>
+<tr>
+<td>4. <code>T, P, R</code>. Замените только первый служебный код и выведите всю строку.</td>
+<td><code>ID-ID</code> ↵ <code>ID</code> ↵ <code>X</code></td>
+<td><code>X-ID</code></td>
+</tr>
+<tr>
+<td>5. <code>T, P, R</code>. Замените вхождение с наибольшим начальным индексом, включая возможное пересечение. Выведите строку.</td>
+<td><code>ababa</code> ↵ <code>aba</code> ↵ <code>X</code></td>
+<td><code>abX</code></td>
+</tr>
+<tr>
+<td>6. <code>T, P</code>. Удалите из черновика все непересекающиеся вхождения <code>P</code> и выведите результат.</td>
+<td><code>abcabc</code> ↵ <code>abc</code></td>
+<td>∅</td>
+</tr>
+<tr>
+<td>7. <code>T, P</code>. Выведите префикс перед первым <code>P</code>. При отсутствии совпадения выведите весь <code>T</code>.</td>
+<td><code>ITEM:74</code> ↵ <code>:</code></td>
+<td><code>ITEM</code></td>
+</tr>
+<tr>
+<td>8. <code>T, P</code>. Выведите часть после первого <code>P</code>. Если метки нет, выведите пустую строку.</td>
+<td><code>abc/one/two</code> ↵ <code>/</code></td>
+<td><code>one/two</code></td>
+</tr>
+<tr>
+<td>9. <code>T</code>. Сожмите каждую группу обычных пробелов до одного, в том числе в начале и конце строки.</td>
+<td><code>one   two  three</code></td>
+<td><code>one two three</code></td>
+</tr>
+<tr>
+<td>10. <code>T</code>. Замените каждую ASCII-цифру в номере счёта на <code>#</code>. Выведите строку.</td>
+<td><code>B07-12</code></td>
+<td><code>B##-##</code></td>
+</tr>
+<tr>
+<td>11. <code>T, P</code>. Заключите каждое совпадение в квадратные скобки, остальные символы сохраните.</td>
+<td><code>ALAL X</code> ↵ <code>AL</code></td>
+<td><code>[AL][AL] X</code></td>
+</tr>
+<tr>
+<td>12. <code>T, P, R</code>. Замените лишь второе непересекающееся совпадение. Если его нет, строка сохраняется.</td>
+<td><code>go-go-go</code> ↵ <code>go</code> ↵ <code>UP</code></td>
+<td><code>go-UP-go</code></td>
+</tr>
+<tr>
+<td>13. <code>T, P</code>. Если адрес оканчивается на <code>P</code>, удалите один такой суффикс. Напечатайте итог.</td>
+<td><code>log.tmp.tmp</code> ↵ <code>.tmp</code></td>
+<td><code>log.tmp</code></td>
+</tr>
+<tr>
+<td>14. <code>T, P</code>. Выведите начальные индексы непересекающихся совпадений через один пробел или <code>-1</code> при их отсутствии.</td>
+<td><code>R-RR-R</code> ↵ <code>R</code></td>
+<td><code>0 2 3 5</code></td>
+</tr>
+<tr>
+<td>15. <code>T</code>. Выведите текст в первой паре квадратных скобок. Если нет <code>[</code> или за первой <code>[</code> нет <code>]</code>, выведите <code>NONE</code>.</td>
+<td><code>lab[07]x[3]</code></td>
+<td><code>07</code></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-7"><h2>7. Проверка решений и типичные ошибки</h2>
+<p>После обычного теста возьмите образец длиннее текста и убедитесь, что основной пример оставляет исходник без изменений. Пустая замена удаляет символы, но счётчик совпадений увеличивается.</p>
+<p>Пустую строку легко пропустить при просмотре экрана. Сверьте число строк. В собственном тесте включите образец в текст замены и проверьте, что программа завершается.</p>
+</section><section id="section-8"><h2>8. Контрольные вопросы и самопроверка</h2>
+<p><strong>Вопросы для обсуждения</strong></p>
+<ol>
+<li>Когда два совпадения используют общий символ?</li>
+<li>Почему <code>npos</code> нельзя использовать как индекс?</li>
+<li>Чем удобно накапливать результат отдельно?</li>
+<li>Как проверить сохранение последнего пробела?</li>
+<li>Почему длина UTF-8 в байтах может отличаться от числа букв?</li>
+</ol>
+<p><strong>Короткий тест. Выберите один ответ.</strong></p>
+<ol>
+<li>Сколько непересекающихся <code>aa</code> в <code>aaa</code>? A) 0 · B) 1 · C) 2</li>
+<li>Что возвращает <code>find</code> при отсутствии совпадения? A) 0 · B) длину · C) <code>npos</code></li>
+<li>Какова длина пустой строки? A) 0 · B) 1 · C) −1</li>
+<li>Каков индекс <code>B</code> в <code>AB</code>? A) 0 · B) 1 · C) 2</li>
+</ol>
+</section><section id="section-9"><h2>9. Требования к результатам работы и критерии оценивания</h2>
+<p>Обязательны упражнения раздела 4, программа для кейса и один индивидуальный вариант. Укажите в отчёте имя, группу, дату, номер варианта, ограничения и обоснование алгоритма. Для каждой программы приложите редактируемый файл <code>.cpp</code> и таблицу испытаний с входом, ожидаемым и фактическим выводом и итогом сравнения. Дополнение выполните в отдельной копии.</p>
+<p><em>Таблица 3. Рекомендуемые критерии оценивания.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Критерий</th>
+<th style="text-align: right;">Баллы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Описание входа, выхода, границ и решение упражнений</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Обоснование границ совпадения и следующей позиции</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Работающая программа для кейса</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Решение варианта и обоснование алгоритма</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Тесты, трассировка и разбор ошибки</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td><strong>Итого</strong></td>
+<td style="text-align: right;"><strong>10</strong></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-10"><h2>10. Ответы и указания для самопроверки</h2>
+<ol>
+<li><strong>B.</strong> Совпадение с индекса 0 использует два первых символа.</li>
+<li><strong>C.</strong> Это специальное значение.</li>
+<li><strong>A.</strong> В ней нет символов.</li>
+<li><strong>B.</strong> Первый символ имеет индекс 0.</li>
+</ol>
+<p><strong>4.1.</strong> С пересечениями 1 и 3, без них только 1.</p>
+<p><strong>4.2.</strong> Если в тексте есть <code>a</code>, поиск снова найдёт добавленную букву, и строка будет расти. Продвигайтесь по исходному тексту.</p>
+<p><strong>4.3.</strong> В первом опыте 1, во втором 3.</p>
+</section><section id="references"><h2>Список использованной литературы</h2>
+<p><a id="ref-1"></a>[1] O. R. Yalgʻashev, E. Sh. Mamayev, <em>Dasturlash I, II-qism fanining oʻquv dasturi</em>. Samarqand, 2026. M12, A16.</p>
+<p><a id="ref-2"></a>[2] Sh. A. Nazirov, R. V. Qobulov, M. R. Babajanov, <em>C va C++ TILI</em>. Toshkent, TATU, 2012. § 3.3. <a href="https://library-samdukf.uz/wp-content/uploads/2022/12/C-va-C-TILI-oquv-qollanma-A.XAydarov.pdf">Учебное пособие</a>.</p>
+<p><a id="ref-3"></a>[3] R. Smith, ed., <em>Working Draft, Standard for Programming Language C++</em>, WG21, N4659, 2017, [string.find]. <a href="https://timsong-cpp.github.io/cppwp/n4659/string.ops">String operations</a>.</p>
+</section><nav class="lab-neighbours" aria-label="Практическая работа"><a href="../A15/index_ru.html">← A15 · Алгоритмы сортировки</a><a href="../A17/index_ru.html">A17 · Структуры и записи →</a></nav></article></div></main><footer><div class="wrap"><span>Программирование I</span><a href="../index_ru.html">Все практические работы</a></div></footer><button class="to-top" title="Наверх" aria-label="Наверх" hidden>↑</button></body></html>

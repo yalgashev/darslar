@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>A10-amaliy iş. Funksiyalarning köriniş sohasi, argument uzatiş usullari va qayta foydalanilişini tahlil qilişga oid misollar</title><link rel="stylesheet" href="../../../css/style.css"><link rel="stylesheet" href="../../../dasturlash-1/amaliy/practice.css"><script defer src="../../../js/main.js"></script></head>
+<body><a class="skip" href="#main">Mazmunga ötiş</a><div class="read-progress" aria-hidden="true"></div><header class="top"><div class="top-in"><a class="brand" href="../../../index.html"><img class="brand-logo" src="../../../assets/samdu-logo.png" width="48" height="48" alt=""><span>Samarqand davlat universiteti</span></a><a class="home-link" href="../index.html">← Barça amaliy işlar</a><div class="right"><button class="toc-toggle" data-toc-toggle aria-controls="contents" aria-expanded="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m3-12h5m-5 4h5m-5 4h3"/></svg><span>Mundarija</span></button><div class="controls"><div class="font-tools" role="group" aria-label="Matn ölçami">
+<button data-size="-2" title="Matnni kiçraytiriş">A−</button><button data-size="0" title="Odatiy ölçam">A</button><button data-size="2" title="Matnni kattalaştiriş">A+</button></div>
+<button class="theme" aria-pressed="false" aria-label="Tun rejimi" title="Tun rejimi"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14A8 8 0 0110 4a8.5 8.5 0 1010 10z"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<div class="langs" aria-label="Til"><a lang="uz" hreflang="uz" href="index.html" aria-current="page">UZ</a><a lang="ru" hreflang="ru" href="index_ru.html" >RU</a></div></div></div></div></header>
+<main id="main" class="wrap practice-main"><div class="chapter-hero practical-cover"><p class="eyebrow">Amaliy iş A10</p><h1>Funksiyalarning köriniş sohasi, argument uzatiş usullari va qayta foydalanilişini tahlil qilişga oid misollar</h1><div class="resource-actions"><a download href="A10.uz-ru.docx">Word faylini yuklab oliş</a><a href="../../../maruza8/index.html#interactive-lab">8-ma’ruzaning interaktiv maşqi</a></div></div><div class="reading-layout"><aside id="contents" class="toc"><div class="toc-head"><b>Mundarija</b><button data-toc-close aria-label="Yopiş">×</button></div><nav aria-label="Mundarija"><a href="#plan" data-spy="plan">Iş rejasi</a><a href="#section-1" data-spy="section-1">1. Işning maqsadi va kutiladigan natijalar</a><a href="#section-2" data-spy="section-2">2. Qisqaça nazariy ma’lumot</a><a href="#section-3" data-spy="section-3">3. Namunaviy masala tahlili</a><a href="#section-4" data-spy="section-4">4. Öquv maşqlari</a><a href="#section-5" data-spy="section-5">5. Amaliy vaziyatli topşiriq</a><a href="#section-6" data-spy="section-6">6. Mustaqil iş uçun topşiriqlar</a><a href="#section-7" data-spy="section-7">7. Yeçimlarni tekşiriş va odatiy xatolar</a><a href="#section-8" data-spy="section-8">8. Nazorat savollari va özini tekşiriş</a><a href="#section-9" data-spy="section-9">9. Topşiriladigan natijalar va baholaş mezonlari</a><a href="#section-10" data-spy="section-10">10. Özini tekşiriş uçun javoblar va körsatmalar</a><a href="#references" data-spy="references">Foydalanilgan adabiyotlar</a></nav></aside><div class="scrim" hidden></div><article class="textbook practical-text">
+<p>Navbatdagi guruh uçun joy ajratilganda, hisoblagiçdagi yangi qoldiq keyingi çaqiriqda ham saqlanişi kerak. Bunga qaysi parametr javob beradi?</p>
+<section id="plan"><h2>Iş rejasi</h2>
+<ol>
+<li>Mahalliy nom va uning köriniş sohasini aniqlaş.</li>
+<li>Qiymat va havola orqali uzatişni soliştiriş.</li>
+<li>Bir funksiyani yangilangan holat bilan qayta çaqiriş.</li>
+</ol>
+</section><section id="section-1"><h2>1. Işning maqsadi va kutiladigan natijalar</h2>
+<p>A9 dagi parametr va natija tuşunçalariga tayangan holda, çaqiruvçi özgaruvçining qaysi özgarişi saqlanişini oldindan ayting. <a href="#ref-1">[1]</a></p>
+<ul>
+<li>Parametrlarni kiriş va özgaradigan holatga ajratasiz.</li>
+<li>Mahalliy qiymatning umrini va nomning köriniş sohasini izohlaysiz.</li>
+<li>Ikki çaqiriqdan keyingi holatni tekşirasiz.</li>
+</ul>
+</section><section id="section-2"><h2>2. Qisqaça nazariy ma’lumot</h2>
+<p>Nomning köriniş sohasi — matnning şu nomni işlatiş mumkin bölgan qismi. Içki blokda bir xil ismli mahalliy özgaruvçi taşqi nomni vaqtinça yaşiradi. Oddiy avtomatik mahalliy obyektga har kirişda boşlanğiç qiymat yangidan beriladi, blok tugaganda uning umri tugaydi. <a href="#ref-2">[2]</a></p>
+<p><code>int request</code> alohida qiymat oladi. <code>int&amp; freeSeats</code> esa çaqiruvçidagi joylar sonining boşqa nomi. Şu havola orqali yozilgan qiymat çaqiruvçiga ham körinadi. Faqat öqiş uçun <code>const int&amp;</code> ham mumkin. Kiçik sonli kiriş parametrini qiymat orqali uzatiş odatda sodda. <a href="#ref-3">[3]</a></p>
+<p>1-rasmda bitta hisoblagiç ikki marta işlatilgan. Mahalliy <code>granted</code> har çaqiriqda yangidan hisoblanadi. Taşqi hisoblagiç ikkala çaqiriq uçun umumiy.</p>
+<p><img src="figures/trace.uz.svg" alt="Böş joylar 7 dan birinçi sörovdan söng 2 ga, ikkinçisidan söng 0 ga tuşadi." /></p>
+<p><em>1-rasm. Bir hisoblagiç, ketma-ket ikki buyurtma.</em></p>
+</section><section id="section-3"><h2>3. Namunaviy masala tahlili</h2>
+<h3 id="zalda-joy-ajratis">3.1. Zalda joy ajratiş</h3>
+<p>Böş joylar soni va ketma-ket ikkita sörov kiritiladi. Uçalasi 0…1000 ta joy. Har safar söralgan va qolgan joylarning kiçigi beriladi. Bir satrda ikki berilgan miqdorni, söng oxirgi qoldiqni çiqaring.</p>
+<p>Funksiya talabni qiymat orqali, qoldiqni havola orqali oladi. Avval beriladigan miqdorni saqlaydi, söng qoldiqdan ayiradi va berilgan sonni qaytaradi. Ikki çaqiriq tartibi alohida körsatmalar bilan belgilanadi.</p>
+<p><strong>Töliq dastur.</strong> <a href="examples/reserve.cpp">Manba fayli</a></p>
+<pre><code class="language-cpp">#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+
+int reserve(int request, int&amp; freeSeats) {
+    int granted = std::min(request, freeSeats);
+    freeSeats -= granted;
+    return granted;
+}
+
+int main() {
+    int seats = 0, first = 0, second = 0;
+    std::cin &gt;&gt; seats &gt;&gt; first &gt;&gt; second;
+    int a = reserve(first, seats);
+    int b = reserve(second, seats);
+    std::cout &lt;&lt; a &lt;&lt; ' ' &lt;&lt; b &lt;&lt; ' ' &lt;&lt; seats &lt;&lt; '\n';
+}
+</code></pre>
+<p>Yiğiş va işga tuşiriş uçun PowerShell terminalini manba fayli turgan papkada oçing.</p>
+<pre><code class="language-powershell">g++ -std=c++17 -Wall -Wextra -pedantic reserve.cpp -o reserve.exe
+.\reserve.exe
+</code></pre>
+<p><strong>Namuna kiriş</strong></p>
+<pre><code class="language-text">7 5 6
+</code></pre>
+<p><strong>Kutiladigan çiqiş</strong></p>
+<pre><code class="language-text">5 2 0
+</code></pre>
+<p><strong>Qölda tekşiriş.</strong> 7 joydan avval 5 tasi beriladi, qoldiq 2. Keyingi guruh 6 joy söraydi, faqat 2 oladi. Berilganlar va qoldiq yiğindisi boşlanğiç 7 ga teng.</p>
+</section><section id="section-4"><h2>4. Öquv maşqlari</h2>
+<ol>
+<li><code>reserve</code> ning ikkinçi parametridan <code>&amp;</code> olib taşlansa, <code>7 5 6</code> nima çiqaradi?</li>
+<li><code>int n = 4; { int n = 9; }</code> dan keyin taşqi n qiymatini izohlang.</li>
+<li><code>reserve(2, 7)</code> nega yiğilmaydi? Qoldiqni saqlaş imkonini beradigan çaqiriq yozing.</li>
+</ol>
+</section><section id="section-5"><h2>5. Amaliy vaziyatli topşiriq</h2>
+<p><strong>Elektron hamyon.</strong> Kassir ikki xaridni navbati bilan tölaydi. Kiriş <code>balance p q</code>, barçasi 0…1000 söm butun qiymatlar. Agar xarid uçun mablağ töliq yetsa, narxni ayring va 1 qaytaring. Mablağ yetmasa xarid bekor qilinadi, hisob özgarişsiz qoladi va 0 qaytadi.</p>
+<p><code>bool pay(int price, int&amp; balance)</code> ni ikki marta çaqiring. Çiqiş bitta satrda ikki natija (0 yoki 1) va qolgan söm. Nol narxdagi xarid qabul qilinadi, teng balansdagi xarid ham ötadi.</p>
+<p>Avval har urinişdan oldingi va keyingi balansni jadvalga yozing. Global özgaruvçi işlatmasdan, ikki urinişda ayni funksiyani qöllang. Dastur 1-jadvaldagi çiqişlar va öz sinovingiz bilan tekşiriladi.</p>
+<p><em>1-jadval. Amaliy vaziyatni tekşiriş. Kiriş yoki çiqişdagi / belgisi yangi satrni bildiradi.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Kiriş</th>
+<th>Kutiladigan çiqiş</th>
+<th>Sinov maqsadi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>12 9 5</code></td>
+<td><code>1 0 3</code></td>
+<td>Ikkinçi xaridda mablağ yetmaydi</td>
+</tr>
+<tr>
+<td><code>6 9 6</code></td>
+<td><code>0 1 0</code></td>
+<td>Rad etişdan keyin aniq tölov</td>
+</tr>
+<tr>
+<td><code>0 0 1</code></td>
+<td><code>1 0 0</code></td>
+<td>Nol narx va böş hisob</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ixtiyoriy iş.</strong> Uçinçi xaridni ayni funksiya bilan qöşing. Yangi natija satrini oldindan yozing.</p>
+</section><section id="section-6"><h2>6. Mustaqil iş uçun topşiriqlar</h2>
+<p><strong>Majburiy iş.</strong> Har variantda <code>void</code> funksiya bir yoki ikki özgaradigan parametrni <code>int&amp;</code> orqali olsin. Boşqa argumentlar qiymat orqali uzatilsin. main kirişdan söng funksiyani çaqirib, jadvalda söralgan yangilangan qiymatlarni bitta satrda çiqarsin. Alohida aytilmasa, butun qiymatlar 0…1000, testlar yaroqli.</p>
+<p><em>2-jadval. Individual variantlar. Namunada / yangi satrni bildiradi.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th style="text-align: right;">№</th>
+<th>Şart va natija</th>
+<th>Kiriş → çiqiş</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td><code>a b</code> yaşikdagi dona sonlarini almaştiring. Ikkala sonni çiqaring.</td>
+<td><code>14 9</code> → <code>9 14</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td><code>a b</code> ni kamaymaydigan tartibga keltiring. Teng qiymatlar ham ruxsat.</td>
+<td><code>12 3</code> → <code>3 12</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td><code>stock add cap</code>, stock ≤ cap. Omborga add dona qöşing, siğimdan ortiqçasini qabul qilmang. Yangi stock ni çiqaring.</td>
+<td><code>7 6 10</code> → <code>10</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td><code>a b k</code>. a dan b ga köpi bilan k litr ötkazing. Ikkala qoldiqni çiqaring.</td>
+<td><code>3 4 8</code> → <code>0 7</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td><code>h m</code> vaqtini 1 daqiqaga oldinga suring, h 0…23, m 0…59. h va m ni çiqaring.</td>
+<td><code>23 59</code> → <code>0 0</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td><code>x low high</code>, low ≤ high. x ni yopiq oraliqqa çeklang va çiqaring.</td>
+<td><code>3 10 20</code> → <code>10</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td><code>full loose k</code>: qutilar, soçilma buyumlar, siğim (k ≥ 1). Soçilma buyumlardan töla qutilar yasang. full va loose ni çiqaring.</td>
+<td><code>2 13 5</code> → <code>4 3</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td><code>n zeros</code>. Musbat n ning oxiridagi nollarni olib taşlab, ularning sonini zeros ga qöşing. n va zeros ni çiqaring.</td>
+<td><code>800 2</code> → <code>8 4</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td><code>low high x</code>, low ≤ high. [low,high] ni x ni ham qamraydigan eng kiçik oraliqqa kengaytiring.</td>
+<td><code>8 14 6</code> → <code>6 14</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td><code>total count x</code>. x musbat bölsa total ga x, count ga 1 qöşing. Ikkalasini çiqaring.</td>
+<td><code>10 2 4</code> → <code>14 3</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td><code>metres cm</code> ni cm &lt; 100 bölgunça me’yorlang. Yangi metr va santimetrni çiqaring.</td>
+<td><code>4 238</code> → <code>6 38</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td><code>won lost score</code>. score 0 bölsa lost, aks holda won hisoblagiçini bittaga oşiring. Ikkisini çiqaring.</td>
+<td><code>3 2 0</code> → <code>3 3</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td><code>balance rate</code>. Hisobdan rate foiz haqni butun sömga pastga yaxlitlab ayiring (rate 0…100). Balansni çiqaring.</td>
+<td><code>25 10</code> → <code>23</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td><code>page last</code>, 1 ≤ page ≤ last. Keyingi sahifaga öting, oxirida 1 ga qayting. page ni çiqaring.</td>
+<td><code>7 7</code> → <code>1</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td><code>even odd x</code>. x juft bölsa even ga x, aks holda odd ga x qöşing. Ikkala yiğindini çiqaring.</td>
+<td><code>4 3 7</code> → <code>4 10</code></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-7"><h2>7. Yeçimlarni tekşiriş va odatiy xatolar</h2>
+<p><em>3-jadval. Namunaviy dastur uçun sinovlar. / belgisi yangi satrni bildiradi.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Kiriş</th>
+<th>Kutiladigan çiqiş</th>
+<th>Tekşiriladigan xossa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>7 5 6</code></td>
+<td><code>5 2 0</code></td>
+<td>Ikkinçi talab qisman bajariladi</td>
+</tr>
+<tr>
+<td><code>0 8 1</code></td>
+<td><code>0 0 0</code></td>
+<td>Joy yöq</td>
+</tr>
+<tr>
+<td><code>1000 0 1000</code></td>
+<td><code>0 1000 0</code></td>
+<td>Nol talab va aniq töliş</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Har çaqiriqda qoldiq qayta boşlansa, parametrda <code>&amp;</code> va global holat yöqligini tekşiring.</li>
+<li>Içki blokda bir xil nom yoziş taşqi qiymatni yaşirişi mumkin. Blok çegarasini kuzating.</li>
+<li>Rad etilgan tölov balansni manfiy qilmasligi kerak. Avval mablağni tekşiring.</li>
+</ul>
+<p>Variantingizda berilgan misol, bitta çegaraviy holat va özingiz tanlagan uçinçi holatni sinang. Har birida dasturni işga tuşirişdan oldin javobni qölda yozing. Uçinçi sinov qaysi xatoni körinadigan qilişini tuşuntiring.</p>
+</section><section id="section-8"><h2>8. Nazorat savollari va özini tekşiriş</h2>
+<p><strong>Oçiq savollar</strong></p>
+<ol>
+<li>Qoldiq nima sababdan havola orqali uzatiladi?</li>
+<li>Nega request qiymatini alohida nusxalaş mumkin?</li>
+<li>Nomning köriniş sohasi bilan obyekt umrini misol orqali ajrating.</li>
+<li>Global balans ikki xil hamyonni sinaşga qanday xalaqit beradi?</li>
+<li>Qaysi sinov birinçi rad etiş holatni buzganini körsatadi?</li>
+</ol>
+<p><strong>Qisqa test. Har bir savolda bitta töğri javob bor.</strong></p>
+<ol>
+<li>Havola parametri qaysi? A) <code>int&amp; r</code> · B) <code>int r</code> · C) <code>void</code></li>
+<li>Blokdagi oddiy mahalliy obyekt qaçon yakunlanadi? A) kompilyatsiyada · B) blokdan çiqişda · C) fayl yopilganda</li>
+<li><code>int&amp; r</code> ga beriş mumkin: A) <code>2</code> · B) <code>3+4</code> · C) özgaradigan <code>int n</code></li>
+<li>Teng qoldiq bilan xarid natijasi? A) 0 · B) 1 · C) 2</li>
+</ol>
+</section><section id="section-9"><h2>9. Topşiriladigan natijalar va baholaş mezonlari</h2>
+<p>Hisobotda ism, guruh, sana va variant raqamini körsating. 4-bölim maşqlari, amaliy vaziyat va bitta variantni bajaring. Har ikkala yeçim uçun tahrirlanadigan .cpp fayli, kiriş-çiqiş tavsifi, algoritmni tanlaş sababi va sinov natijalarini topşiring. Kutiladigan va kuzatilgan çiqişni alohida yozing.</p>
+<p><em>4-jadval. Tavsiya etilgan baholaş mezonlari.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Baholanadigan natija</th>
+<th style="text-align: right;">Ball</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ma’lumot va çegaralarni aniq tavsiflaş</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Havola, qiymat va mahalliy holatni asoslaş</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Majburiy maşqlar va amaliy vaziyat</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Individual variantning töğri dasturi</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Qölda tekşiriş, uçta sinov va izoh</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td><strong>Jami</strong></td>
+<td style="text-align: right;"><strong>10</strong></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-10"><h2>10. Özini tekşiriş uçun javoblar va körsatmalar</h2>
+<p><strong>Qisqa test javoblari</strong></p>
+<ol>
+<li><strong>A</strong>. r taşqi obyektga boğlanadi.</li>
+<li><strong>B</strong>. Avtomatik obyektning umri blokka boğliq.</li>
+<li><strong>C</strong>. Havola özgaradigan obyektga boğlanadi.</li>
+<li><strong>B</strong>. Tölov töliq amalga oşadi.</li>
+</ol>
+<p><strong>Maşqlarga körsatmalar</strong></p>
+<ol>
+<li>Har çaqiriq 7 ning nusxasini oladi. Çiqiş <code>5 6 7</code>.</li>
+<li>Içki n ning umri tugaydi. Taşqi n qiymati 4.</li>
+<li>Ikkinçi argument özgaruvçi bölsin, masalan <code>int seats = 7;</code> va <code>reserve(2, seats)</code>.</li>
+</ol>
+</section><section id="references"><h2>Foydalanilgan adabiyotlar</h2>
+<p><a id="ref-1"></a>[1] O. R. Yalğaşev va E. Ş. Mamayev, <em>Dasturlaş I, II-qism fanining öquv dasturi</em>. Samarqand, Şarof Raşidov nomidagi Samarqand davlat universiteti, 2026. 1-semestr, M8, A10.</p>
+<p><a id="ref-2"></a>[2] Т. А. Павловская, <em>C/C++. Программирование на языке высокого уровня</em>. Санкт-Петербург, Питер, 2003, гл. 1, с. 29–30; гл. 2, с. 75–80. <a href="https://djvu.online/file/jqAgJiX1ZVMRQ">Muallifning darsligi</a>.</p>
+<p><a id="ref-3"></a>[3] R. Smith (muh.), <em>Working Draft, Standard for Programming Language C++</em>, ISO/IEC JTC1/SC22/WG21, N4659, 2017. <a href="https://timsong-cpp.github.io/cppwp/n4659/dcl.ref">References</a>.</p>
+</section><nav class="lab-neighbours" aria-label="Amaliy iş"><a href="../A9/index.html">← A9 · Funksiyalar va parametrlar</a><a href="../A11/index.html">A11 · Rekursiya va iteratsiya →</a></nav></article></div></main><footer><div class="wrap"><span>Dasturlaş I</span><a href="../index.html">Barça amaliy işlar</a></div></footer><button class="to-top" title="Yuqoriga" aria-label="Yuqoriga" hidden>↑</button></body></html>

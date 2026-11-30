@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Практическая работа A9. Примеры создания функций, передачи данных через параметры и возврата результатов</title><link rel="stylesheet" href="../../../css/style.css"><link rel="stylesheet" href="../../../dasturlash-1/amaliy/practice.css"><script defer src="../../../js/main.js"></script></head>
+<body><a class="skip" href="#main">К содержанию</a><div class="read-progress" aria-hidden="true"></div><header class="top"><div class="top-in"><a class="brand" href="../../../index_ru.html"><img class="brand-logo" src="../../../assets/samdu-logo.png" width="48" height="48" alt=""><span>Самаркандский государственный университет</span></a><a class="home-link" href="../index_ru.html">← Все практические работы</a><div class="right"><button class="toc-toggle" data-toc-toggle aria-controls="contents" aria-expanded="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m3-12h5m-5 4h5m-5 4h3"/></svg><span>Содержание</span></button><div class="controls"><div class="font-tools" role="group" aria-label="Размер текста">
+<button data-size="-2" title="Уменьшить текст">A−</button><button data-size="0" title="Обычный размер">A</button><button data-size="2" title="Увеличить текст">A+</button></div>
+<button class="theme" aria-pressed="false" aria-label="Тёмная тема" title="Тёмная тема"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14A8 8 0 0110 4a8.5 8.5 0 1010 10z"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<div class="langs" aria-label="Язык"><a lang="uz" hreflang="uz" href="index.html" >UZ</a><a lang="ru" hreflang="ru" href="index_ru.html" aria-current="page">RU</a></div></div></div></div></header>
+<main id="main" class="wrap practice-main"><div class="chapter-hero practical-cover"><p class="eyebrow">Практическая работа A9</p><h1>Примеры создания функций, передачи данных через параметры и возврата результатов</h1><div class="resource-actions"><a download href="A9.uz-ru.docx">Скачать Word</a><a href="../../../maruza8/index_ru.html#interactive-lab">Интерактивное задание лекции 8</a></div></div><div class="reading-layout"><aside id="contents" class="toc"><div class="toc-head"><b>Содержание</b><button data-toc-close aria-label="Закрыть">×</button></div><nav aria-label="Содержание"><a href="#plan" data-spy="plan">План работы</a><a href="#section-1" data-spy="section-1">1. Цель работы и ожидаемые результаты</a><a href="#section-2" data-spy="section-2">2. Краткие теоретические сведения</a><a href="#section-3" data-spy="section-3">3. Разбор типовой задачи</a><a href="#section-4" data-spy="section-4">4. Учебные упражнения</a><a href="#section-5" data-spy="section-5">5. Практический кейс</a><a href="#section-6" data-spy="section-6">6. Задания для самостоятельной работы</a><a href="#section-7" data-spy="section-7">7. Проверка решений и типичные ошибки</a><a href="#section-8" data-spy="section-8">8. Контрольные вопросы и самопроверка</a><a href="#section-9" data-spy="section-9">9. Требования к результатам работы и критерии оценивания</a><a href="#section-10" data-spy="section-10">10. Ответы и указания для самопроверки</a><a href="#references" data-spy="references">Список использованной литературы</a></nav></aside><div class="scrim" hidden></div><article class="textbook practical-text">
+<p>Два заказа отправляют по разным адресам. Почему одна и та же формула, применённая отдельно к каждому заказу, иногда даёт больше коробок, чем расчёт для всей партии?</p>
+<section id="plan"><h2>План работы</h2>
+<ol>
+<li>Определить вход и результат функции.</li>
+<li>Передать значения параметрам и вернуть ответ.</li>
+<li>Проверить одну функцию на разных аргументах.</li>
+</ol>
+</section><section id="section-1"><h2>1. Цель работы и ожидаемые результаты</h2>
+<p>Используйте знакомые арифметику, ветвления и циклы, чтобы отделить расчёт от main. <a href="#ref-1">[1]</a></p>
+<ul>
+<li>Выделите в заголовке имя, параметры и тип результата.</li>
+<li>Напишете функцию по условию и используете результат двух вызовов.</li>
+<li>Обоснуете результаты при нулевом и ненулевом остатке.</li>
+</ul>
+</section><section id="section-2"><h2>2. Краткие теоретические сведения</h2>
+<p>Контракт функции отвечает на три вопроса: что подают на вход, какие значения допустимы и что возвращается. Например, <code>int boxes(int items, int capacity)</code> возвращает число. Функция типа <code>void</code> выполняет действие без возвращаемого значения. <a href="#ref-2">[2]</a></p>
+<p>При вызове <code>boxes(13, 6)</code> параметры получают соответственно значения 13 и 6. Изменение параметра типа <code>int</code>, переданного по значению, не меняет переменную вызывающей стороны. Инструкция <code>return</code> завершает текущий вызов и передаёт значение в место вызова. <a href="#ref-3">[3]</a></p>
+<p>На рисунке 1 для 13 изделий берут коробки вместимостью 6. Частное <code>13 / 6</code> даёт две полные коробки, остаток <code>13 % 6</code> — одно изделие, которому нужна ещё одна коробка.</p>
+<p><img src="figures/trace.ru.svg" alt="Аргументы 13 и 6 поступают в boxes. Две полные коробки и одно оставшееся изделие требуют трёх коробок." /></p>
+<p><em>Рисунок 1. Возврат результата одного вызова.</em></p>
+</section><section id="section-3"><h2>3. Разбор типовой задачи</h2>
+<h3 id="section-4">3.1. Два отдельных заказа</h3>
+<p>Введите число изделий в первом и во втором заказе (от 0 до 1000 в каждом), затем вместимость коробки (1…1000 изделий). Заказы упаковывают отдельно. Выведите через пробел минимальное число коробок для первого и второго заказа. Для пустого заказа нужно 0 коробок.</p>
+<p>Возьмите целую часть частного. Если есть остаток, учтите ещё одну неполную коробку. В main остаются чтение исходных данных и вывод двух возвращённых значений.</p>
+<p><strong>Полная программа.</strong> <a href="examples/boxes.cpp">Исходный файл</a></p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+
+int boxes(int items, int capacity) {
+    int count = items / capacity;
+    if (items % capacity != 0) {
+        ++count;
+    }
+    return count;
+}
+
+int main() {
+    int first = 0, second = 0, capacity = 0;
+    std::cin &gt;&gt; first &gt;&gt; second &gt;&gt; capacity;
+    std::cout &lt;&lt; boxes(first, capacity) &lt;&lt; ' '
+              &lt;&lt; boxes(second, capacity) &lt;&lt; '\n';
+}
+</code></pre>
+<p>Для сборки и запуска откройте PowerShell в папке с исходным файлом.</p>
+<pre><code class="language-powershell">g++ -std=c++17 -Wall -Wextra -pedantic boxes.cpp -o boxes.exe
+.\boxes.exe
+</code></pre>
+<p><strong>Ввод</strong></p>
+<pre><code class="language-text">13 12 6
+</code></pre>
+<p><strong>Ожидаемый вывод</strong></p>
+<pre><code class="language-text">3 2
+</code></pre>
+<p><strong>Ручная проверка.</strong> Для 13 изделий требуется 3 коробки. Вторые 12 изделий заполняют ровно 2 коробки, прибавлять ещё одну не нужно.</p>
+</section><section id="section-4"><h2>4. Учебные упражнения</h2>
+<ol>
+<li>Рассчитайте вручную <code>boxes(1, 5)</code> и <code>boxes(5, 1)</code>. Что меняет перестановка аргументов?</li>
+<li>Когда выражение <code>return items / capacity + 1;</code> даёт неверный ответ? Подберите два примера.</li>
+<li>Почему для пустого заказа получается 0 без отдельной проверки?</li>
+</ol>
+</section><section id="section-5"><h2>5. Практический кейс</h2>
+<p><strong>Общее время занятости двух кабинетов.</strong> Диспетчеру нужно знать, сколько минут два кабинета заняты одновременно. Вводятся <code>a b c d</code> — целые минуты от начала суток. Допустимы 0 ≤ a ≤ b ≤ 1440 и 0 ≤ c ≤ d ≤ 1440. Первый кабинет занят на [a,b), второй на [c,d).</p>
+<p>Функция <code>int overlap(int a, int b, int c, int d)</code> возвращает длину пересечения в минутах. Если интервалы только соприкасаются или один из них пуст, результат равен 0. Ввод корректен.</p>
+<p>Нанесите оба интервала на ось времени и выберите границы общей части. Работа принимается, если функция возвращает одно целое число, main печатает его одной строкой и все три теста таблицы 1 проходят.</p>
+<p><em>Таблица 1. Проверка кейса. Знак / внутри ввода или вывода обозначает переход на новую строку.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Ввод</th>
+<th>Ожидаемый вывод</th>
+<th>Что проверяет тест</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>10 35 20 50</code></td>
+<td><code>15</code></td>
+<td>Частичное пересечение</td>
+</tr>
+<tr>
+<td><code>5 8 8 18</code></td>
+<td><code>0</code></td>
+<td>Общая только граница</td>
+</tr>
+<tr>
+<td><code>0 1440 0 1440</code></td>
+<td><code>1440</code></td>
+<td>Оба интервала равны полным суткам</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Дополнительная работа.</strong> Поменяйте интервалы местами, снова вызовите ту же функцию и объясните совпадение ответов.</p>
+</section><section id="section-6"><h2>6. Задания для самостоятельной работы</h2>
+<p><strong>Обязательная работа.</strong> Для своего варианта напишите функцию, возвращающую одно значение. В main прочитайте аргументы в указанном порядке и напечатайте одно целое число. Если не сказано иначе, аргументы — целые от 0 до 1000, ввод корректен. Логический ответ выводите как 1 или 0.</p>
+<p><em>Таблица 2. Индивидуальные варианты. В образце знак / обозначает новую строку.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th style="text-align: right;">№</th>
+<th>Условие и результат</th>
+<th>Ввод → вывод</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>Переведите <code>h m</code> в минуты от начала суток (h от 0 до 23, m от 0 до 59).</td>
+<td><code>2 35</code> → <code>155</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Верните больший из платежей <code>a b</code> в сумах, при равенстве — их общее значение.</td>
+<td><code>91 91</code> → <code>91</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>По числу изделий <code>n</code> и вместимости пакета <code>k</code> найдите остаток после заполнения полных пакетов (k ≥ 1).</td>
+<td><code>29 6</code> → <code>5</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>Определите, попадает ли температура <code>x</code> в замкнутый интервал [a,b] °C, ввод <code>a b x</code>, a ≤ b.</td>
+<td><code>8 15 15</code> → <code>1</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>По минутным отметкам <code>a b</code> в одних сутках верните абсолютный промежуток между ними в минутах.</td>
+<td><code>78 31</code> → <code>47</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>Верните 1, если из отрезков длины <code>a b c</code> можно составить невырожденный треугольник, иначе 0.</td>
+<td><code>2 3 5</code> → <code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>По <code>n d</code> посчитайте целые числа от 1 до n, кратные d (d ≥ 1).</td>
+<td><code>35 6</code> → <code>5</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>Введите цену билета p в сумах и количество n. При n ≥ 10 каждый билет на 2 сума дешевле (p ≥ 2). Верните стоимость покупки.</td>
+<td><code>12 10</code> → <code>100</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>Верните 1, если первая и последняя цифры числа <code>n</code> равны. У 0 одна цифра.</td>
+<td><code>737</code> → <code>1</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>Верните средний по порядку из трёх баллов <code>a b c</code>. Одинаковые значения учитываются.</td>
+<td><code>9 2 9</code> → <code>9</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td>По началу <code>start</code> (0…23) и длительности <code>duration</code> в целых часах верните час окончания на 24-часовом циферблате.</td>
+<td><code>22 5</code> → <code>3</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td>Для <code>a b step</code> найдите последнюю отметку от a с шагом step, не превышающую b (a ≤ b, step ≥ 1).</td>
+<td><code>3 16 5</code> → <code>13</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td>Даны запас и расход <code>total used</code> в литрах. Верните недостающее число литров, при достаточном запасе 0.</td>
+<td><code>11 18</code> → <code>7</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td>Верните число после удаления крайней правой цифры из <code>n</code>. Для однозначного числа верните 0.</td>
+<td><code>840</code> → <code>84</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td>Верните число общих положительных делителей двух положительных чисел <code>a b</code>, включая единицу.</td>
+<td><code>12 18</code> → <code>4</code></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-7"><h2>7. Проверка решений и типичные ошибки</h2>
+<p><em>Таблица 3. Тесты программы из раздела 3. Знак / обозначает новую строку.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Ввод</th>
+<th>Ожидаемый вывод</th>
+<th>Проверяемое свойство</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>13 12 6</code></td>
+<td><code>3 2</code></td>
+<td>Деление с остатком и без него</td>
+</tr>
+<tr>
+<td><code>0 1 1</code></td>
+<td><code>0 1</code></td>
+<td>Пустой заказ и минимальная вместимость</td>
+</tr>
+<tr>
+<td><code>1000 999 1000</code></td>
+<td><code>1 1</code></td>
+<td>Одна полная и одна неполная коробка</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Перепутанные аргументы меняют смысл расчёта. Возьмите вместимость 1 и пять изделий.</li>
+<li>Лишняя печать внутри вычислительной функции нарушает формат. Оставьте вывод ответа в main.</li>
+<li>Нулевой делитель вне условия. Минимальная допустимая вместимость равна 1.</li>
+</ul>
+<p>Проверьте вариант на приведённом примере, на допустимой границе и на третьем наборе собственного выбора. Каждый раз запишите ожидаемый ответ до запуска. Объясните, какую ошибку способен обнаружить ваш третий тест.</p>
+</section><section id="section-8"><h2>8. Контрольные вопросы и самопроверка</h2>
+<p><strong>Открытые вопросы</strong></p>
+<ol>
+<li>Почему деление суммарного заказа иногда занижает число коробок?</li>
+<li>Чем сохранение возвращённого значения отличается от его печати?</li>
+<li>Поясните различие между параметром и аргументом на одном вызове.</li>
+<li>Как исключение правой границы влияет на соприкасающиеся интервалы?</li>
+<li>Какие два остатка полезнее всего проверить и почему?</li>
+</ol>
+<p><strong>Короткий тест. В каждом вопросе один правильный ответ.</strong></p>
+<ol>
+<li>Чему равно <code>boxes(6, 6)</code>? A) 0 · B) 1 · C) 2</li>
+<li>Что делает <code>return</code>? A) завершает вызов функции · B) очищает экран · C) читает число</li>
+<li>Где записывают аргумент? A) только в заголовке · B) в библиотеке · C) в вызове</li>
+<li>Что означает результат <code>void</code>? A) ноль · B) нет возвращаемого значения · C) логическое значение</li>
+</ol>
+</section><section id="section-9"><h2>9. Требования к результатам работы и критерии оценивания</h2>
+<p>Укажите имя, группу, дату и номер варианта. Выполните упражнения раздела 4, кейс и один назначенный вариант. Для кейса и варианта сдайте редактируемые файлы .cpp, описание входа и выхода, обоснование алгоритма и протокол испытаний. Запишите ожидаемые и фактические результаты отдельно.</p>
+<p><em>Таблица 4. Рекомендуемые критерии оценивания.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Результат</th>
+<th style="text-align: right;">Баллы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Описание исходных данных и границ</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Выделение функции с параметрами и возвращаемым результатом</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Обязательные упражнения и кейс</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Корректная программа индивидуального варианта</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Ручная проверка, три теста и пояснение</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td><strong>Итого</strong></td>
+<td style="text-align: right;"><strong>10</strong></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-10"><h2>10. Ответы и указания для самопроверки</h2>
+<p><strong>Ответы к короткому тесту</strong></p>
+<ol>
+<li><strong>B</strong>. Одна коробка заполнена полностью.</li>
+<li><strong>A</strong>. Результат передаётся в место вызова.</li>
+<li><strong>C</strong>. Фактическое значение передают в вызове.</li>
+<li><strong>B</strong>. Такая функция завершается без передачи значения.</li>
+</ol>
+<p><strong>Указания к упражнениям</strong></p>
+<ol>
+<li>Ответы 1 и 5. Первым аргументом передаётся число изделий.</li>
+<li>При парах <code>0 6</code> и <code>12 6</code> остаток равен 0. Верные результаты — 0 и 2.</li>
+<li>При положительной вместимости частное и остаток для нуля равны 0.</li>
+</ol>
+</section><section id="references"><h2>Список использованной литературы</h2>
+<p><a id="ref-1"></a>[1] O. R. Yalgʻashev, E. Sh. Mamayev, <em>Dasturlash I, II-qism fanining oʻquv dasturi</em>. Самарканд, Самаркандский государственный университет имени Шарофа Рашидова, 2026. Семестр 1, M8, A9.</p>
+<p><a id="ref-2"></a>[2] Т. А. Павловская, <em>C/C++. Программирование на языке высокого уровня</em>. Санкт-Петербург, Питер, 2003, гл. 2, с. 72–78. <a href="https://djvu.online/file/jqAgJiX1ZVMRQ">Текст учебника</a>.</p>
+<p><a id="ref-3"></a>[3] R. Smith (ред.), <em>Working Draft, Standard for Programming Language C++</em>, ISO/IEC JTC1/SC22/WG21, N4659, 2017. <a href="https://timsong-cpp.github.io/cppwp/n4659/expr.call">Function call</a>.</p>
+</section><nav class="lab-neighbours" aria-label="Практическая работа"><a href="../A8/index_ru.html">← A8 · Циклы со счётчиком и вложенные циклы</a><a href="../A10/index_ru.html">A10 · Область видимости и передача аргументов →</a></nav></article></div></main><footer><div class="wrap"><span>Программирование I</span><a href="../index_ru.html">Все практические работы</a></div></footer><button class="to-top" title="Наверх" aria-label="Наверх" hidden>↑</button></body></html>

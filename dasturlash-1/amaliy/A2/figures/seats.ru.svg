@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="238" viewBox="0 0 900 238" role="img" aria-labelledby="title"><title id="title">Расчёт числа свободных мест</title>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10Z" fill="#172027"/></marker></defs>
+<rect width="900" height="238" fill="white"/>
+<g fill="none" stroke="#172027" stroke-width="2.3" marker-end="url(#arrow)">
+<path d="M222 63H321"/><path d="M577 63H657"/><path d="M765 95V147"/><path d="M658 180H558"/><path d="M322 180H226"/>
+</g>
+<g fill="#fff" stroke="#172027" stroke-width="2.4">
+<rect x="26" y="32" width="196" height="62" rx="31"/><path d="M335 32H590L564 94H309Z"/><rect x="658" y="32" width="214" height="62"/><rect x="658" y="148" width="214" height="64"/><path d="M335 148H571L545 212H309Z"/><rect x="26" y="148" width="196" height="64" rx="32"/>
+</g>
+<g fill="#172027" font-family="Arial, sans-serif" font-size="23" text-anchor="middle">
+<text x="124" y="71">Начало</text><text x="449" y="71">Ввод r, k, b</text><text x="765" y="71">cap ← r * k</text><text x="765" y="188">free ← cap − b</text><text x="440" y="188">Вывод cap, free</text><text x="124" y="188">Конец</text>
+</g></svg>

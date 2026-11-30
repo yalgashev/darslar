@@ -1,0 +1,45 @@
+.course-collections, .resource-actions, .related-work, .lab-neighbours {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1rem;
+}
+.course-collections { margin: 1.15rem 0 2rem; }
+.course-collections a, .related-work a {
+  display: inline-flex; align-items: center; gap: .65rem; padding: .48rem .85rem;
+  border: 1px solid var(--line); border-radius: 6px; background: var(--panel);
+  color: var(--accent); font-weight: 600; text-decoration: none;
+}
+.course-collections a:hover, .related-work a:hover { background: var(--tint); }
+.course-collections a span, .work-id { font-variant-numeric: tabular-nums; }
+.course-collections a span { color: var(--muted); font-weight: 400; }
+.course-activity-link { color: var(--accent); text-underline-offset: .2em; font-size: .9rem; }
+.chapter-hero .lecture-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .65rem 1.4rem; }
+.related-work { margin: .85rem 0 2.1rem; font-size: .9rem; }
+.practical-cover p:not(.eyebrow) { max-width: 62ch; line-height: 1.55; }
+.practical-cover .resource-actions { margin-top: 1.25rem; }
+.practical-cover .resource-actions a {
+  color: #fff; border: 1px solid #94b4a1; padding: .5rem .85rem; border-radius: 6px;
+  text-decoration: none; font-weight: 600;
+}
+.practical-cover .resource-actions a:first-child { color: #173a2e; background: #f3f6e8; border-color: #f3f6e8; }
+.practical-cover .resource-actions a:hover { text-decoration: underline; text-underline-offset: .2em; }
+.practice-group { max-width: 930px; margin: 2rem auto 2.5rem; }
+.practice-group h2 { font-size: clamp(1.3rem, 2.7vw, 1.9rem); }
+.resource-list { list-style: none; margin: .7rem 0 0; padding: 0; border-top: 1px solid var(--line); }
+.resource-list li { display: grid; grid-template-columns: 1fr auto; align-items: stretch; border-bottom: 1px solid var(--line); }
+.resource-title { display: flex; align-items: baseline; gap: .9rem; text-decoration: none; font-weight: 600; color: var(--ink); padding: .75rem .35rem; }
+.resource-title:hover { color: var(--accent); text-decoration: underline; text-underline-offset: .2em; }
+.work-id { color: var(--muted); width: 2.8em; flex: none; font-size: .85rem; letter-spacing: .025em; }
+.download-one { align-self: center; color: var(--accent); padding: .55rem .45rem; font-size: .88rem; }
+.practical-text .lab-table { overflow-x: auto; max-width: 100%; margin: .7rem 0 1.2rem; border: 1px solid var(--line); border-radius: 7px; }
+.practical-text img { display: block; max-width: 100%; max-height: 32rem; width: auto; height: auto; background: #fff; border: 1px solid var(--line); border-radius: 8px; margin: 1rem auto .5rem; }
+.practical-text pre { padding: 1rem; border-radius: 7px; background: #192e27; color: #f2f6ef; }
+.practical-text pre code { white-space: pre; }
+.practical-text li { margin-bottom: .35em; line-height: 1.55; }
+.practical-text p, .practical-text td { overflow-wrap: anywhere; }
+.practical-text th, .practical-text td { padding: .55rem .65rem; }
+.practical-text section { scroll-margin-top: 5.75rem; }
+.lab-neighbours { border-top: 1px solid var(--line); padding: 1rem 0; justify-content: space-between; }
+@media(max-width: 500px) {
+  .work-id { width: 2.2em; } .resource-title { gap: .4rem; } .download-one { font-size: .8rem; }
+  .course-collections { margin-bottom: 1.4rem; }
+}
+@media print { .resource-actions, .course-collections, .related-work, .lab-neighbours { display: none; } .lab-table { overflow: visible; } }

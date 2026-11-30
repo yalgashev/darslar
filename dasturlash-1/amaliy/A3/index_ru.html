@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Практическая работа A3. Примеры использования переменных, типов данных и операций ввода-вывода</title><link rel="stylesheet" href="../../../css/style.css"><link rel="stylesheet" href="../../../dasturlash-1/amaliy/practice.css"><script defer src="../../../js/main.js"></script></head>
+<body><a class="skip" href="#main">К содержанию</a><div class="read-progress" aria-hidden="true"></div><header class="top"><div class="top-in"><a class="brand" href="../../../index_ru.html"><img class="brand-logo" src="../../../assets/samdu-logo.png" width="48" height="48" alt=""><span>Самаркандский государственный университет</span></a><a class="home-link" href="../index_ru.html">← Все практические работы</a><div class="right"><button class="toc-toggle" data-toc-toggle aria-controls="contents" aria-expanded="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m3-12h5m-5 4h5m-5 4h3"/></svg><span>Содержание</span></button><div class="controls"><div class="font-tools" role="group" aria-label="Размер текста">
+<button data-size="-2" title="Уменьшить текст">A−</button><button data-size="0" title="Обычный размер">A</button><button data-size="2" title="Увеличить текст">A+</button></div>
+<button class="theme" aria-pressed="false" aria-label="Тёмная тема" title="Тёмная тема"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14A8 8 0 0110 4a8.5 8.5 0 1010 10z"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<div class="langs" aria-label="Язык"><a lang="uz" hreflang="uz" href="index.html" >UZ</a><a lang="ru" hreflang="ru" href="index_ru.html" aria-current="page">RU</a></div></div></div></div></header>
+<main id="main" class="wrap practice-main"><div class="chapter-hero practical-cover"><p class="eyebrow">Практическая работа A3</p><h1>Примеры использования переменных, типов данных и операций ввода-вывода</h1><div class="resource-actions"><a download href="A3.uz-ru.docx">Скачать Word</a><a href="../../../maruza3/index_ru.html#interactive-lab">Интерактивное задание лекции 3</a></div></div><div class="reading-layout"><aside id="contents" class="toc"><div class="toc-head"><b>Содержание</b><button data-toc-close aria-label="Закрыть">×</button></div><nav aria-label="Содержание"><a href="#plan" data-spy="plan">План работы</a><a href="#section-1" data-spy="section-1">1. Цель работы и ожидаемые результаты</a><a href="#section-2" data-spy="section-2">2. Краткие теоретические сведения</a><a href="#section-3" data-spy="section-3">3. Разбор типовых задач</a><a href="#section-4" data-spy="section-4">4. Учебные упражнения</a><a href="#section-5" data-spy="section-5">5. Практический кейс</a><a href="#section-6" data-spy="section-6">6. Задания для самостоятельной работы</a><a href="#section-7" data-spy="section-7">7. Проверка решений и типичные ошибки</a><a href="#section-8" data-spy="section-8">8. Контрольные вопросы и самопроверка</a><a href="#section-9" data-spy="section-9">9. Требования к результатам работы и критерии оценивания</a><a href="#section-10" data-spy="section-10">10. Ответы и указания для самопроверки</a><a href="#references" data-spy="references">Список использованной литературы</a></nav></aside><div class="scrim" hidden></div><article class="textbook practical-text">
+<p>На библиотечной карточке <code>0007</code> может быть кодом книги, а <code>7</code> — числом экземпляров. В коде нужно сохранить каждый знак. Для количества важна величина. От этого различия зависит выбор типа и то, что программа запомнит при вводе.</p>
+<section id="plan"><h2>План работы</h2>
+<ol>
+<li>Выбрать для каждой величины имя, тип и начальное значение.</li>
+<li>Прочитать несколько значений в заданном порядке и отдельно задать порядок вывода.</li>
+<li>Проследить изменение полей после повторного ввода.</li>
+<li>Проверить карточку музейного экспоната и один индивидуальный вариант на обычных и граничных данных.</li>
+</ol>
+</section><section id="section-1"><h2>1. Цель работы и ожидаемые результаты</h2>
+<p>Цель работы — представить разные по смыслу данные подходящими типами и объяснить, что появится на экране на каждом этапе. Из A1 понадобятся функция <code>main</code>, поток <code>std::cout</code> и сборка программы в режиме C++17. Из A2 — описание входных и выходных данных и ручная проверка. <a href="#ref-1">[1]</a> <a href="#ref-2">[2]</a> <a href="#ref-3">[3]</a></p>
+<p>К концу работы вы сможете выполнить следующие действия.</p>
+<ul>
+<li>Выбрать и обосновать тип для кода, количества, дробного измерения, одной буквы и признака с двумя состояниями.</li>
+<li>Отличить объявление с начальным значением от последующего присваивания, задать постоянную величину с помощью <code>const</code>.</li>
+<li>Прочитать пять значений с помощью <code>std::cin</code> и вывести их в порядке, заданном условием.</li>
+<li>Предсказать состояние после повторного ввода и сверить прогноз с выводом программы строка за строкой.</li>
+</ul>
+</section><section id="section-2"><h2>2. Краткие теоретические сведения</h2>
+<h3 id="section-3">2.1. Имя, тип и текущее значение</h3>
+<p>Запись <code>int copyCount = 0;</code> создаёт целочисленную переменную <code>copyCount</code> и задаёт начальное значение. Последующее <code>copyCount = 12;</code> заменяет текущее значение числом 12. Перед первым чтением значения задайте его явно. Обычная локальная переменная типа <code>int</code> внутри <code>main</code> без инициализации не получает гарантированного нуля. Рассматривая объявление, выделите имя, тип и значение по отдельности. <a href="#ref-4">[4]</a> <a href="#ref-5">[5]</a></p>
+<p>В этой работе начинайте имя с латинской буквы, а дальше используйте буквы, цифры и знак подчёркивания. Имя <code>shelf2</code> допустимо. Имя <code>2shelf</code> начинается с цифры и вызовет ошибку. Регистр имеет значение, поэтому <code>shelf</code> и <code>Shelf</code> — разные идентификаторы. Ключевые слова, например <code>int</code>, предназначены для конструкций языка. Объявление <code>const int deskNumber = 4;</code> фиксирует номер стола обслуживания. Этот номер задаётся в программе один раз. <a href="#ref-4">[4]</a> <a href="#ref-5">[5]</a></p>
+<p><em>Таблица 1. Как смысл величины определяет её тип.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Назначение величины</th>
+<th>Тип C++</th>
+<th>Пример объявления</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Число экземпляров</td>
+<td><code>int</code></td>
+<td><code>int copyCount = 0;</code></td>
+</tr>
+<tr>
+<td>Измерение с дробной частью</td>
+<td><code>double</code></td>
+<td><code>double reading = 0.0;</code></td>
+</tr>
+<tr>
+<td>Одна латинская буква</td>
+<td><code>char</code></td>
+<td><code>char shelf = 'A';</code></td>
+</tr>
+<tr>
+<td>Одно из двух состояний</td>
+<td><code>bool</code></td>
+<td><code>bool available = false;</code></td>
+</tr>
+<tr>
+<td>Код из одного или нескольких знаков</td>
+<td><code>std::string</code></td>
+<td><code>std::string bookCode = &quot;&quot;;</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>7</code> — целое число, <code>'7'</code> — символ цифры, <code>&quot;007&quot;</code> — текст из трёх символов. Символьный литерал заключается в одинарные кавычки, строковый — в двойные. Для <code>std::string</code> подключите заголовок <code>&lt;string&gt;</code>. <a href="#ref-5">[5]</a> <a href="#ref-6">[6]</a></p>
+<h3 id="section-4">2.2. Порядок ввода и вывода</h3>
+<p>Инструкция <code>std::cin &gt;&gt; bookCode &gt;&gt; copyCount;</code> сначала читает код, затем количество. При вводе <code>0007 12</code> переменная <code>bookCode</code> сохранит четыре символа, а <code>copyCount</code> — число 12. Выражение <code>std::cout &lt;&lt; bookCode;</code> печатает текущее значение, запись <code>std::cout &lt;&lt; &quot;bookCode&quot;;</code> — буквы внутри кавычек. Одно и то же значение можно вывести дважды, оно от этого не меняется. <a href="#ref-5">[5]</a></p>
+<p>Для <code>std::cin</code> и <code>std::cout</code> в программах ниже подключают <code>&lt;iostream&gt;</code>. Разделяйте значения пробелами или переходом на следующую строку. Операция <code>&gt;&gt;</code> для <code>std::string</code> читает одно слово до ближайшего пробельного разделителя. Код вводите без кавычек. Для <code>char</code> введите одну латинскую букву, для <code>bool</code> — <code>0</code> или <code>1</code>. При обычных настройках потока <code>false</code> выводится как <code>0</code>, а <code>true</code> — как <code>1</code>. <a href="#ref-5">[5]</a></p>
+<p>Дробную часть отделяйте точкой. Для удобства проверки дробные значения в этой работе выбираются с шагом 0.125 или кратным ему шагом. Стандартный вывод печатает числовое значение. Ввод <code>2.500</code> даёт <code>2.5</code>, а <code>0.0</code> — <code>0</code>. Текстовый код <code>003</code> сохраняет все три знака. Входные данные во всех задачах удовлетворяют ограничениям. В контрольном выводе печатайте только запрошенные значения, без приглашений к вводу и обозначений единиц.</p>
+<h3 id="section-5">2.3. Повторный ввод и преобразование типа</h3>
+<p>Инструкция <code>std::cin &gt;&gt; reading;</code> записывает новое измерение в существующую переменную. Если старое значение понадобится позднее, выведите его до чтения нового или сохраните в отдельной переменной. На рисунке 1 значение <code>reading</code> меняется при втором вводе, а <code>channel</code> продолжает хранить букву, прочитанную при первом.</p>
+<p><img src="figures/update.ru.svg" alt="После первого ввода channel содержит B, reading содержит −3.75. При чтении 0.5 обновляется только reading." /></p>
+<p><em>Рисунок 1. Значения до и после второго ввода.</em></p>
+<p>Иногда из дробного измерения нужна целая часть. Если она представима типом <code>int</code>, выражение <code>static_cast&lt;int&gt;(reading)</code> даёт значение с отброшенной дробной частью. Из <code>-3.75</code> получится <code>-3</code>. Сама переменная <code>reading</code> сохраняет тип <code>double</code>. <a href="#ref-5">[5]</a></p>
+</section><section id="section-3"><h2>3. Разбор типовых задач</h2>
+<p>Каждый пример — отдельная полная программа. Откройте PowerShell в папке с исходным файлом и выполните команды для первого примера. Во втором замените <code>shelf</code> на <code>reading</code>. Чтобы испытать другую последовательность входных данных, достаточно запустить тот же исполняемый файл ещё раз. <a href="#ref-2">[2]</a></p>
+<pre><code class="language-powershell">g++ -std=c++17 -Wall -Wextra -pedantic shelf.cpp -o shelf.exe
+.\shelf.exe
+</code></pre>
+<h3 id="section-7">3.1. Библиотечная карточка</h3>
+<p><strong>Условие.</strong> Сотрудник последовательно вводит код книги, количество экземпляров, букву стеллажа и признак доступности книги для выдачи. Код состоит из 1–8 знаков, допустимы <code>A</code>–<code>Z</code>, <code>0</code>–<code>9</code> и дефис. Количество от 0 до 1000 включительно, стеллаж от <code>A</code> до <code>Z</code>, последний признак — <code>0</code> или <code>1</code>. Признак вводится отдельно. В первой строке выведите номер стола обслуживания 4, во второй — код, в третьей — стеллаж, количество и признак через один пробел.</p>
+<p><strong>Решение.</strong> Чтобы сохранить ведущие нули, прочитаем код как строку. Номер стола общий у всех карточек, поэтому объявим его через <code>const</code>. После чтения положение каждого поля на экране задаётся последовательностью выражений со <code>std::cout</code>. <a href="examples/shelf.cpp">Исходный файл</a></p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+
+int main() {
+    const int deskNumber = 4;
+    std::string bookCode = &quot;&quot;;
+    int copyCount = 0;
+    char shelf = 'A';
+    bool available = false;
+
+    std::cin &gt;&gt; bookCode &gt;&gt; copyCount &gt;&gt; shelf &gt;&gt; available;
+    std::cout &lt;&lt; deskNumber &lt;&lt; '\n' &lt;&lt; bookCode &lt;&lt; '\n';
+    std::cout &lt;&lt; shelf &lt;&lt; ' ' &lt;&lt; copyCount &lt;&lt; ' ' &lt;&lt; available &lt;&lt; '\n';
+    return 0;
+}
+</code></pre>
+<p><strong>Ввод</strong></p>
+<pre><code class="language-text">0007 12 B 1
+</code></pre>
+<p><strong>Ожидаемый вывод</strong></p>
+<pre><code class="language-text">4
+0007
+B 12 1
+</code></pre>
+<p>Проверьте результат вручную. Код <code>0007</code> сохранил все четыре знака, а буква <code>B</code> оказалась в начале третьей строки. Для ввода <code>0 0 A 0</code> строки имеют вид <code>4</code>, <code>0</code> и <code>A 0 0</code>. Здесь одновременно проверяются односимвольный код и нулевое количество экземпляров.</p>
+<h3 id="section-8">3.2. Два последовательных показания термометра</h3>
+<p><strong>Условие.</strong> Сначала даны буква канала (<code>A</code>–<code>Z</code>) и температура (−50…100 °C), затем — вторая температура того же канала. Обе температуры задаются с шагом 0.125 °C. После каждого чтения выведите отдельной строкой канал и текущее измерение через один пробел.</p>
+<p><strong>Решение.</strong> Букву канала прочитаем один раз, температуру — дважды. Первое показание выведем до второго чтения. Тогда второе измерение не изменит содержимое первой выведенной строки. <a href="examples/reading.cpp">Исходный файл</a></p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+
+int main() {
+    char channel = 'A';
+    double reading = 0.0;
+
+    std::cin &gt;&gt; channel &gt;&gt; reading;
+    std::cout &lt;&lt; channel &lt;&lt; ' ' &lt;&lt; reading &lt;&lt; '\n';
+    std::cin &gt;&gt; reading;
+    std::cout &lt;&lt; channel &lt;&lt; ' ' &lt;&lt; reading &lt;&lt; '\n';
+    return 0;
+}
+</code></pre>
+<p><strong>Ввод</strong></p>
+<pre><code class="language-text">B -3.75
+0.5
+</code></pre>
+<p><strong>Ожидаемый вывод</strong></p>
+<pre><code class="language-text">B -3.75
+B 0.5
+</code></pre>
+<p><em>Таблица 2. Пошаговая проверка опыта с рисунка 1.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Шаг</th>
+<th><code>channel</code></th>
+<th style="text-align: right;"><code>reading</code></th>
+<th>Вывод на данном шаге</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Объявления</td>
+<td><code>'A'</code></td>
+<td style="text-align: right;">0.0</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Первое чтение</td>
+<td><code>'B'</code></td>
+<td style="text-align: right;">−3.75</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Первый вывод</td>
+<td><code>'B'</code></td>
+<td style="text-align: right;">−3.75</td>
+<td><code>B -3.75</code></td>
+</tr>
+<tr>
+<td>Второе чтение</td>
+<td><code>'B'</code></td>
+<td style="text-align: right;">0.5</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Второй вывод</td>
+<td><code>'B'</code></td>
+<td style="text-align: right;">0.5</td>
+<td><code>B 0.5</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Чтобы проверить обе границы за один запуск, введите <code>A -50</code>, затем <code>100</code>. Ожидаются строки <code>A -50</code> и <code>A 100</code>. Если оба измерения равны <code>0</code>, а канал <code>Z</code>, строка <code>Z 0</code> появится дважды.</p>
+</section><section id="section-4"><h2>4. Учебные упражнения</h2>
+<p><strong>4.1. Паспорт данных.</strong> Номер панели установки всегда равен 6. Код карточки <code>00031</code>, сектор <code>C</code>, количество пробирок 8, объём жидкости 2.5 мл, признак закрытой крышки <code>1</code>. Для каждой величины запишите имя, тип, начальное значение и смысл. Обоснуйте, какую величину объявить с <code>const</code>. <a href="#ref-3">[3]</a> <a href="#ref-6">[6]</a></p>
+<p><strong>4.2. Две ошибки в объявлениях.</strong> Поместите фрагмент в <code>main</code>. Исправьте ошибки с учётом назначения величин. Номер панели всегда равен 6, сектор обозначается одной буквой <code>C</code>.</p>
+<p><strong>Код с ошибкой</strong></p>
+<pre><code class="language-cpp">const int panelNumber = 6;
+panelNumber = 7;
+char sector = &quot;C&quot;;
+</code></pre>
+<p><strong>4.3. Порядок ввода.</strong> Выберите начальные значения для <code>std::string code</code>, <code>int count</code> и <code>char sector</code>. Прочитайте <code>0008 12 B</code> одной инструкцией, затем выведите <code>B 0008 12</code> одной строкой. Код подчиняется ограничениям из 3.1, число лежит в диапазоне 0–1000, буква — в диапазоне <code>A</code>–<code>Z</code>. Проверьте также ввод <code>A2 0 Z</code>. Заранее запишите предполагаемый вывод, чтобы сверить каждый знак и каждый пробел. <a href="#ref-7">[7]</a></p>
+<p><strong>Дополнительный опыт.</strong> В копии примера 3.2 после каждой температуры выведите на той же строке один пробел и <code>static_cast&lt;int&gt;(reading)</code>. Сначала определите вручную результат преобразования для <code>-3.75</code>, <code>-0.5</code>, <code>0</code> и <code>4.75</code>.</p>
+</section><section id="section-5"><h2>5. Практический кейс</h2>
+<p><strong>Перемещение музейного экспоната.</strong> Смотрителю нужны две записи, по которым видно, из какого зала и сектора перенесли экспонат и где он находится теперь. Номер учётного пункта 8 хранится в программе как константа.</p>
+<p><strong>Ввод.</strong> Первая группа состоит из инвентарного кода (1–8 знаков, <code>A</code>–<code>Z</code>, <code>0</code>–<code>9</code>, дефис), номера зала (1–12), массы (0.25–25 кг с шагом 0.25 кг), сектора (<code>A</code>–<code>D</code>) и признака наличия этикетки (<code>0</code> или <code>1</code>). Во второй группе идут новый номер зала и новый сектор. Для обеих групп действуют одинаковые ограничения, оба конца диапазонов входят в них. Идентификаторы не имеют единиц измерения. Можно считать, что все данные допустимы.</p>
+<p><strong>Вывод.</strong> До и после перемещения напечатайте по одной строке. В каждой строке выведите номер пункта, код, зал, массу, сектор и признак, разделяя соседние значения одним пробелом. Завершайте строку переходом на следующую. Массу печатайте, как описано в 2.2, код — с ведущими нулями. Если зал и сектор остались прежними, обе строки совпадут.</p>
+<p><strong>Пример ввода</strong></p>
+<pre><code class="language-text">0042 3 1.25 B 1
+7 C
+</code></pre>
+<p><strong>Ожидаемый вывод</strong></p>
+<pre><code class="language-text">8 0042 3 1.25 B 1
+8 0042 7 1.25 C 1
+</code></pre>
+<p><strong>Обязательная работа.</strong> В паспорте данных укажите типы, единицы, границы и поля, которые требуется обновить. Прочитайте первую группу и напечатайте запись. Затем прочитайте только два новых значения и напечатайте вторую запись. Испытайте граничные случаи из раздела 7 и приведите собственный тест с пояснением, что он проверяет.</p>
+<p><strong>Критерий приёмки.</strong> Программа собирается в режиме C++17 и печатает ровно две строки для каждого теста. Номер пункта 8, код, масса и признак сохраняются в обеих строках. Зал и сектор во второй строке соответствуют второй группе ввода. <strong>Дополнительное задание.</strong> В отдельной копии выведите третьей строкой целую часть массы, полученную с помощью <code>static_cast&lt;int&gt;</code>. Для 0.25 кг результат этой строки — <code>0</code>.</p>
+</section><section id="section-6"><h2>6. Задания для самостоятельной работы</h2>
+<p><strong>Обязательная работа.</strong> Выполните один назначенный вариант. Во всех вариантах первый ввод имеет порядок <code>C N X L B</code>. C — код записи (1–8 знаков, <code>A</code>–<code>Z</code>, <code>0</code>–<code>9</code> или дефис), N — целое число от 0 до 1000, X — величина типа <code>double</code> в указанных единицах с шагом 0.125, L — одна буква (<code>A</code>–<code>Z</code>), B — логический признак (<code>0</code> — нет, <code>1</code> — да). Обе границы указанного диапазона X включаются. K — постоянный номер учётного пункта, объявите его через <code>const int</code>. Подберите полям содержательные имена и начальные значения. <a href="#ref-6">[6]</a></p>
+<p>После первого ввода напечатайте K и пять полей в заданном порядке, <strong>каждое значение на отдельной строке</strong>. Затем прочитайте заново два поля, указанные в варианте, и выведите ещё шесть строк в том же порядке. Всего получается 12 строк. Для компактности каждая из двух групп ожидаемого вывода ниже записана в одну строку. <strong>Знак ↵ в образце вывода обозначает переход на следующую строку.</strong> Программа не печатает этот знак. Во входных данных пробел служит обычным разделителем. Названия полей и единицы измерения приведены для пояснения.</p>
+<h3 id="section-12">6.1. Паспорт датчика</h3>
+<p>Код C относится к записи «Паспорт датчика». N — число датчиков, X — температура (°C) (−50…100), L — канал, B — наличие сигнала. <code>K = 3</code>. Порядок вывода <code>K C N X L B</code>. Второй ввод <code>X B</code>.</p>
+<p>Введите <code>00084 8 -4.25 C 0</code>, затем <code>-2.5 1</code>. Шесть строк до обновления — <code>3</code> ↵ <code>00084</code> ↵ <code>8</code> ↵ <code>-4.25</code> ↵ <code>C</code> ↵ <code>0</code>. Следующие шесть — <code>3</code> ↵ <code>00084</code> ↵ <code>8</code> ↵ <code>-2.5</code> ↵ <code>C</code> ↵ <code>1</code>.</p>
+<h3 id="section-13">6.2. Учебный сеанс</h3>
+<p>Код C относится к записи «Учебный сеанс». N — номер места, X — длительность (ч) (0.125…24), L — режим, B — активность сеанса. <code>K = 5</code>. Порядок вывода <code>K C L N X B</code>. Второй ввод <code>L X</code>.</p>
+<p>Введите <code>S-08 17 1.5 A 0</code>, затем <code>B 2.25</code>. Шесть строк до обновления — <code>5</code> ↵ <code>S-08</code> ↵ <code>A</code> ↵ <code>17</code> ↵ <code>1.5</code> ↵ <code>0</code>. Следующие шесть — <code>5</code> ↵ <code>S-08</code> ↵ <code>B</code> ↵ <code>17</code> ↵ <code>2.25</code> ↵ <code>0</code>.</p>
+<h3 id="section-14">6.3. Этикетка образца</h3>
+<p>Код C относится к записи «Этикетка образца». N — номер партии, X — масса (кг) (0.125…1000), L — сектор, B — наличие отметки. <code>K = 4</code>. Порядок вывода <code>K N C X L B</code>. Второй ввод <code>C B</code>.</p>
+<p>Введите <code>00912 6 0.125 C 1</code>, затем <code>00006 0</code>. Шесть строк до обновления — <code>4</code> ↵ <code>6</code> ↵ <code>00912</code> ↵ <code>0.125</code> ↵ <code>C</code> ↵ <code>1</code>. Следующие шесть — <code>4</code> ↵ <code>6</code> ↵ <code>00006</code> ↵ <code>0.125</code> ↵ <code>C</code> ↵ <code>0</code>.</p>
+<h3 id="section-15">6.4. Измерительный канал</h3>
+<p>Код C относится к записи «Измерительный канал». N — номер канала, X — напряжение (В) (0…1000), L — категория, B — наличие сигнала. <code>K = 7</code>. Порядок вывода <code>K C N L X B</code>. Второй ввод <code>X L</code>.</p>
+<p>Введите <code>M-07 4 12.5 D 1</code>, затем <code>9.75 E</code>. Шесть строк до обновления — <code>7</code> ↵ <code>M-07</code> ↵ <code>4</code> ↵ <code>D</code> ↵ <code>12.5</code> ↵ <code>1</code>. Следующие шесть — <code>7</code> ↵ <code>M-07</code> ↵ <code>4</code> ↵ <code>E</code> ↵ <code>9.75</code> ↵ <code>1</code>.</p>
+<h3 id="section-16">6.5. Карточка аудитории</h3>
+<p>Код C относится к записи «Карточка аудитории». N — число мест, X — площадь (м²) (0.125…1000), L — зона, B — аудитория открыта. <code>K = 2</code>. Порядок вывода <code>K L C N X B</code>. Второй ввод <code>N B</code>.</p>
+<p>Введите <code>00305 24 48.5 A 0</code>, затем <code>30 1</code>. Шесть строк до обновления — <code>2</code> ↵ <code>A</code> ↵ <code>00305</code> ↵ <code>24</code> ↵ <code>48.5</code> ↵ <code>0</code>. Следующие шесть — <code>2</code> ↵ <code>A</code> ↵ <code>00305</code> ↵ <code>30</code> ↵ <code>48.5</code> ↵ <code>1</code>.</p>
+<h3 id="section-17">6.6. Испытательная установка</h3>
+<p>Код C относится к записи «Испытательная установка». N — число деталей, X — длина (м) (0.125…1000), L — категория, B — готовность установки. <code>K = 6</code>. Порядок вывода <code>K C L B N X</code>. Второй ввод <code>N X</code>.</p>
+<p>Введите <code>U-09 12 0.75 B 1</code>, затем <code>18 1.25</code>. Шесть строк до обновления — <code>6</code> ↵ <code>U-09</code> ↵ <code>B</code> ↵ <code>1</code> ↵ <code>12</code> ↵ <code>0.75</code>. Следующие шесть — <code>6</code> ↵ <code>U-09</code> ↵ <code>B</code> ↵ <code>1</code> ↵ <code>18</code> ↵ <code>1.25</code>.</p>
+<h3 id="section-18">6.7. Книжный том</h3>
+<p>Код C относится к записи «Книжный том». N — число страниц, X — толщина (см) (0.125…100), L — стеллаж, B — переплёт готов. <code>K = 9</code>. Порядок вывода <code>K L C N B X</code>. Второй ввод <code>N L</code>.</p>
+<p>Введите <code>B026 96 1.75 D 1</code>, затем <code>120 F</code>. Шесть строк до обновления — <code>9</code> ↵ <code>D</code> ↵ <code>B026</code> ↵ <code>96</code> ↵ <code>1</code> ↵ <code>1.75</code>. Следующие шесть — <code>9</code> ↵ <code>F</code> ↵ <code>B026</code> ↵ <code>120</code> ↵ <code>1</code> ↵ <code>1.75</code>.</p>
+<h3 id="section-19">6.8. Партия груза</h3>
+<p>Код C относится к записи «Партия груза». N — число коробок, X — общая масса (кг) (0…1000), L — зона склада, B — партия опломбирована. <code>K = 8</code>. Порядок вывода <code>K C B X L N</code>. Второй ввод <code>X B</code>.</p>
+<p>Введите <code>00017 6 32.5 K 0</code>, затем <code>33.25 1</code>. Шесть строк до обновления — <code>8</code> ↵ <code>00017</code> ↵ <code>0</code> ↵ <code>32.5</code> ↵ <code>K</code> ↵ <code>6</code>. Следующие шесть — <code>8</code> ↵ <code>00017</code> ↵ <code>1</code> ↵ <code>33.25</code> ↵ <code>K</code> ↵ <code>6</code>.</p>
+<h3 id="section-20">6.9. Фотоархив</h3>
+<p>Код C относится к записи «Фотоархив». N — число кадров, X — общий объём файлов (МБ) (0…1000), L — группа альбома, B — резервная копия создана. <code>K = 12</code>. Порядок вывода <code>K C N B L X</code>. Второй ввод <code>C X</code>.</p>
+<p>Введите <code>P008 18 45.5 F 1</code>, затем <code>P009 48.125</code>. Шесть строк до обновления — <code>12</code> ↵ <code>P008</code> ↵ <code>18</code> ↵ <code>1</code> ↵ <code>F</code> ↵ <code>45.5</code>. Следующие шесть — <code>12</code> ↵ <code>P009</code> ↵ <code>18</code> ↵ <code>1</code> ↵ <code>F</code> ↵ <code>48.125</code>.</p>
+<h3 id="section-21">6.10. Объявление на остановке</h3>
+<p>Код C относится к записи «Объявление на остановке». N — номер платформы, X — время ожидания (мин) (0…100), L — направление, B — рейс подтверждён. <code>K = 10</code>. Порядок вывода <code>K C L X N B</code>. Второй ввод <code>N X</code>.</p>
+<p>Введите <code>R-2 3 4.5 E 0</code>, затем <code>5 2.25</code>. Шесть строк до обновления — <code>10</code> ↵ <code>R-2</code> ↵ <code>E</code> ↵ <code>4.5</code> ↵ <code>3</code> ↵ <code>0</code>. Следующие шесть — <code>10</code> ↵ <code>R-2</code> ↵ <code>E</code> ↵ <code>2.25</code> ↵ <code>5</code> ↵ <code>0</code>.</p>
+<h3 id="section-22">6.11. Проба воды</h3>
+<p>Код C относится к записи «Проба воды». N — номер пробы, X — объём (л) (0.125…100), L — тип ёмкости, B — ёмкость закрыта. <code>K = 11</code>. Порядок вывода <code>K N C L B X</code>. Второй ввод <code>C L</code>.</p>
+<p>Введите <code>0028 7 0.875 G 1</code>, затем <code>0029 H</code>. Шесть строк до обновления — <code>11</code> ↵ <code>7</code> ↵ <code>0028</code> ↵ <code>G</code> ↵ <code>1</code> ↵ <code>0.875</code>. Следующие шесть — <code>11</code> ↵ <code>7</code> ↵ <code>0029</code> ↵ <code>H</code> ↵ <code>1</code> ↵ <code>0.875</code>.</p>
+<h3 id="section-23">6.12. Заказ плаката</h3>
+<p>Код C относится к записи «Заказ плаката». N — число экземпляров, X — ширина (см) (0.125…1000), L — тип бумаги, B — макет утверждён. <code>K = 13</code>. Порядок вывода <code>K B L N C X</code>. Второй ввод <code>B N</code>.</p>
+<p>Введите <code>PR-6 20 42 A 0</code>, затем <code>1 25</code>. Шесть строк до обновления — <code>13</code> ↵ <code>0</code> ↵ <code>A</code> ↵ <code>20</code> ↵ <code>PR-6</code> ↵ <code>42</code>. Следующие шесть — <code>13</code> ↵ <code>1</code> ↵ <code>A</code> ↵ <code>25</code> ↵ <code>PR-6</code> ↵ <code>42</code>.</p>
+<h3 id="section-24">6.13. Аудиозапись</h3>
+<p>Код C относится к записи «Аудиозапись». N — порядковый номер записи, X — длительность (с) (0…1000), L — канал, B — запись прослушана. <code>K = 14</code>. Порядок вывода <code>K X C N L B</code>. Второй ввод <code>L B</code>.</p>
+<p>Введите <code>T-8 11 75.25 L 0</code>, затем <code>R 1</code>. Шесть строк до обновления — <code>14</code> ↵ <code>75.25</code> ↵ <code>T-8</code> ↵ <code>11</code> ↵ <code>L</code> ↵ <code>0</code>. Следующие шесть — <code>14</code> ↵ <code>75.25</code> ↵ <code>T-8</code> ↵ <code>11</code> ↵ <code>R</code> ↵ <code>1</code>.</p>
+<h3 id="section-25">6.14. Журнал теплицы</h3>
+<p>Код C относится к записи «Журнал теплицы». N — номер грядки, X — температура (°C) (−50…100), L — зона, B — форточка открыта. <code>K = 15</code>. Порядок вывода <code>K L C X B N</code>. Второй ввод <code>X N</code>.</p>
+<p>Введите <code>G-3 7 -1.5 A 1</code>, затем <code>0.5 8</code>. Шесть строк до обновления — <code>15</code> ↵ <code>A</code> ↵ <code>G-3</code> ↵ <code>-1.5</code> ↵ <code>1</code> ↵ <code>7</code>. Следующие шесть — <code>15</code> ↵ <code>A</code> ↵ <code>G-3</code> ↵ <code>0.5</code> ↵ <code>1</code> ↵ <code>8</code>.</p>
+<h3 id="section-26">6.15. Журнал мастерской</h3>
+<p>Код C относится к записи «Журнал мастерской». N — число инструментов, X — время работы (ч) (0…24), L — смена, B — работа завершена. <code>K = 16</code>. Порядок вывода <code>K B C N L X</code>. Второй ввод <code>C B</code>.</p>
+<p>Введите <code>J-04 6 2.75 D 0</code>, затем <code>J-05 1</code>. Шесть строк до обновления — <code>16</code> ↵ <code>0</code> ↵ <code>J-04</code> ↵ <code>6</code> ↵ <code>D</code> ↵ <code>2.75</code>. Следующие шесть — <code>16</code> ↵ <code>1</code> ↵ <code>J-05</code> ↵ <code>6</code> ↵ <code>D</code> ↵ <code>2.75</code>.</p>
+</section><section id="section-7"><h2>7. Проверка решений и типичные ошибки</h2>
+<p><em>Таблица 3. Два граничных случая для карточки экспоната. Каждый столбец вывода содержит одну полную строку.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Первый ввод</th>
+<th>Второй ввод</th>
+<th>Первая строка вывода</th>
+<th>Вторая строка вывода</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0001 1 0.25 A 0</code></td>
+<td><code>1 A</code></td>
+<td><code>8 0001 1 0.25 A 0</code></td>
+<td><code>8 0001 1 0.25 A 0</code></td>
+</tr>
+<tr>
+<td><code>X9 12 25 D 1</code></td>
+<td><code>12 D</code></td>
+<td><code>8 X9 12 25 D 1</code></td>
+<td><code>8 X9 12 25 D 1</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>В строках таблицы новое местоположение совпадает с прежним. Только этими тестами ошибку пропущенного обновления обнаружить нельзя. В примере раздела 5 зал меняется с 3 на 7, а сектор с B на C. Проведите три отдельных запуска индивидуального варианта. Для первого возьмите образец из условия. Для второго выберите допустимую границу и код с ведущим нулём. Для третьего придумайте новую пару входных групп. В совокупности проверьте оба значения признака B. Все три раза запускайте одну и ту же программу.</p>
+<ul>
+<li><strong>Исчезли нули в начале кода.</strong> Прочитайте код как <code>std::string</code>. Для целого значения <code>std::cout</code> использует обычную десятичную запись.</li>
+<li><strong>Третье поле оказалось не на своём месте.</strong> Проследите по операциям <code>&gt;&gt;</code>, в какую переменную попадает каждое значение. Отдельно сверьте порядок <code>&lt;&lt;</code> с требованием к выводу.</li>
+<li><strong>В обеих записях появились последние значения.</strong> Проверьте, выполнен ли первый вывод до чтения второй группы.</li>
+<li><strong>У дроби исчез конечный нуль.</strong> Записи <code>2.50</code> и <code>2.5</code> обозначают одно число. Если необходимо сохранить каждый знак кода или метки, проверьте выбранный тип.</li>
+<li><strong>Получилось <code>0</code>, а ожидалось <code>false</code>.</strong> Записывайте ожидаемый результат с учётом обычного числового вывода логических значений.</li>
+</ul>
+</section><section id="section-8"><h2>8. Контрольные вопросы и самопроверка</h2>
+<p><strong>Открытые вопросы</strong></p>
+<ol>
+<li>Почему одну и ту же запись <code>007</code> для кода книги и для количества экземпляров следует читать по-разному?</li>
+<li>Когда обнаружится попытка изменить номер учётного пункта с <code>const</code>? Какой тест выявит ошибочную замену номера, если переменная обычная?</li>
+<li>Если переставить объявления, какая инструкция всё равно определит, куда попадёт первое входное значение?</li>
+<li>Какой пример позволит заметить, что при двух измерениях первое показание затёрто раньше времени?</li>
+<li>Что проверяют два теста карточки экспоната, когда зал и сектор оба остаются прежними или оба меняются?</li>
+<li>Как объяснить результат <code>static_cast&lt;int&gt;(-0.5)</code>? Почему исходная переменная типа <code>double</code> сохраняет своё значение?</li>
+</ol>
+<p><strong>Короткий тест.</strong> В каждом вопросе выберите один ответ.</p>
+<ol>
+<li>Какой литерал подходит для <code>char</code>? A) <code>&quot;B&quot;</code> · B) <code>'B'</code> · C) <code>&quot;BB&quot;</code></li>
+<li>Даны <code>std::string code; std::cin &gt;&gt; code;</code> и ввод <code>A-2 B</code>. Что хранится в <code>code</code>? A) <code>A-2 B</code> · B) <code>B</code> · C) <code>A-2</code></li>
+<li>Что выведет <code>bool ready = true; std::cout &lt;&lt; ready;</code> при обычных настройках? A) <code>1</code> · B) <code>true</code> · C) <code>ready</code></li>
+<li>Чему равно <code>static_cast&lt;int&gt;(t)</code> при <code>double t = -4.75;</code>? A) <code>-5</code> · B) <code>-4</code> · C) <code>4</code></li>
+</ol>
+</section><section id="section-9"><h2>9. Требования к результатам работы и критерии оценивания</h2>
+<p>Укажите имя, группу, дату и номер варианта. Сдайте ответы к 4.1–4.3, исходные файлы <code>.cpp</code> кейса и одного индивидуального варианта, таблицу выбора типов и краткое объяснение шагов каждого решения. Для каждой проверки кейса и варианта приложите обе группы ввода, ожидаемый и фактический вывод и результат сравнения. Если вы исправили ошибку, опишите её причину. Дополнительные опыты оформите отдельно. <a href="#ref-2">[2]</a> <a href="#ref-3">[3]</a> <a href="#ref-6">[6]</a></p>
+<p><em>Таблица 4. Рекомендуемые критерии оценивания.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Результат</th>
+<th style="text-align: right;">Баллы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Обоснованы типы, содержательные имена, начальные значения и константа</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Выполнены упражнения и объяснён порядок ввода и вывода</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Проверены оба состояния музейной карточки и граничные значения</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Индивидуальный вариант выводит корректные 12 строк</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Сопоставлены ожидаемые и фактические значения, приведены свой тест и разбор ошибки</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td><strong>Итого</strong></td>
+<td style="text-align: right;"><strong>10</strong></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-10"><h2>10. Ответы и указания для самопроверки</h2>
+<p><strong>Короткий тест.</strong> 1 — <strong>B</strong>. В одинарных кавычках <code>'B'</code> записан символьный литерал. 2 — <strong>C</strong>. Операция <code>&gt;&gt;</code> завершает чтение строки перед первым пробельным разделителем. 3 — <strong>A</strong>. При обычных настройках истинное значение печатается как <code>1</code>. 4 — <strong>B</strong>. Дробная часть отбрасывается в направлении нуля.</p>
+<p><strong>4.1.</strong> Для панели подходит <code>const int</code>, для кода <code>std::string</code>, для сектора <code>char</code>, для числа пробирок <code>int</code>, для объёма <code>double</code>, для признака закрытой крышки <code>bool</code>. <strong>4.2.</strong> Уберите <code>panelNumber = 7;</code> и объявите сектор как <code>char sector = 'C';</code>. <strong>4.3.</strong> Ввод идёт в порядке «код, количество, буква», вывод — «буква, код, количество». Для второго теста ожидается <code>Z A2 0</code>. Четыре целых значения в дополнительном опыте — <code>-3</code>, <code>0</code>, <code>0</code>, <code>4</code>.</p>
+<p><strong>Указания к открытым вопросам.</strong> У текстового кода существенны начальные знаки. Прямое присваивание константе будет отвергнуто компилятором. Сохранность значения обычной переменной проверяют сравнением с ожидаемым в обеих строках. Покажите в коде порядок <code>&gt;&gt;</code> и момент первого вывода. Выберите два различных измерения. Сопоставьте случаи совпадения и смены местоположения. Выражение преобразования типа само по себе не присваивает нового значения исходной <code>t</code>.</p>
+</section><section id="references"><h2>Список использованной литературы</h2>
+<p><a id="ref-1"></a>[1] O. R. Yalgʻashev, E. Sh. Mamayev, <em>Dasturlash I, II-qism fanining oʻquv dasturi</em>. Samarqand: Sharof Rashidov nomidagi Samarqand davlat universiteti, 2026. Семестр 1, темы M3, A1–A4.</p>
+<p><a id="ref-2"></a>[2] <em>Настройка среды программирования, изучение структуры программы и запуск простой программы</em>. A1.docx, практикум курса, 2026.</p>
+<p><a id="ref-3"></a>[3] <em>Входные и выходные данные. Псевдокод и блок-схемы</em>. A2.docx, практикум курса, 2026.</p>
+<p><a id="ref-4"></a>[4] Sh. A. Nazirov, R. V. Qobulov, M. R. Babajanov, <em>C va C++ TILI</em>. Toshkent: TATU, 2012, §§ 1.2–1.3. <a href="https://library-samdukf.uz/wp-content/uploads/2022/12/C-va-C-TILI-oquv-qollanma-A.XAydarov.pdf#page=8">Учебное пособие</a>.</p>
+<p><a id="ref-5"></a>[5] R. Smith (ред.), <em>Working Draft, Standard for Programming Language C++</em>, ISO/IEC JTC1/SC22/WG21, N4659, 2017. <a href="https://timsong-cpp.github.io/cppwp/n4659/lex.name">Identifiers</a> · <a href="https://timsong-cpp.github.io/cppwp/n4659/dcl.init">Initializers</a> · <a href="https://timsong-cpp.github.io/cppwp/n4659/dcl.type.cv">The cv-qualifiers</a> · <a href="https://timsong-cpp.github.io/cppwp/n4659/iostream.objects">Standard iostream objects</a> · <a href="https://timsong-cpp.github.io/cppwp/n4659/string.io">Inserters and extractors</a> · <a href="https://timsong-cpp.github.io/cppwp/n4659/facet.num.get.virtuals">Numeric input</a> · <a href="https://timsong-cpp.github.io/cppwp/n4659/conv.fpint">Floating-integral conversions</a>.</p>
+<p><a id="ref-6"></a>[6] <em>Переменные, типы данных и операции ввода-вывода</em>. A3.docx, практикум курса, разд. 1–7.</p>
+<p><a id="ref-7"></a>[7] Д. М. Златопольский, <em>Сборник задач по программированию</em>, 3-е изд., перераб. и доп. Санкт-Петербург: БХВ-Петербург, 2011, гл. 1, с. 3–4. <a href="https://bhv.ru/wp-content/uploads/wpallimport/files/pdfki/view_2065_978-5-9775-0782-0.pdf">Фрагмент издания</a>.</p>
+</section><nav class="lab-neighbours" aria-label="Практическая работа"><a href="../A2/index_ru.html">← A2 · Псевдокод и блок-схема</a><a href="../A4/index_ru.html">A4 · Математические выражения →</a></nav></article></div></main><footer><div class="wrap"><span>Программирование I</span><a href="../index_ru.html">Все практические работы</a></div></footer><button class="to-top" title="Наверх" aria-label="Наверх" hidden>↑</button></body></html>

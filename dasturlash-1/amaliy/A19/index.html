@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>A19-amaliy iş. Fayldan ma’lumotlarni öqiş, qayta işlaş va natijalarni saqlaşga oid misollar</title><link rel="stylesheet" href="../../../css/style.css"><link rel="stylesheet" href="../../../dasturlash-1/amaliy/practice.css"><script defer src="../../../js/main.js"></script></head>
+<body><a class="skip" href="#main">Mazmunga ötiş</a><div class="read-progress" aria-hidden="true"></div><header class="top"><div class="top-in"><a class="brand" href="../../../index.html"><img class="brand-logo" src="../../../assets/samdu-logo.png" width="48" height="48" alt=""><span>Samarqand davlat universiteti</span></a><a class="home-link" href="../index.html">← Barça amaliy işlar</a><div class="right"><button class="toc-toggle" data-toc-toggle aria-controls="contents" aria-expanded="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m3-12h5m-5 4h5m-5 4h3"/></svg><span>Mundarija</span></button><div class="controls"><div class="font-tools" role="group" aria-label="Matn ölçami">
+<button data-size="-2" title="Matnni kiçraytiriş">A−</button><button data-size="0" title="Odatiy ölçam">A</button><button data-size="2" title="Matnni kattalaştiriş">A+</button></div>
+<button class="theme" aria-pressed="false" aria-label="Tun rejimi" title="Tun rejimi"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14A8 8 0 0110 4a8.5 8.5 0 1010 10z"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<div class="langs" aria-label="Til"><a lang="uz" hreflang="uz" href="index.html" aria-current="page">UZ</a><a lang="ru" hreflang="ru" href="index_ru.html" >RU</a></div></div></div></div></header>
+<main id="main" class="wrap practice-main"><div class="chapter-hero practical-cover"><p class="eyebrow">Amaliy iş A19</p><h1>Fayldan ma’lumotlarni öqiş, qayta işlaş va natijalarni saqlaşga oid misollar</h1><div class="resource-actions"><a download href="A19.uz-ru.docx">Word faylini yuklab oliş</a><a href="../../../maruza15/index.html#interactive-lab">15-ma’ruzaning interaktiv maşqi</a></div></div><div class="reading-layout"><aside id="contents" class="toc"><div class="toc-head"><b>Mundarija</b><button data-toc-close aria-label="Yopiş">×</button></div><nav aria-label="Mundarija"><a href="#plan" data-spy="plan">Iş rejasi</a><a href="#section-1" data-spy="section-1">1. Işning maqsadi va kutiladigan natijalar</a><a href="#section-2" data-spy="section-2">2. Qisqaça nazariy ma’lumot</a><a href="#section-3" data-spy="section-3">3. Namunaviy masalalar tahlili</a><a href="#section-4" data-spy="section-4">4. Öquv maşqlari</a><a href="#section-5" data-spy="section-5">5. Amaliy vaziyatli topşiriq</a><a href="#section-6" data-spy="section-6">6. Mustaqil iş uçun topşiriqlar</a><a href="#section-7" data-spy="section-7">7. Yeçimlarni tekşiriş va odatiy xatolar</a><a href="#section-8" data-spy="section-8">8. Nazorat savollari va özini tekşiriş</a><a href="#section-9" data-spy="section-9">9. Topşiriladigan natijalar va baholaş mezonlari</a><a href="#section-10" data-spy="section-10">10. Özini tekşiriş uçun javoblar va körsatmalar</a><a href="#references" data-spy="references">Foydalanilgan adabiyotlar</a></nav></aside><div class="scrim" hidden></div><article class="textbook practical-text">
+<p>Ertalab yozilgan haroratlar röyxatini keçqurun boşqa dastur tahlil qiladi. Uning natijani öqişi uçun fayl nomi, sonlar tartibi va böş töplam javobi oldindan kelişilgan bölişi kerak.</p>
+<section id="plan"><h2>Iş rejasi</h2>
+<p>Kiriş va natija fayllarining formatini belgilang. Öqilgan qiymatlarni yiğing. Yetişmagan qiymatni nol bilan soliştiring.</p>
+</section><section id="section-1"><h2>1. Işning maqsadi va kutiladigan natijalar</h2>
+<p>A7–A8 dagi sikllar va A12 dagi yiğiş usulidan foydalanasiz. Iş oxirida fayl oqimini oçasiz, har bir ajratib oliş natijasini tekşirasiz, faqat töliq öqilgan ma’lumot asosida hisobot yozasiz. <a href="#ref-1">[1]</a></p>
+</section><section id="section-2"><h2>2. Qisqaça nazariy ma’lumot</h2>
+<p><code>std::ifstream</code> öqiş, <code>std::ofstream</code> yoziş uçun işlatiladi. Nisbiy yöl işga tuşirilgan jarayonning joriy papkasidan boşlanadi. Yoziş uçun oqimni odatiy tartibda oçiş avvalgi fayl mazmunini öçirişi mumkin. Avval kirişni tekşirib, keyin natija faylini oçing. <a href="#ref-2">[2]</a></p>
+<p><code>if (!(input &gt;&gt; x))</code> son muvaffaqiyatli öqilganini tekşiradi. <code>while (!input.eof())</code> bilan keyingi son borligini oldindan bilib bölmaydi. Fayl oxirini aniqlaş va sonni muvaffaqiyatli oliş ikki xil hodisa. Bu bobda boşidagi <code>n</code> keyin neçta son kutilişini bildiradi. <a href="#ref-3">[3]</a></p>
+<p>Oxirgi qiymatdan keyingi böş joylar ruxsat etiladi. <code>std::ws</code> ularni ötkazib yuboradi. Keyin qöşimça belgi qolsa, kiriş formati buzilgan. Natija fayli yopilgandan keyin ham oqim holatini tekşiriş yozişdagi xatoni körişga yordam beradi.</p>
+</section><section id="section-3"><h2>3. Namunaviy masalalar tahlili</h2>
+<h3 id="sovuq-olcovlarni-sanas">3.1. Sovuq ölçovlarni sanaş</h3>
+<p><code>readings.txt</code> faylida <code>n</code> (0–100) va aynan <code>n</code> ta butun harorat (−50…50 °C) bor. <code>summary.txt</code> fayliga manfiy haroratlar soni va barça haroratlar yiğindisini bitta satrda yozing. <code>0</code> uçun javob <code>0 0</code>. Notöğri kirişda <code>INPUT_ERROR</code> xatolar oqimiga çiqadi va çiqiş fayli oçilmaydi.</p>
+<p>Har bir yangi son uçun yiğindini yangilang, nolga nisbatan qiymatni tekşiring. Faqat ikkita hisoblagiç kerak. 100 ta eng katta mutlaq qiymatning yiğindisi 5000 dan oşmaydi.</p>
+<p><strong>Yiğiş va işga tuşiriş.</strong> <code>PowerShell</code> oynasida <code>examples</code> papkasiga öting va quyidagi ikkita buyruqni ketma-ket bajaring.</p>
+<pre><code class="language-powershell">g++ -std=c++17 -Wall -Wextra -pedantic readings.cpp -o app.exe
+.\app.exe
+</code></pre>
+<p>Birinçi işga tuşiriş uçun manba kodi yoniga namunaviy <code>readings.txt</code> fayli qöyilgan. Boşqa sinovlarda şu fayl mazmunini almaştiring.</p>
+<p><strong>Manba fayli</strong> <a href="examples/readings.cpp">readings.cpp</a></p>
+<pre><code class="language-cpp">#include &lt;fstream&gt;
+#include &lt;iostream&gt;
+
+int main() {
+    std::ifstream input(&quot;readings.txt&quot;);
+    int count;
+    if (!(input &gt;&gt; count) || count &lt; 0 || count &gt; 100) {
+        std::cerr &lt;&lt; &quot;INPUT_ERROR\n&quot;;
+        return 1;
+    }
+    int below = 0, total = 0;
+    for (int i = 0; i &lt; count; ++i) {
+        int value;
+        if (!(input &gt;&gt; value) || value &lt; -50 || value &gt; 50) {
+            std::cerr &lt;&lt; &quot;INPUT_ERROR\n&quot;;
+            return 1;
+        }
+        below += (value &lt; 0);
+        total += value;
+    }
+    input &gt;&gt; std::ws;
+    if (input.bad() || !input.eof()) {
+        std::cerr &lt;&lt; &quot;INPUT_ERROR\n&quot;;
+        return 1;
+    }
+    std::ofstream output(&quot;summary.txt&quot;);
+    output &lt;&lt; below &lt;&lt; ' ' &lt;&lt; total &lt;&lt; '\n';
+    output.close();
+    if (!output) {
+        std::cerr &lt;&lt; &quot;OUTPUT_ERROR\n&quot;;
+        return 2;
+    }
+}
+</code></pre>
+<p><code>4 -3 0 5 -2</code> yozuvida (soni, yiğindi) juftligi ketma-ket <code>(1,-3)</code>, <code>(1,-3)</code>, <code>(1,2)</code> va <code>(2,0)</code> böladi. Nol mustaqil ölçov sifatida öqildi. 1-rasmda kiriş tekşiruvi natija faylini oçişdan oldin turadi.</p>
+<p><img src="figures/study.uz.svg" alt="Fayldan hisobotgaça" /></p>
+<p><em>1-rasm. Fayldan hisobotgaça.</em></p>
+<p><em>1-jadval. Namunaviy dastur sinovlari</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Kiriş</th>
+<th>Kutiladigan natija</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>4 -3 0 5 -2</code></td>
+<td><code>2 0</code></td>
+</tr>
+<tr>
+<td><code>0</code></td>
+<td><code>0 0</code></td>
+</tr>
+<tr>
+<td><code>2 -50 50</code></td>
+<td><code>1 0</code></td>
+</tr>
+<tr>
+<td><code>2 5</code></td>
+<td><code>INPUT_ERROR</code></td>
+</tr>
+<tr>
+<td><code>1 7 9</code></td>
+<td><code>INPUT_ERROR</code></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-4"><h2>4. Öquv maşqlari</h2>
+<p><strong>4.1.</strong> Natijani oldindan yozing. <code>3 1 0 -1</code> va <code>3 1 -1</code> orasidagi farq nima?</p>
+<p><strong>4.2.</strong> <code>summary.txt</code> içiga <code>OLD</code> yozing va <code>readings.txt</code> ga <code>1 X</code> qöying. Işga tuşirgaç ikkala oqibatni yozing.</p>
+<p><strong>4.3.</strong> Oxirgi qiymatdan keyin ikkita böş satr qoldiring. Natija özgaradimi? Keyin <code>X</code> belgisini qöşib tajribani takrorlang.</p>
+</section><section id="section-5"><h2>5. Amaliy vaziyatli topşiriq</h2>
+<p>Kutubxonaçi kunlar böyiça qaytarilgan kitoblar sonini saqlaydi. Unga kitob qaytarilgan kunlar soni va jami qaytarilgan kitoblar kerak.</p>
+<p><code>days.txt</code> da avval <code>n</code> (0–31), söng <code>n</code> ta butun son (0–500 kitob). <code>returns.txt</code> da ikkita son bölsin — musbat yozuvlar soni va jami. <code>n=0</code> alohida tekşirilsin. Kiriş yetişmasa, ortiqça qiymat bölsa yoki son oraliqdan çiqsa <code>INPUT_ERROR</code> çiqaring va oldingi hisobotni saqlang.</p>
+<p>Papkada haqiqiy fayllarni yarating. Oddiy va böş röyxatlarni, keyin buzilgan yozuvni sinang. Ixtiyoriy ravişda eng katta kunlik sonni qöşing, böş röyxatda <code>NONE</code> yozing.</p>
+<p><em>2-jadval. Amaliy vaziyat uçun qabul sinovlari</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Kiriş</th>
+<th>Kutiladigan natija</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>5 0 4 2 0 3</code></td>
+<td><code>3 9</code></td>
+</tr>
+<tr>
+<td><code>0</code></td>
+<td><code>0 0</code></td>
+</tr>
+<tr>
+<td><code>2 0 0</code></td>
+<td><code>0 0</code></td>
+</tr>
+<tr>
+<td><code>2 7</code></td>
+<td><code>INPUT_ERROR</code></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-6"><h2>6. Mustaqil iş uçun topşiriqlar</h2>
+<p><strong>Majburiy iş.</strong> Belgilangan bitta variantni bajaring.</p>
+<p>Har bir variant uçun <code>data.txt</code> da avval <code>n</code> (0–100), söng −50…50 oraliqdagi <code>n</code> ta butun qiymat bor. <code>answer.txt</code> ning bir satriga jadvaldagi ikkita körsatkiçni körsatilgan tartibda yozing. Mos qiymat yöq bölsa son va yiğindi 0, ekstremum yoki birinçi qiymat <code>NONE</code>. Notöğri kiriş namunadagi tartibda qaytariladi.</p>
+<p><em>3-jadval. Individual variantlar va ularning sinovlari</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>№</th>
+<th>Qoida va vazifa</th>
+<th>Kiriş</th>
+<th>Kutiladigan natija</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Sovuq kunlar. Manfiylar soni va yiğindisi.</td>
+<td><code>5 -2 0 3 -5 1</code></td>
+<td><code>2 -7</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Savdo. Musbatlar soni va yiğindisi.</td>
+<td><code>4 5 0 -3 2</code></td>
+<td><code>2 7</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Nol belgisi. Nollar soni va birinçi nolning 0 dan boşlangan indeksi, topilmasa <code>NONE</code>.</td>
+<td><code>5 4 0 3 0 0</code></td>
+<td><code>3 1</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Juft ölçov. Juftlar soni va yiğindisi.</td>
+<td><code>4 2 -4 3 0</code></td>
+<td><code>3 -2</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Toq impulslar. Toqlar soni va eng kattasi.</td>
+<td><code>5 -5 -2 0 7 3</code></td>
+<td><code>3 7</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Oğişlar. Mutlaq qiymatlar yiğindisi va eng katta mutlaq qiymat.</td>
+<td><code>4 -3 1 -4 0</code></td>
+<td><code>8 4</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Çegaralar. Eng kiçik va eng katta qiymat.</td>
+<td><code>5 7 -2 7 1 0</code></td>
+<td><code>-2 7</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Nazorat oraliği. [−5,5] içidagi va taşqarisidagi qiymatlar soni.</td>
+<td><code>5 -6 -5 0 5 9</code></td>
+<td><code>3 2</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Ösişlar. Oldingisidan katta qiymatlar soni va ösişlar yiğindisi, birinçi sonni soliştirmang.</td>
+<td><code>5 1 4 4 2 7</code></td>
+<td><code>2 8</code></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Takror. Ketma-ket teng juftlar soni va birinçi juftning çap indeksi (0 dan), yöq bölsa <code>NONE</code>.</td>
+<td><code>5 1 3 3 3 2</code></td>
+<td><code>2 1</code></td>
+</tr>
+<tr>
+<td>11</td>
+<td>Sathdan yuqori. 10 dan kattalar soni va ularning 10 dan ortiq qismlari yiğindisi.</td>
+<td><code>4 10 11 15 -1</code></td>
+<td><code>2 6</code></td>
+</tr>
+<tr>
+<td>12</td>
+<td>Ballar. Eng katta qiymat va uning takrorlaniş soni.</td>
+<td><code>4 6 2 6 1</code></td>
+<td><code>6 2</code></td>
+</tr>
+<tr>
+<td>13</td>
+<td>Qatorlar. Juft va toq indeksdagi qiymatlarning alohida yiğindilari, indeks 0 dan.</td>
+<td><code>5 4 1 2 3 5</code></td>
+<td><code>11 4</code></td>
+</tr>
+<tr>
+<td>14</td>
+<td>Talablar. 3 ga bölinadigan sonlarning eng kiçigi va soni.</td>
+<td><code>5 2 -6 9 0 5</code></td>
+<td><code>-6 3</code></td>
+</tr>
+<tr>
+<td>15</td>
+<td>Hisob. Musbatlar yiğindisi va manfiylar mutlaq qiymatlari yiğindisi.</td>
+<td><code>5 -2 7 0 -3 1</code></td>
+<td><code>8 5</code></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-7"><h2>7. Yeçimlarni tekşiriş va odatiy xatolar</h2>
+<p>Fayl nomidagi bir harf farqi ham oçiş xatosini beradi. Qiymatni öqişdan oldin sikl tanasida sanamang. Xatoda çiqiş faylini bekorga oçib yuborişni <code>OLD</code> nazorat yozuvi bilan tekşiring.</p>
+<p>Namunaviy dastur natijasini 1-jadvalga, amaliy vaziyatni 2-jadvalga soliştiring. Öz variantingiz uçun bitta oddiy, bitta çegaraviy va bitta qöşimça sinov tuzing. Har birida nima tekşirilişini yozing va natijani dasturdan oldin hisoblang.</p>
+</section><section id="section-8"><h2>8. Nazorat savollari va özini tekşiriş</h2>
+<p><strong>Oçiq savollar</strong></p>
+<ol>
+<li>Böş fayl bilan içida <code>0</code> yozilgan fayl qanday farqlanadi?</li>
+<li>Hisobotni qaysi vaqtda oçiş xavfsizroq va nima uçun?</li>
+<li>Faqat <code>eof()</code> ni tekşiriş qaçon yetarli bölmaydi?</li>
+<li>Nolni manfiy son sifatida sanaş xatosini qaysi sinov oçadi?</li>
+<li>Nima uçun çiqiş faylini yopişdan keyin oqim holati tekşiriladi?</li>
+</ol>
+<p><strong>Qisqa test. Har savolda bitta javobni tanlang.</strong></p>
+<ol>
+<li><code>1 0</code> kirişiga namunaviy javob? A) <code>0 0</code> · B) <code>1 0</code> · C) <code>INPUT_ERROR</code></li>
+<li>Öqiş oqimi? A) <code>ofstream</code> · B) <code>ifstream</code> · C) <code>cout</code></li>
+<li><code>2 9</code> yozuvida nima yetişmaydi? A) Fayl nomi · B) Sarlavha · C) Ikkinçi qiymat</li>
+<li>Natijani namunada qayerdan topasiz? A) <code>cerr</code> · B) <code>summary.txt</code> · C) <code>readings.txt</code></li>
+</ol>
+</section><section id="section-9"><h2>9. Topşiriladigan natijalar va baholaş mezonlari</h2>
+<p>Topşiring: amaliy vaziyat va tayinlangan variant uçun C++17 manba kodi, yeçim qadamlarining qisqa izohi, kutilgan va amaldagi natijalar jadvali. Farq bölsa, tuzatilgan joyni va qayta sinov natijasini yozing.</p>
+<p><em>4-jadval. Tavsiya etilgan baholaş mezonlari</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Mezon</th>
+<th>Ball</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fayl formati va kiriş nazorati</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Amaliy vaziyat va individual natijaning töğriligi</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Sinovlar, çegaralar va izoh</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Manba kodi va qayta işga tuşiriş tartibi</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Jami</td>
+<td>10</td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-10"><h2>10. Özini tekşiriş uçun javoblar va körsatmalar</h2>
+<ol>
+<li><strong>A.</strong> Nol manfiy emas, yiğindi ham nol.</li>
+<li><strong>B.</strong> <code>ifstream</code> fayldan dasturga ma’lumot oladi.</li>
+<li><strong>C.</strong> Boşidagi 2 ikkita qiymatni talab qiladi.</li>
+<li><strong>B.</strong> Diagnostika xatolar oqimiga, hisobot faylga yoziladi.</li>
+</ol>
+<p>1-maşqda birinçi fayl <code>1 0</code> beradi, ikkinçisida son yetişmaydi. 2-maşqda <code>OLD</code> saqlanadi va <code>INPUT_ERROR</code> çiqadi.</p>
+</section><section id="references"><h2>Foydalanilgan adabiyotlar</h2>
+<p><a id="ref-1"></a>[1] O. R. Yalğaşev va E. Ş. Mamayev, <em>Dasturlaş I, II-qism fanining öquv dasturi</em>. Samarqand davlat universiteti, 2026. 1-semestr, A19.</p>
+<p><a id="ref-2"></a>[2] Т. А. Павловская, <em>C/C++. Программирование на языке высокого уровня</em>. Санкт-Петербург, Питер, 2003, 280–282 bet. <a href="https://lib.agu.site/files/c-c-programming-in-high-level-language-89bde9fb.pdf#page=280">PDF</a>.</p>
+<p><a id="ref-3"></a>[3] R. Smith (ed.), <em>Working Draft, Standard for Programming Language C++</em>, WG21, N4659, 2017. <a href="https://timsong-cpp.github.io/cppwp/n4659/fstream">fstream</a>, <a href="https://timsong-cpp.github.io/cppwp/n4659/istream.formatted">istream.formatted</a>.</p>
+</section><nav class="lab-neighbours" aria-label="Amaliy iş"><a href="../A18/index.html">← A18 · Nusxa va havola</a><a href="../A20/index.html">A20 · Modulli dastur va sinovlar →</a></nav></article></div></main><footer><div class="wrap"><span>Dasturlaş I</span><a href="../index.html">Barça amaliy işlar</a></div></footer><button class="to-top" title="Yuqoriga" aria-label="Yuqoriga" hidden>↑</button></body></html>

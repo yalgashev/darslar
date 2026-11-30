@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Практическая работа A5. Условные конструкции и программирование разветвляющихся процессов</title><link rel="stylesheet" href="../../../css/style.css"><link rel="stylesheet" href="../../../dasturlash-1/amaliy/practice.css"><script defer src="../../../js/main.js"></script></head>
+<body><a class="skip" href="#main">К содержанию</a><div class="read-progress" aria-hidden="true"></div><header class="top"><div class="top-in"><a class="brand" href="../../../index_ru.html"><img class="brand-logo" src="../../../assets/samdu-logo.png" width="48" height="48" alt=""><span>Самаркандский государственный университет</span></a><a class="home-link" href="../index_ru.html">← Все практические работы</a><div class="right"><button class="toc-toggle" data-toc-toggle aria-controls="contents" aria-expanded="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m3-12h5m-5 4h5m-5 4h3"/></svg><span>Содержание</span></button><div class="controls"><div class="font-tools" role="group" aria-label="Размер текста">
+<button data-size="-2" title="Уменьшить текст">A−</button><button data-size="0" title="Обычный размер">A</button><button data-size="2" title="Увеличить текст">A+</button></div>
+<button class="theme" aria-pressed="false" aria-label="Тёмная тема" title="Тёмная тема"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14A8 8 0 0110 4a8.5 8.5 0 1010 10z"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<div class="langs" aria-label="Язык"><a lang="uz" hreflang="uz" href="index.html" >UZ</a><a lang="ru" hreflang="ru" href="index_ru.html" aria-current="page">RU</a></div></div></div></div></header>
+<main id="main" class="wrap practice-main"><div class="chapter-hero practical-cover"><p class="eyebrow">Практическая работа A5</p><h1>Условные конструкции и программирование разветвляющихся процессов</h1><div class="resource-actions"><a download href="A5.uz-ru.docx">Скачать Word</a><a href="../../../maruza5/index_ru.html#interactive-lab">Интерактивное задание лекции 5</a></div></div><div class="reading-layout"><aside id="contents" class="toc"><div class="toc-head"><b>Содержание</b><button data-toc-close aria-label="Закрыть">×</button></div><nav aria-label="Содержание"><a href="#plan" data-spy="plan">План работы</a><a href="#section-1" data-spy="section-1">1. Цель работы и ожидаемые результаты</a><a href="#section-2" data-spy="section-2">2. Краткие теоретические сведения</a><a href="#section-3" data-spy="section-3">3. Разбор типовых задач</a><a href="#section-4" data-spy="section-4">4. Учебные упражнения</a><a href="#section-5" data-spy="section-5">5. Практический кейс</a><a href="#section-6" data-spy="section-6">6. Задания для самостоятельной работы</a><a href="#section-7" data-spy="section-7">7. Проверка решений и типичные ошибки</a><a href="#section-8" data-spy="section-8">8. Контрольные вопросы и самопроверка</a><a href="#section-9" data-spy="section-9">9. Требования к результатам работы и критерии оценивания</a><a href="#section-10" data-spy="section-10">10. Ответы и указания для самопроверки</a><a href="#references" data-spy="references">Список использованной литературы</a></nav></aside><div class="scrim" hidden></div><article class="textbook practical-text">
+<p>Наличие свободного места ещё не отвечает на вопрос, поместится ли в зале вся группа. Выбор ветви начинается с точного условия. <a href="#ref-1">[1]</a></p>
+<section id="plan"><h2>План работы</h2>
+<ol>
+<li>Составить условие по требованию.</li>
+<li>Отнести равенство к нужной ветви.</li>
+<li>Испытать значения по обе стороны границы.</li>
+</ol>
+</section><section id="section-1"><h2>1. Цель работы и ожидаемые результаты</h2>
+<p>Используя вычисления из A4, составьте программу C++17, которая выбирает один из двух результатов. <a href="#ref-1">[1]</a> <a href="#ref-2">[2]</a></p>
+<ul>
+<li>Объясните оба значения условия.</li>
+<li>Объедините несколько требований логическими операциями.</li>
+<li>Найдёте ошибку на равенстве и соседних значениях.</li>
+</ul>
+</section><section id="section-2"><h2>2. Краткие теоретические сведения</h2>
+<h3 id="section-3">2.1. Полное и неполное ветвление</h3>
+<p>Тело <code>if (condition)</code> выполняется при истинном условии. Ветвь <code>else</code> получает управление при ложном. Короткая форма удобна для изменения заранее заданной суммы при одном условии, например для добавления сбора. Для двух разных сообщений подходит полная форма. <a href="#ref-3">[3]</a></p>
+<h3 id="section-4">2.2. Интервал и равенство</h3>
+<p>Закрытый интервал проверяют как <code>lo &lt;= x &amp;&amp; x &lt;= hi</code>. Если достаточно одного из двух требований, используют <code>||</code>. Запись <code>a == b</code> сравнивает, а <code>a = b</code> изменяет значение. Слово «не менее» включает нижнюю границу. <a href="#ref-4">[4]</a></p>
+</section><section id="section-3"><h2>3. Разбор типовых задач</h2>
+<h3 id="section-6">3.1. Размещение группы в зале</h3>
+<p>Введите целые вместимость <code>capacity</code> (1–500), число занятых мест <code>busy</code> (от 0 до вместимости), численность группы <code>group</code> (1–500). Если вся группа помещается, выведите <code>FIT</code> и остаток мест, иначе <code>WAIT</code> и число недостающих мест.</p>
+<p><strong>Решение.</strong> Вычислите число свободных мест. Равенство с размером группы даёт допуск. Порядок вычитания выбирается в соответствующей ветви, поэтому второе значение всегда неотрицательно.</p>
+<p><strong>Полная программа C++17.</strong> <a href="examples/admission.cpp">Размещение группы в зале</a></p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+
+int main() {
+    int capacity, busy, group;
+    std::cin &gt;&gt; capacity &gt;&gt; busy &gt;&gt; group;
+    int available = capacity - busy;
+    if (group &lt;= available) {
+        std::cout &lt;&lt; &quot;FIT &quot; &lt;&lt; available - group &lt;&lt; '\n';
+    } else {
+        std::cout &lt;&lt; &quot;WAIT &quot; &lt;&lt; group - available &lt;&lt; '\n';
+    }
+    return 0;
+}
+</code></pre>
+<p>На рисунке 1 группа занимает ровно четыре оставшихся места. Один дополнительный человек изменил бы ветвь.</p>
+<p><img src="figures/trace.ru.svg" alt="Выбор при занятии последних мест" /></p>
+<p><em>Рисунок 1. Выбор при занятии последних мест.</em></p>
+<p><em>Таблица 1. Проверка разобранной программы.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Случай</th>
+<th>Ввод</th>
+<th>Ожидаемый вывод</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Есть запас</td>
+<td><code>15 6 4</code></td>
+<td><code>FIT 5</code></td>
+</tr>
+<tr>
+<td>Равенство</td>
+<td><code>10 6 4</code></td>
+<td><code>FIT 0</code></td>
+</tr>
+<tr>
+<td>Не хватает</td>
+<td><code>10 6 5</code></td>
+<td><code>WAIT 1</code></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-4"><h2>4. Учебные упражнения</h2>
+<p><strong>4.1.</strong> Сравните значения <code>x &lt; 10</code> и <code>x &lt;= 10</code> при <code>x = 10</code>.</p>
+<p><strong>4.2.</strong> Исправьте <code>x &gt;= 3 || x &lt;= 8</code> для закрытого интервала 3–8.</p>
+<p><strong>4.3.</strong> Подберите наименьший зал с выводом <code>FIT 0</code>.</p>
+</section><section id="section-5"><h2>5. Практический кейс</h2>
+<p><strong>Условие бесплатной доставки.</strong> Кассир рассчитывает сумму заказа. Доставка бесплатна при покупке не менее чем на 100 денежных единиц либо при наличии абонемента.</p>
+<p>Вход — целая сумма <code>amount</code> (0–1000), затем <code>pass</code> (0 или 1). Единица означает абонемент. В остальных случаях доставка стоит 12 единиц. Выведите одно целое число — итог к оплате.</p>
+<p><strong>Обязательная работа.</strong> Назовите оба основания для бесплатной доставки, составьте одно условие и сравните покупки на 99 и на 100.</p>
+<p>Заранее рассчитайте три ожидаемых ответа из таблицы 3. Решение принимается, если во всех трёх испытаниях порядок и формат вывода соответствуют условию.</p>
+<p><strong>По желанию.</strong> В отдельной версии после итоговой суммы добавьте стоимость доставки.</p>
+</section><section id="section-6"><h2>6. Задания для самостоятельной работы</h2>
+<p>Для одного варианта используйте один <code>if</code> и при необходимости <code>else</code>. Входы заданы в указанном порядке, целые от 0 до 1000, кроме явно оговорённых случаев. Выводите указанные прописные слова или требуемое число. Проведите не менее четырёх разных проверок, охватив обе ветви и границы. Для вопросов истинному ответу соответствует <code>YES</code>, ложному — <code>NO</code>.</p>
+<p><em>Таблица 2. Индивидуальные варианты.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th style="text-align: right;">№</th>
+<th>Условие, порядок входа и выход</th>
+<th>Пример, вход → выход</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>Температура <code>t</code> (−50..50) в пределах 2–8 °C включительно?</td>
+<td><code>8</code> → <code>YES</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Книга была на руках <code>d</code> дней. Свыше 14 дней штраф 3 за каждый лишний день, иначе ноль.</td>
+<td><code>16</code> → <code>6</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Является ли код <code>x</code> четырёхзначным? В этом варианте <code>x</code> от 0 до 99999.</td>
+<td><code>9999</code> → <code>YES</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>Коробка <code>a,b</code> и полка <code>w,h</code> заданы в см, размеры положительны. Поместится ли без поворота?</td>
+<td><code>10 8 12 7</code> → <code>NO</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>План <code>p&gt;0</code>, факт <code>a</code> штук. При выполнении премия <code>a−p+1</code>, иначе 0.</td>
+<td><code>50 50</code> → <code>1</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>Час <code>h</code> (0–23). Библиотека открывается в 9:00 и закрывается в 18:00. Она открыта?</td>
+<td><code>18</code> → <code>NO</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td><code>a,b</code> — состояния двух ламп (0/1). Горит ровно одна?</td>
+<td><code>0 1</code> → <code>YES</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td><code>p,q</code> — очки двух игроков. При ничьей выведите 1, иначе 0.</td>
+<td><code>7 7</code> → <code>1</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>Есть <code>n</code> ящиков по <code>v</code> кг. Можно ли принять груз при пределе 80 кг включительно?</td>
+<td><code>9 9</code> → <code>NO</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td><code>s</code> — накопления, <code>price</code> — цена. Если денег хватает, выведите остаток, иначе <code>-1</code>.</td>
+<td><code>75 80</code> → <code>-1</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td>Тариф на <code>days</code> дней. От 7 дней ставка 8 в день, иначе 10. Выведите плату.</td>
+<td><code>7</code> → <code>56</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td><code>x,y</code> (−50..50) — координаты точки. Лежит ли точка на одной из осей, включая начало координат?</td>
+<td><code>0 -3</code> → <code>YES</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td>Положительные длины <code>a,b,c</code> упорядочены по неубыванию. Можно ли построить треугольник? Необходимо <code>a+b&gt;c</code>.</td>
+<td><code>2 3 5</code> → <code>NO</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td><code>n</code> — число работ, <code>score</code> — баллы. Для сертификата нужно не менее 4 работ и 60 баллов. Достаточно ли?</td>
+<td><code>4 60</code> → <code>YES</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td><code>n</code> — номер места (1–1000). Чётные места находятся у окна. Сидит ли пассажир у окна?</td>
+<td><code>23</code> → <code>NO</code></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-7"><h2>7. Проверка решений и типичные ошибки</h2>
+<p>Возьмите число перед границей, на границе и после неё. Для <code>&amp;&amp;</code> или <code>||</code> проверьте также случаи, когда верна только одна часть. При неверной ветви выпишите значение каждой части отдельно.</p>
+<p><em>Таблица 3. Условие бесплатной доставки.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Случай</th>
+<th>Ввод</th>
+<th>Ожидаемый вывод</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ниже границы</td>
+<td><code>99 0</code></td>
+<td><code>111</code></td>
+</tr>
+<tr>
+<td>Равенство</td>
+<td><code>100 0</code></td>
+<td><code>100</code></td>
+</tr>
+<tr>
+<td>Абонемент</td>
+<td><code>30 1</code></td>
+<td><code>30</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Для своего варианта составьте хотя бы один дополнительный тест с другими значениями. Объясните, какую ошибку он способен обнаружить. При расхождении найдите первый шаг, где фактическое значение отличается от ожидаемого.</p>
+</section><section id="section-8"><h2>8. Контрольные вопросы и самопроверка</h2>
+<p><strong>Вопросы для объяснения</strong></p>
+<ol>
+<li>Когда необходим <code>else</code>?</li>
+<li>Какой тест различает <code>&lt;</code> и <code>&lt;=</code>?</li>
+<li>Когда <code>&amp;&amp;</code> и <code>||</code> дают разные результаты?</li>
+<li>Почему порядок вычитания в двух ветвях разный?</li>
+<li>Как выбрать испытания для обоих концов закрытого интервала?</li>
+</ol>
+<p><strong>Короткий тест. Выберите один ответ.</strong></p>
+<ol>
+<li><code>5 &gt; 5</code>? A) <code>true</code> · B) <code>false</code> · C) <code>5</code></li>
+<li>Как записывают сравнение на равенство? A) <code>==</code> · B) <code>=</code> · C) <code>!=</code></li>
+<li><code>false || true</code>? A) <code>false</code> · B) <code>0</code> · C) <code>true</code></li>
+<li><code>x=2</code> bo‘lsa, <code>x&gt;=2 &amp;&amp; x&lt;4</code>? A) <code>true</code> · B) <code>false</code> · C) <code>4</code></li>
+</ol>
+</section><section id="section-9"><h2>9. Требования к результатам работы и критерии оценивания</h2>
+<p>В отчёте укажите имя, группу, дату, номер варианта и версию компилятора. Представьте ответы к трём упражнениям, редактируемые файлы <code>.cpp</code> для кейса и варианта, описание входа и выхода, краткое обоснование алгоритма. Для каждого испытания зафиксируйте вход, независимо рассчитанный ответ, фактический вывод и результат сравнения.</p>
+<p><em>Таблица 4. Рекомендуемые критерии оценивания.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Проверяемый результат</th>
+<th style="text-align: right;">Баллы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Верно определены данные, границы и формат вывода</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Обоснованы ветви, обработка равенства и составное условие</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Индивидуальный вариант полностью реализован</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Обоснованы проверки, разбор ошибки и собственный тест</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td><strong>Всего</strong></td>
+<td style="text-align: right;"><strong>10</strong></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-10"><h2>10. Ответы и указания для самопроверки</h2>
+<p><strong>Ответы на тест</strong></p>
+<ol>
+<li><strong>B.</strong> Равная величина не больше.</li>
+<li><strong>A.</strong> <code>==</code> сопоставляет два значения.</li>
+<li><strong>C.</strong> Достаточно одного истинного операнда.</li>
+<li><strong>A.</strong> Оба требования выполнены.</li>
+</ol>
+<p><strong>Указания к упражнениям</strong></p>
+<ul>
+<li><strong>4.1.</strong> Первое ложно, второе истинно.</li>
+<li><strong>4.2.</strong> Замените <code>||</code> на <code>&amp;&amp;</code>. Например, 9 должно оказаться вне интервала.</li>
+<li><strong>4.3.</strong> <code>1 0 1</code>. Единственный человек занимает последнее место.</li>
+</ul>
+</section><section id="references"><h2>Список использованной литературы</h2>
+<p><a id="ref-1"></a>[1] O. R. Yalgʻashev, E. Sh. Mamayev, <em>Dasturlash I, II-qism fanining oʻquv dasturi</em>. Самарканд, Самаркандский государственный университет имени Шарофа Рашидова, 2026. A5.</p>
+<p><a id="ref-2"></a>[2] <em>Условные конструкции и программирование разветвляющихся процессов</em>. A5.docx, 2026.</p>
+<p><a id="ref-3"></a>[3] Т. А. Павловская, <em>C/C++. Программирование на языке высокого уровня</em>. СПб., Питер, 2003. Гл. 1, с. 40–44. <a href="https://lib.agu.site/files/c-c-programming-in-high-level-language-89bde9fb.pdf#page=40">PDF</a>.</p>
+<p><a id="ref-4"></a>[4] R. Smith (ed.), <em>Working Draft, Standard for Programming Language C++</em>, ISO/IEC JTC1/SC22/WG21, N4659, 2017. <a href="https://timsong-cpp.github.io/cppwp/n4659/stmt.select">stmt.select</a>.</p>
+</section><nav class="lab-neighbours" aria-label="Практическая работа"><a href="../A4/index_ru.html">← A4 · Математические выражения</a><a href="../A6/index_ru.html">A6 · Выбор из нескольких вариантов →</a></nav></article></div></main><footer><div class="wrap"><span>Программирование I</span><a href="../index_ru.html">Все практические работы</a></div></footer><button class="to-top" title="Наверх" aria-label="Наверх" hidden>↑</button></body></html>

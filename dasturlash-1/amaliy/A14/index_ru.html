@@ -1,0 +1,265 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Практическая работа A14. Примеры линейного и двоичного поиска в последовательностях</title><link rel="stylesheet" href="../../../css/style.css"><link rel="stylesheet" href="../../../dasturlash-1/amaliy/practice.css"><script defer src="../../../js/main.js"></script></head>
+<body><a class="skip" href="#main">К содержанию</a><div class="read-progress" aria-hidden="true"></div><header class="top"><div class="top-in"><a class="brand" href="../../../index_ru.html"><img class="brand-logo" src="../../../assets/samdu-logo.png" width="48" height="48" alt=""><span>Самаркандский государственный университет</span></a><a class="home-link" href="../index_ru.html">← Все практические работы</a><div class="right"><button class="toc-toggle" data-toc-toggle aria-controls="contents" aria-expanded="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m3-12h5m-5 4h5m-5 4h3"/></svg><span>Содержание</span></button><div class="controls"><div class="font-tools" role="group" aria-label="Размер текста">
+<button data-size="-2" title="Уменьшить текст">A−</button><button data-size="0" title="Обычный размер">A</button><button data-size="2" title="Увеличить текст">A+</button></div>
+<button class="theme" aria-pressed="false" aria-label="Тёмная тема" title="Тёмная тема"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14A8 8 0 0110 4a8.5 8.5 0 1010 10z"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<div class="langs" aria-label="Язык"><a lang="uz" hreflang="uz" href="index.html" >UZ</a><a lang="ru" hreflang="ru" href="index_ru.html" aria-current="page">RU</a></div></div></div></div></header>
+<main id="main" class="wrap practice-main"><div class="chapter-hero practical-cover"><p class="eyebrow">Практическая работа A14</p><h1>Примеры линейного и двоичного поиска в последовательностях</h1><div class="resource-actions"><a download href="A14.uz-ru.docx">Скачать Word</a><a href="../../../maruza11/index_ru.html#interactive-lab">Интерактивное задание лекции 11</a></div></div><div class="reading-layout"><aside id="contents" class="toc"><div class="toc-head"><b>Содержание</b><button data-toc-close aria-label="Закрыть">×</button></div><nav aria-label="Содержание"><a href="#plan" data-spy="plan">План работы</a><a href="#section-1" data-spy="section-1">1. Цель работы и ожидаемые результаты</a><a href="#section-2" data-spy="section-2">2. Краткие теоретические сведения</a><a href="#section-3" data-spy="section-3">3. Разбор типовых задач</a><a href="#section-4" data-spy="section-4">4. Учебные упражнения</a><a href="#section-5" data-spy="section-5">5. Практический кейс</a><a href="#section-6" data-spy="section-6">6. Задания для самостоятельной работы</a><a href="#section-7" data-spy="section-7">7. Проверка решений и типичные ошибки</a><a href="#section-8" data-spy="section-8">8. Контрольные вопросы и самопроверка</a><a href="#section-9" data-spy="section-9">9. Требования к результатам работы и критерии оценивания</a><a href="#section-10" data-spy="section-10">10. Ответы и указания для самопроверки</a><a href="#references" data-spy="references">Список использованной литературы</a></nav></aside><div class="scrim" hidden></div><article class="textbook practical-text">
+<p>Если на табло несколько раз встречается результат 4, сообщения «4 найдено» недостаточно. Выбор алгоритма зависит от порядка значений и от того, какую позицию нужно вернуть.</p>
+<section id="plan"><h2>План работы</h2>
+<ol>
+<li>Уточнить условие поиска и систему индексов.</li>
+<li>Сопоставить линейный и двоичный поиск.</li>
+<li>Найти границы повторов и проверить отсутствующий ключ.</li>
+</ol>
+</section><section id="section-1"><h2>1. Цель работы и ожидаемые результаты</h2>
+<p>Используйте массивы и индексы из A12–A13, чтобы найти значение или границу диапазона. <a href="#ref-1">[1]</a></p>
+<ul>
+<li>различаете индекс, элемент и количество элементов;</li>
+<li>обосновываете, какую часть массива можно отбросить;</li>
+<li>составляете проверки для повторов, пустого массива и отсутствующего ключа.</li>
+</ul>
+</section><section id="section-2"><h2>2. Краткие теоретические сведения</h2>
+<p>Линейный поиск проверяет элементы по порядку. Остановка на первом совпадении даёт первый индекс и в неупорядоченном массиве. В худшем случае проверяются <code>n</code> элементов. Для двоичного поиска нужен неубывающий порядок. Если средний элемент меньше ключа, ни он, ни элементы слева не подходят. <a href="#ref-2">[2]</a> <a href="#ref-3">[3]</a></p>
+<p>В полуинтервале <code>[first, past)</code> остаются непроверенные элементы. Всё слева меньше ключа, всё начиная с <code>past</code> не меньше ключа. Даже если средний элемент равен ключу, первое совпадение может быть левее. Поэтому положите <code>past = mid</code>. После сужения граница иногда равна <code>n</code>. Проверьте <code>first &lt; n</code> до обращения к элементу.</p>
+<p>На рисунке 1 показано, как сужается интервал при поиске числа 4.</p>
+<p><img src="figures/bounds.ru.svg" alt="Шаги поиска индекса первой четвёрки." /></p>
+<p><em>Рисунок 1. Шаги поиска индекса первой четвёрки.</em></p>
+</section><section id="section-3"><h2>3. Разбор типовых задач</h2>
+<h3 id="section-4">3.1. Первая позиция заданного балла</h3>
+<p>Прочитайте <code>n</code>, ключ и <code>n</code> целых чисел в неубывающем порядке. <code>0 ≤ n ≤ 1000</code>, ключ и значения от −1000 до 1000. Найдите первый индекс с нуля линейным и двоичным поиском. Напечатайте оба ответа на одной строке. Если совпадений нет, каждый поиск возвращает <code>-1</code>.</p>
+<p>Первая функция возвращает ответ при совпадении. Вторая находит границу значений, не меньших ключа, и отдельно проверяет равенство.</p>
+<p><strong>Полная программа на C++17.</strong> <a href="examples/search.cpp">Исходный файл</a></p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;vector&gt;
+
+int linearFirst(const std::vector&lt;int&gt;&amp; values, int key) {
+    for (int i = 0; i &lt; static_cast&lt;int&gt;(values.size()); ++i) {
+        if (values[i] == key) return i;
+    }
+    return -1;
+}
+
+int binaryFirst(const std::vector&lt;int&gt;&amp; values, int key) {
+    int first = 0;
+    int past = static_cast&lt;int&gt;(values.size());
+    while (first &lt; past) {
+        int mid = first + (past - first) / 2;
+        if (values[mid] &lt; key) first = mid + 1;
+        else past = mid;
+    }
+    if (first &lt; static_cast&lt;int&gt;(values.size()) &amp;&amp; values[first] == key) {
+        return first;
+    }
+    return -1;
+}
+
+int main() {
+    int size = 0, key = 0;
+    std::cin &gt;&gt; size &gt;&gt; key;
+    std::vector&lt;int&gt; values(size);
+    for (int&amp; value : values) std::cin &gt;&gt; value;
+    std::cout &lt;&lt; linearFirst(values, key) &lt;&lt; ' ' &lt;&lt; binaryFirst(values, key) &lt;&lt; '\n';
+}
+</code></pre>
+<p><strong>Ввод</strong></p>
+<pre><code class="language-text">6 4
+2 4 4 4 9 12
+</code></pre>
+<p><strong>Ожидаемый вывод</strong></p>
+<pre><code class="language-text">1 1
+</code></pre>
+<p>Линейный поиск пропускает 2 и останавливается на индексе 1. Двоичный проверяет индексы 3, 1, 0 и получает границы [1, 1). В позиции 1 действительно стоит 4.</p>
+</section><section id="section-4"><h2>4. Учебные упражнения</h2>
+<p><strong>4.1.</strong> Найдите 5 в ряду 3, 5, 5, 8. Какой индекс будет выбран?</p>
+<p><strong>4.2.</strong> Что случится при <code>first = mid</code> в ветке <code>values[mid] &lt; key</code> на одном элементе, меньшем ключа?</p>
+</section><section id="section-5"><h2>5. Практический кейс</h2>
+<p><strong>Даты в архиве.</strong> Архивариусу нужны первый индекс и число записей за день <code>x</code>. После <code>n x</code> даны <code>n</code> неубывающих целых номеров дней года. <code>0 ≤ n ≤ 1000</code>, все номера и <code>x</code> от 1 до 366. Выведите первый индекс и число совпадений или <code>-1 0</code> при отсутствии.</p>
+<p>Найдите двумя двоичными поисками первую позицию не меньше <code>x</code> и первую позицию строго больше <code>x</code>. Обоснуйте, почему их разность даёт количество. Проверьте ответ прямым подсчётом. Приёмка требует точного вывода для всех тестов и сохранения исходного массива. Дополнение: во второй строке выведите последний подходящий индекс или <code>-1</code>.</p>
+<p><em>Таблица 1. Проверки для кейса. ↵ обозначает переход на новую строку, ∅ — пустую строку.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Ввод</th>
+<th>Ожидаемый вывод</th>
+<th>Что проверяется</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>5 3</code> ↵ <code>1 3 3 3 6</code></td>
+<td><code>1 3</code></td>
+<td>Три повтора</td>
+</tr>
+<tr>
+<td><code>0 8</code></td>
+<td><code>-1 0</code></td>
+<td>Пустой архив</td>
+</tr>
+<tr>
+<td><code>3 2</code> ↵ <code>1 3 3</code></td>
+<td><code>-1 0</code></td>
+<td>Пропуск между кодами</td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-6"><h2>6. Задания для самостоятельной работы</h2>
+<p>В первой строке <code>n x</code>, затем <code>n</code> значений. Ограничения и неубывающий порядок как в 3.1. Индексы с нуля. Выход — одно целое. Для отсутствующего индекса выведите <code>-1</code>, для пустой группы при подсчёте — <code>0</code>. Решите задачу проходом и с помощью двоичных границ. Готовую функцию поиска используйте только для сверки.</p>
+<p>Выполните один назначенный вариант. К образцу добавьте граничную проверку и собственный тест. Для каждого заранее запишите ожидаемый вывод.</p>
+<p><em>Таблица 2. Индивидуальные варианты. ↵ обозначает переход на новую строку, ∅ — пустую строку.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>№ и задание</th>
+<th>Пример ввода</th>
+<th>Ожидаемый вывод</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Первый индекс кода <code>x</code> в каталоге.</td>
+<td><code>6 6</code> ↵ <code>1 4 6 6 8 9</code></td>
+<td><code>2</code></td>
+</tr>
+<tr>
+<td>2. Последний индекс минуты <code>x</code> в расписании рейсов.</td>
+<td><code>5 8</code> ↵ <code>2 8 8 8 10</code></td>
+<td><code>3</code></td>
+</tr>
+<tr>
+<td>3. Количество болтов размера <code>x</code> на складе.</td>
+<td><code>5 4</code> ↵ <code>1 1 4 4 4</code></td>
+<td><code>3</code></td>
+</tr>
+<tr>
+<td>4. Индекс первого измерения температуры не ниже <code>x</code>.</td>
+<td><code>4 -2</code> ↵ <code>-8 -4 1 5</code></td>
+<td><code>2</code></td>
+</tr>
+<tr>
+<td>5. Первый индекс результата строго выше <code>x</code>.</td>
+<td><code>4 5</code> ↵ <code>3 5 5 7</code></td>
+<td><code>3</code></td>
+</tr>
+<tr>
+<td>6. Последний индекс цены билета строго ниже <code>x</code>.</td>
+<td><code>5 10</code> ↵ <code>4 6 10 10 12</code></td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td>7. Последний индекс массы груза, не превышающей <code>x</code>.</td>
+<td><code>4 8</code> ↵ <code>3 8 8 12</code></td>
+<td><code>2</code></td>
+</tr>
+<tr>
+<td>8. Сколько весов показали значение меньше <code>x</code>?</td>
+<td><code>5 4</code> ↵ <code>1 3 4 4 9</code></td>
+<td><code>2</code></td>
+</tr>
+<tr>
+<td>9. Количество результатов строго выше <code>x</code>.</td>
+<td><code>5 7</code> ↵ <code>3 7 9 9 10</code></td>
+<td><code>3</code></td>
+</tr>
+<tr>
+<td>10. Индекс второй записи о мощности канала, равной <code>x</code>.</td>
+<td><code>6 4</code> ↵ <code>0 2 4 4 4 5</code></td>
+<td><code>3</code></td>
+</tr>
+<tr>
+<td>11. Сколько значений времени не превышают <code>x</code>?</td>
+<td><code>5 2</code> ↵ <code>1 2 2 3 4</code></td>
+<td><code>3</code></td>
+</tr>
+<tr>
+<td>12. Индекс ближайшего к <code>x</code> показания. При равенстве расстояний берите меньшее значение, при повторе — первый индекс.</td>
+<td><code>5 6</code> ↵ <code>2 4 4 8 9</code></td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td>13. Число показаний, отклоняющихся от порога <code>x</code> не более чем на 1.</td>
+<td><code>5 5</code> ↵ <code>3 4 5 6 7</code></td>
+<td><code>3</code></td>
+</tr>
+<tr>
+<td>14. Число отклонений в интервале [−x, x] при положительном <code>x</code>.</td>
+<td><code>6 2</code> ↵ <code>-4 -2 -1 0 2 8</code></td>
+<td><code>4</code></td>
+</tr>
+<tr>
+<td>15. Количество деталей, размер которых отличается от <code>x</code>.</td>
+<td><code>6 3</code> ↵ <code>1 3 3 3 4 5</code></td>
+<td><code>3</code></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-7"><h2>7. Проверка решений и типичные ошибки</h2>
+<p>При пустом списке читать элемент нельзя. Для ключа выше максимума граница равна <code>n</code>. Немедленный возврат при равенстве не гарантирует первый индекс.</p>
+<p>Для дополнительного теста расположите значения по обе стороны ключа. Определите индекс вручную и выпишите <code>first, mid, past</code> на каждом шаге. Интервал не должен расширяться.</p>
+</section><section id="section-8"><h2>8. Контрольные вопросы и самопроверка</h2>
+<p><strong>Вопросы для обсуждения</strong></p>
+<ol>
+<li>Почему в несортированном массиве нельзя отбросить половину?</li>
+<li>Зачем при равенстве идти левее?</li>
+<li>Когда для единственного запроса невыгодно сначала сортировать массив?</li>
+<li>Что означает граница <code>n</code> в результате поиска?</li>
+<li>Как получить количество повторов из двух границ?</li>
+</ol>
+<p><strong>Короткий тест. Выберите один ответ.</strong></p>
+<ol>
+<li>Первый индекс 5 в ряду 5, 5, 8? A) 0 · B) 1 · C) 2</li>
+<li>Сколько элементов в <code>[2, 5)</code>? A) 2 · B) 3 · C) 4</li>
+<li>Какое условие нужно для двоичного поиска? A) положительность · B) чётная длина · C) упорядоченность</li>
+<li>Сколько элементов просмотрит линейный поиск отсутствующего ключа при длине 8? A) 1 · B) 3 · C) 8</li>
+</ol>
+</section><section id="section-9"><h2>9. Требования к результатам работы и критерии оценивания</h2>
+<p>Обязательны упражнения раздела 4, программа для кейса и один индивидуальный вариант. Укажите в отчёте имя, группу, дату, номер варианта, ограничения и обоснование алгоритма. Для каждой программы приложите редактируемый файл <code>.cpp</code> и таблицу испытаний с входом, ожидаемым и фактическим выводом и итогом сравнения. Дополнение выполните в отдельной копии.</p>
+<p><em>Таблица 3. Рекомендуемые критерии оценивания.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Критерий</th>
+<th style="text-align: right;">Баллы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Описание входа, выхода, границ и решение упражнений</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Объяснение двух способов и границ индексов</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Работающая программа для кейса</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Решение варианта и обоснование алгоритма</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Тесты, трассировка и разбор ошибки</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td><strong>Итого</strong></td>
+<td style="text-align: right;"><strong>10</strong></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-10"><h2>10. Ответы и указания для самопроверки</h2>
+<ol>
+<li><strong>A.</strong> Нумерация начинается с нуля.</li>
+<li><strong>B.</strong> Индексы 2, 3, 4.</li>
+<li><strong>C.</strong> Сравнение должно исключать целую часть интервала.</li>
+<li><strong>C.</strong> Потребуется проверить весь массив.</li>
+</ol>
+<p><strong>4.1.</strong> 1. На индексе 2 тоже стоит 5, но это второе совпадение.</p>
+<p><strong>4.2.</strong> В <code>[0, 1)</code> середина равна 0. Интервал останется прежним. Нужен переход <code>first = mid + 1</code>.</p>
+</section><section id="references"><h2>Список использованной литературы</h2>
+<p><a id="ref-1"></a>[1] O. R. Yalgʻashev, E. Sh. Mamayev, <em>Dasturlash I, II-qism fanining oʻquv dasturi</em>. Samarqand, 2026. M11, A14.</p>
+<p><a id="ref-2"></a>[2] Sh. A. Nazirov, R. V. Qobulov, M. R. Babajanov, <em>C va C++ TILI</em>. Toshkent, TATU, 2012. § 3.5. <a href="https://library-samdukf.uz/wp-content/uploads/2022/12/C-va-C-TILI-oquv-qollanma-A.XAydarov.pdf">Учебное пособие</a>.</p>
+<p><a id="ref-3"></a>[3] P. E. Black, “binary search,” <em>Dictionary of Algorithms and Data Structures</em>, NIST, 2022. <a href="https://xlinux.nist.gov/dads/HTML/binarySearch.html">NIST</a>.</p>
+</section><nav class="lab-neighbours" aria-label="Практическая работа"><a href="../A13/index_ru.html">← A13 · Двумерные массивы и матрицы</a><a href="../A15/index_ru.html">A15 · Алгоритмы сортировки →</a></nav></article></div></main><footer><div class="wrap"><span>Программирование I</span><a href="../index_ru.html">Все практические работы</a></div></footer><button class="to-top" title="Наверх" aria-label="Наверх" hidden>↑</button></body></html>

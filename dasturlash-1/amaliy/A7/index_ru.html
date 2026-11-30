@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Практическая работа A7. Программирование повторяющихся процессов по условию</title><link rel="stylesheet" href="../../../css/style.css"><link rel="stylesheet" href="../../../dasturlash-1/amaliy/practice.css"><script defer src="../../../js/main.js"></script></head>
+<body><a class="skip" href="#main">К содержанию</a><div class="read-progress" aria-hidden="true"></div><header class="top"><div class="top-in"><a class="brand" href="../../../index_ru.html"><img class="brand-logo" src="../../../assets/samdu-logo.png" width="48" height="48" alt=""><span>Самаркандский государственный университет</span></a><a class="home-link" href="../index_ru.html">← Все практические работы</a><div class="right"><button class="toc-toggle" data-toc-toggle aria-controls="contents" aria-expanded="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m3-12h5m-5 4h5m-5 4h3"/></svg><span>Содержание</span></button><div class="controls"><div class="font-tools" role="group" aria-label="Размер текста">
+<button data-size="-2" title="Уменьшить текст">A−</button><button data-size="0" title="Обычный размер">A</button><button data-size="2" title="Увеличить текст">A+</button></div>
+<button class="theme" aria-pressed="false" aria-label="Тёмная тема" title="Тёмная тема"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14A8 8 0 0110 4a8.5 8.5 0 1010 10z"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<div class="langs" aria-label="Язык"><a lang="uz" hreflang="uz" href="index.html" >UZ</a><a lang="ru" hreflang="ru" href="index_ru.html" aria-current="page">RU</a></div></div></div></div></header>
+<main id="main" class="wrap practice-main"><div class="chapter-hero practical-cover"><p class="eyebrow">Практическая работа A7</p><h1>Программирование повторяющихся процессов по условию</h1><div class="resource-actions"><a download href="A7.uz-ru.docx">Скачать Word</a><a href="../../../maruza6/index_ru.html#interactive-lab">Интерактивное задание лекции 6</a></div></div><div class="reading-layout"><aside id="contents" class="toc"><div class="toc-head"><b>Содержание</b><button data-toc-close aria-label="Закрыть">×</button></div><nav aria-label="Содержание"><a href="#plan" data-spy="plan">План работы</a><a href="#section-1" data-spy="section-1">1. Цель работы и ожидаемые результаты</a><a href="#section-2" data-spy="section-2">2. Краткие теоретические сведения</a><a href="#section-3" data-spy="section-3">3. Разбор типовых задач</a><a href="#section-4" data-spy="section-4">4. Учебные упражнения</a><a href="#section-5" data-spy="section-5">5. Практический кейс</a><a href="#section-6" data-spy="section-6">6. Задания для самостоятельной работы</a><a href="#section-7" data-spy="section-7">7. Проверка решений и типичные ошибки</a><a href="#section-8" data-spy="section-8">8. Контрольные вопросы и самопроверка</a><a href="#section-9" data-spy="section-9">9. Требования к результатам работы и критерии оценивания</a><a href="#section-10" data-spy="section-10">10. Ответы и указания для самопроверки</a><a href="#references" data-spy="references">Список использованной литературы</a></nav></aside><div class="scrim" hidden></div><article class="textbook practical-text">
+<p>Библиотекарь принимает возвращённые книги партиями. Утром неизвестно, сколько партий поступит. Подсчёт надо завершить при появлении специального признака. <a href="#ref-1">[1]</a></p>
+<section id="plan"><h2>План работы</h2>
+<ol>
+<li>Различить условия продолжения и остановки.</li>
+<li>Задать начальное состояние и обновление.</li>
+<li>Проверить пустой поток и последний шаг.</li>
+</ol>
+</section><section id="section-1"><h2>1. Цель работы и ожидаемые результаты</h2>
+<p>Используйте логическое условие из A6 для цикла, объясните изменение состояния и причину завершения. <a href="#ref-1">[1]</a> <a href="#ref-2">[2]</a></p>
+<ul>
+<li>Выберете между <code>while</code> и <code>do…while</code>.</li>
+<li>Отделите признак завершения от данных.</li>
+<li>Проверите ноль, один и несколько повторов.</li>
+</ul>
+</section><section id="section-2"><h2>2. Краткие теоретические сведения</h2>
+<h3 id="section-3">2.1. Когда проверяют условие?</h3>
+<p><code>while</code> проверяет условие перед телом. Если оно сразу ложно, тело не выполняется. <code>do…while</code> сначала выполняет тело хотя бы раз и только затем проверяет условие. Такая форма подходит, например, когда первую попытку в учебной игре выполняют обязательно. <a href="#ref-3">[3]</a></p>
+<h3 id="section-4">2.2. Завершение процесса</h3>
+<p>Задайте начальное состояние, проверяйте его и обновляйте на каждом повторе. В числовом процессе положительный шаг приближает к цели. При чтении потока каждый повтор получает следующее число, а наличие конечного признака гарантировано. В <code>while (std::cin &gt;&gt; x &amp;&amp; x != 0)</code> значение проверяется после успешного чтения. <a href="#ref-4">[4]</a></p>
+</section><section id="section-3"><h2>3. Разбор типовых задач</h2>
+<h3 id="section-6">3.1. Партии возвращённых книг</h3>
+<p>Положительные целые числа 1–1000 задают партии книг, а последний 0 завершает список. Партий не более 100, завершающий признак гарантирован. В одной строке выведите число партий и общее число книг. Первый элемент может быть нулём.</p>
+<p><strong>Решение.</strong> Оба накопителя начинают с нуля. Каждое прочитанное положительное значение добавляет одну партию и несколько книг. При нуле тело не выполняется, и признак не учитывается.</p>
+<p><strong>Полная программа C++17.</strong> <a href="examples/batch.cpp">Партии возвращённых книг</a></p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+
+int main() {
+    int batch;
+    int count = 0;
+    int total = 0;
+    while (std::cin &gt;&gt; batch &amp;&amp; batch != 0) {
+        ++count;
+        total += batch;
+    }
+    std::cout &lt;&lt; count &lt;&lt; ' ' &lt;&lt; total &lt;&lt; '\n';
+    return 0;
+}
+</code></pre>
+<p>В парах на рисунке 1 сначала указан счётчик, затем сумма. При чтении нуля они сохраняют значения.</p>
+<p><img src="figures/trace.ru.svg" alt="Число партий и сумма на потоке 4, 3, 0" /></p>
+<p><em>Рисунок 1. Число партий и сумма на потоке 4, 3, 0.</em></p>
+<p><em>Таблица 1. Проверка разобранной программы.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Случай</th>
+<th>Ввод</th>
+<th>Ожидаемый вывод</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Две партии</td>
+<td><code>4 3 0</code></td>
+<td><code>2 7</code></td>
+</tr>
+<tr>
+<td>Пустой список</td>
+<td><code>0</code></td>
+<td><code>0 0</code></td>
+</tr>
+<tr>
+<td>Одна партия</td>
+<td><code>1000 0</code></td>
+<td><code>1 1000</code></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-4"><h2>4. Учебные упражнения</h2>
+<p><strong>4.1.</strong> Запишите пары после каждого повтора для <code>2 2 0</code>.</p>
+<p><strong>4.2.</strong> При <code>x=3</code> тело <code>while (x&gt;0)</code> только печатает число. Чего не хватает для завершения?</p>
+<p><strong>4.3.</strong> Сколько раз выполнится увеличение начального <code>x=0</code> при условии <code>x&lt;0</code> в <code>while</code> и <code>do…while</code>?</p>
+</section><section id="section-5"><h2>5. Практический кейс</h2>
+<p><strong>Накопление до цели.</strong> На счёте студента есть деньги. Каждую неделю добавляется одна и та же сумма. Найдите срок достижения цели и итоговый баланс.</p>
+<p><code>start goal step</code> — целые денежные единицы: начальный баланс и цель 0–1000, еженедельное пополнение 1–100. Выведите недели, затем баланс. Если цель уже достигнута, срок равен нулю. Последнее пополнение вносится полностью.</p>
+<p><strong>Обязательная работа.</strong> Выполните расчёт с <code>while</code>. Отделите начальное состояние, проверку и обновление. Объясните, как положительное пополнение гарантирует завершение.</p>
+<p>Заранее рассчитайте три ожидаемых ответа из таблицы 3. Решение принимается, если во всех трёх испытаниях порядок и формат вывода соответствуют условию.</p>
+<p><strong>По желанию.</strong> Третьим числом выведите превышение цели.</p>
+</section><section id="section-6"><h2>6. Задания для самостоятельной работы</h2>
+<p>Для одного варианта используйте цикл с условием. Потоки содержат не более 100 значений и гарантированный указанный признак конца. Если не уточнено иное, целые входы от 0 до 1000. Признак не входит в результат. Проведите минимум три испытания, включая ноль и один повтор, когда это возможно.</p>
+<p><em>Таблица 2. Индивидуальные варианты.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th style="text-align: right;">№</th>
+<th>Условие, порядок входа и выход</th>
+<th>Пример, вход → выход</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>Положительные цены завершает 0. Выведите число и сумму цен строго выше 50.</td>
+<td><code>30 51 60 0</code> → <code>2 111</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Из <code>n</code> листов каждый раз забирают полную стопку <code>k≥1</code>. Выведите число снятых стопок и остаток. Моделируйте каждое вычитание.</td>
+<td><code>17 5</code> → <code>3 2</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Удваивайте <code>x≥1</code> до достижения <code>goal≥1</code>. Выведите число удвоений и конечное значение.</td>
+<td><code>3 20</code> → <code>3 24</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>Отделяя цифры <code>n</code> справа, выведите их число и сумму. У числа 0 одна цифра.</td>
+<td><code>503</code> → <code>3 8</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>Массы от 0 до 1000 кг завершает −1. Выведите последнюю массу или <code>EMPTY</code>, если значений нет.</td>
+<td><code>14 0 8 -1</code> → <code>8</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>Делите <code>n≥1</code> на 2 нацело, пока не останется 1. Выведите число делений.</td>
+<td><code>19</code> → <code>4</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td><code>stock need step</code>. Пока запаса не хватает на заявку, добавляйте <code>step≥1</code>. Выведите число пополнений и остаток после выполнения заявки.</td>
+<td><code>3 11 5</code> → <code>2 2</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>Поток баллов 1–1000 завершает 0. Выведите максимум и число его появлений. Для пустого потока <code>0 0</code>.</td>
+<td><code>8 4 8 0</code> → <code>8 2</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>Последовательно отбросьте конечные нули числа <code>n≥1</code>. Выведите число отброшенных нулей и оставшееся число.</td>
+<td><code>700</code> → <code>2 7</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>Для положительных <code>a,b</code> вычитайте меньшее из большего до равенства. Выведите число вычитаний и общее конечное значение.</td>
+<td><code>12 8</code> → <code>2 4</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td>Положительные дневные осадки (мм) завершаются нулём. Найдите первый день, когда сумма достигла 10, иначе выведите 0. Первый день имеет номер 1.</td>
+<td><code>3 2 6 9 0</code> → <code>3</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td><code>balance price</code>. Покупайте по одному товару, пока хватает средств. Начальная цена <code>price≥1</code>, каждая следующая на 1 выше. Выведите число покупок и остаток.</td>
+<td><code>12 3</code> → <code>3 0</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td>Отделяя десятичные цифры <code>n≥1</code> справа, найдите количество семёрок.</td>
+<td><code>707</code> → <code>2</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td>Заполняйте полку до <code>goal</code> книг: первая партия из одной книги, каждая следующая на одну больше. Выведите число полных партий до цели и их общий объём.</td>
+<td><code>8</code> → <code>4 10</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td>Пока <code>n≥1</code> делится на 3 без остатка, делите его на 3. Выведите число делений и оставшееся число.</td>
+<td><code>81</code> → <code>4 1</code></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-7"><h2>7. Проверка решений и типичные ошибки</h2>
+<p>Если признак попал в счётчик, сравните порядок проверки и увеличения. При незавершении цикла проследите обновление состояния на каждом пути через тело. Для пустого потока ответ определяется начальными значениями.</p>
+<p><em>Таблица 3. Накопление до цели.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Случай</th>
+<th>Ввод</th>
+<th>Ожидаемый вывод</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>С превышением</td>
+<td><code>10 24 6</code></td>
+<td><code>3 28</code></td>
+</tr>
+<tr>
+<td>Равенство на входе</td>
+<td><code>30 30 7</code></td>
+<td><code>0 30</code></td>
+</tr>
+<tr>
+<td>Один шаг</td>
+<td><code>2 5 3</code></td>
+<td><code>1 5</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Для своего варианта составьте хотя бы один дополнительный тест с другими значениями. Объясните, какую ошибку он способен обнаружить. При расхождении найдите первый шаг, где фактическое значение отличается от ожидаемого.</p>
+</section><section id="section-8"><h2>8. Контрольные вопросы и самопроверка</h2>
+<p><strong>Вопросы для объяснения</strong></p>
+<ol>
+<li>Почему счётчик начинают с нуля?</li>
+<li>Как отличить первый элемент от признака конца?</li>
+<li>Какая форма допускает ноль повторов?</li>
+<li>Что произойдёт, если в кейсе разрешить нулевой шаг?</li>
+<li>Какой тест выявит лишний повтор на границе?</li>
+</ol>
+<p><strong>Короткий тест. Выберите один ответ.</strong></p>
+<ol>
+<li>Ввод для пустого потока? A) <code>0</code> · B) <code>1 0</code> · C) <code>-1</code></li>
+<li>Минимум повторов тела <code>do…while</code>? A) 0 · B) 1 · C) 2</li>
+<li>Сумма для <code>3 1 0</code>? A) 2 · B) 3 · C) 4</li>
+<li>При <code>x=4</code> и <code>while(x&lt;4)</code>? A) 0 повторов · B) 1 повтор · C) 4 повтора</li>
+</ol>
+</section><section id="section-9"><h2>9. Требования к результатам работы и критерии оценивания</h2>
+<p>В отчёте укажите имя, группу, дату, номер варианта и версию компилятора. Представьте ответы к трём упражнениям, редактируемые файлы <code>.cpp</code> для кейса и варианта, описание входа и выхода, краткое обоснование алгоритма. Для каждого испытания зафиксируйте вход, независимо рассчитанный ответ, фактический вывод и результат сравнения.</p>
+<p><em>Таблица 4. Рекомендуемые критерии оценивания.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Проверяемый результат</th>
+<th style="text-align: right;">Баллы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Верно определены данные, границы и формат вывода</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Верны условие цикла, обновление и обоснование завершения</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Индивидуальный вариант полностью реализован</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Обоснованы проверки, разбор ошибки и собственный тест</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td><strong>Всего</strong></td>
+<td style="text-align: right;"><strong>10</strong></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-10"><h2>10. Ответы и указания для самопроверки</h2>
+<p><strong>Ответы на тест</strong></p>
+<ol>
+<li><strong>A.</strong> Первое число сразу завершает поток.</li>
+<li><strong>B.</strong> Проверка расположена после тела.</li>
+<li><strong>C.</strong> <code>3 + 1 = 4</code>.</li>
+<li><strong>A.</strong> Начальное условие ложно.</li>
+</ol>
+<p><strong>Указания к упражнениям</strong></p>
+<ul>
+<li><strong>4.1.</strong> <code>1, 2</code>, затем <code>2, 4</code>.</li>
+<li><strong>4.2.</strong> Например, нужно уменьшать <code>x</code> с помощью <code>--x</code>.</li>
+<li><strong>4.3.</strong> 0 и 1. Во втором случае проверка стоит после тела.</li>
+</ul>
+</section><section id="references"><h2>Список использованной литературы</h2>
+<p><a id="ref-1"></a>[1] O. R. Yalgʻashev, E. Sh. Mamayev, <em>Dasturlash I, II-qism fanining oʻquv dasturi</em>. Самарканд, Самаркандский государственный университет имени Шарофа Рашидова, 2026. A7.</p>
+<p><a id="ref-2"></a>[2] <em>Повторение по условию</em>. A7.docx, 2026.</p>
+<p><a id="ref-3"></a>[3] Т. А. Павловская, <em>C/C++. Программирование на языке высокого уровня</em>. СПб., Питер, 2003. Гл. 1, с. 44–49. <a href="https://lib.agu.site/files/c-c-programming-in-high-level-language-89bde9fb.pdf#page=44">PDF</a>.</p>
+<p><a id="ref-4"></a>[4] R. Smith (ed.), <em>Working Draft, Standard for Programming Language C++</em>, ISO/IEC JTC1/SC22/WG21, N4659, 2017. <a href="https://timsong-cpp.github.io/cppwp/n4659/stmt.iter">stmt.iter</a>.</p>
+</section><nav class="lab-neighbours" aria-label="Практическая работа"><a href="../A6/index_ru.html">← A6 · Выбор из нескольких вариантов</a><a href="../A8/index_ru.html">A8 · Циклы со счётчиком и вложенные циклы →</a></nav></article></div></main><footer><div class="wrap"><span>Программирование I</span><a href="../index_ru.html">Все практические работы</a></div></footer><button class="to-top" title="Наверх" aria-label="Наверх" hidden>↑</button></body></html>

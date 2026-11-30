@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Практическая работа A19. Чтение данных из файла, обработка и сохранение результатов</title><link rel="stylesheet" href="../../../css/style.css"><link rel="stylesheet" href="../../../dasturlash-1/amaliy/practice.css"><script defer src="../../../js/main.js"></script></head>
+<body><a class="skip" href="#main">К содержанию</a><div class="read-progress" aria-hidden="true"></div><header class="top"><div class="top-in"><a class="brand" href="../../../index_ru.html"><img class="brand-logo" src="../../../assets/samdu-logo.png" width="48" height="48" alt=""><span>Самаркандский государственный университет</span></a><a class="home-link" href="../index_ru.html">← Все практические работы</a><div class="right"><button class="toc-toggle" data-toc-toggle aria-controls="contents" aria-expanded="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m3-12h5m-5 4h5m-5 4h3"/></svg><span>Содержание</span></button><div class="controls"><div class="font-tools" role="group" aria-label="Размер текста">
+<button data-size="-2" title="Уменьшить текст">A−</button><button data-size="0" title="Обычный размер">A</button><button data-size="2" title="Увеличить текст">A+</button></div>
+<button class="theme" aria-pressed="false" aria-label="Тёмная тема" title="Тёмная тема"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14A8 8 0 0110 4a8.5 8.5 0 1010 10z"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<div class="langs" aria-label="Язык"><a lang="uz" hreflang="uz" href="index.html" >UZ</a><a lang="ru" hreflang="ru" href="index_ru.html" aria-current="page">RU</a></div></div></div></div></header>
+<main id="main" class="wrap practice-main"><div class="chapter-hero practical-cover"><p class="eyebrow">Практическая работа A19</p><h1>Чтение данных из файла, обработка и сохранение результатов</h1><div class="resource-actions"><a download href="A19.uz-ru.docx">Скачать Word</a><a href="../../../maruza15/index_ru.html#interactive-lab">Интерактивное задание лекции 15</a></div></div><div class="reading-layout"><aside id="contents" class="toc"><div class="toc-head"><b>Содержание</b><button data-toc-close aria-label="Закрыть">×</button></div><nav aria-label="Содержание"><a href="#plan" data-spy="plan">План работы</a><a href="#section-1" data-spy="section-1">1. Цель работы и ожидаемые результаты</a><a href="#section-2" data-spy="section-2">2. Краткие теоретические сведения</a><a href="#section-3" data-spy="section-3">3. Разбор типовых задач</a><a href="#section-4" data-spy="section-4">4. Учебные упражнения</a><a href="#section-5" data-spy="section-5">5. Практический кейс</a><a href="#section-6" data-spy="section-6">6. Задания для самостоятельной работы</a><a href="#section-7" data-spy="section-7">7. Проверка решений и типичные ошибки</a><a href="#section-8" data-spy="section-8">8. Контрольные вопросы и самопроверка</a><a href="#section-9" data-spy="section-9">9. Требования к результатам и критерии оценивания</a><a href="#section-10" data-spy="section-10">10. Ответы и указания для самопроверки</a><a href="#references" data-spy="references">Список использованной литературы</a></nav></aside><div class="scrim" hidden></div><article class="textbook practical-text">
+<p>Утренние измерения температуры вечером обрабатывает другая программа. Чтобы она смогла прочитать результат, заранее нужны имя файла, порядок чисел и ответ для пустого набора.</p>
+<section id="plan"><h2>План работы</h2>
+<p>Задайте форматы файлов, накопите результат и сравните отсутствующее значение с явно записанным нулём.</p>
+</section><section id="section-1"><h2>1. Цель работы и ожидаемые результаты</h2>
+<p>Используйте циклы A7–A8 и накопление результатов из A12. Откройте файловый поток, проверьте успешность каждого чтения и сформируйте отчёт только после полного разбора входа. <a href="#ref-1">[1]</a></p>
+</section><section id="section-2"><h2>2. Краткие теоретические сведения</h2>
+<p><code>std::ifstream</code> служит для чтения, <code>std::ofstream</code> для записи. Относительные пути отсчитываются от рабочей папки процесса. При обычном открытии файла для записи прежнее содержимое может быть удалено. Закончите проверку входа до открытия результата. <a href="#ref-2">[2]</a></p>
+<p>Условие <code>if (!(input &gt;&gt; x))</code> проверяет результат извлечения числа. Цикл <code>while (!input.eof())</code> не предсказывает наличие следующего числа. Достижение конца и успешное извлечение значения — разные события. В нашем формате ожидаемое количество задаёт заголовок <code>n</code>. <a href="#ref-3">[3]</a></p>
+<p>Пробелы и переводы строки после последнего числа разрешены. <code>std::ws</code> пропускает их. Если затем остаётся символ, формат нарушен. Проверка состояния после закрытия выходного потока позволяет заметить ошибку записи.</p>
+</section><section id="section-3"><h2>3. Разбор типовых задач</h2>
+<h3 id="section-4">3.1. Подсчёт измерений ниже нуля</h3>
+<p>Файл <code>readings.txt</code> содержит <code>n</code> от 0 до 100 и ровно <code>n</code> целых температур от −50 до 50 °C. В <code>summary.txt</code> запишите одной строкой число отрицательных температур и сумму всех измерений. Для <code>0</code> ответ <code>0 0</code>. При ошибке входа выведите <code>INPUT_ERROR</code> в поток диагностики, не открывая выходной файл.</p>
+<p>При каждом чтении обновите сумму и проверьте знак. Сохранять все измерения не требуется. Модуль суммы для ста допустимых значений не превышает 5000.</p>
+<p><strong>Сборка и запуск.</strong> Перейдите в папку <code>examples</code> в PowerShell и по очереди выполните две команды.</p>
+<pre><code class="language-powershell">g++ -std=c++17 -Wall -Wextra -pedantic readings.cpp -o app.exe
+.\app.exe
+</code></pre>
+<p>Для первого запуска рядом с исходным кодом дан файл <code>readings.txt</code>. Для остальных тестов замените его содержимое.</p>
+<p><strong>Исходный файл</strong> <a href="examples/readings.cpp">readings.cpp</a></p>
+<pre><code class="language-cpp">#include &lt;fstream&gt;
+#include &lt;iostream&gt;
+
+int main() {
+    std::ifstream input(&quot;readings.txt&quot;);
+    int count;
+    if (!(input &gt;&gt; count) || count &lt; 0 || count &gt; 100) {
+        std::cerr &lt;&lt; &quot;INPUT_ERROR\n&quot;;
+        return 1;
+    }
+    int below = 0, total = 0;
+    for (int i = 0; i &lt; count; ++i) {
+        int value;
+        if (!(input &gt;&gt; value) || value &lt; -50 || value &gt; 50) {
+            std::cerr &lt;&lt; &quot;INPUT_ERROR\n&quot;;
+            return 1;
+        }
+        below += (value &lt; 0);
+        total += value;
+    }
+    input &gt;&gt; std::ws;
+    if (input.bad() || !input.eof()) {
+        std::cerr &lt;&lt; &quot;INPUT_ERROR\n&quot;;
+        return 1;
+    }
+    std::ofstream output(&quot;summary.txt&quot;);
+    output &lt;&lt; below &lt;&lt; ' ' &lt;&lt; total &lt;&lt; '\n';
+    output.close();
+    if (!output) {
+        std::cerr &lt;&lt; &quot;OUTPUT_ERROR\n&quot;;
+        return 2;
+    }
+}
+</code></pre>
+<p>Для записи <code>4 -3 0 5 -2</code> пара (число отрицательных, сумма) принимает значения <code>(1,-3)</code>, <code>(1,-3)</code>, <code>(1,2)</code> и <code>(2,0)</code>. Ноль прочитан как отдельное измерение. На рисунке 1 проверка входа предшествует открытию результата.</p>
+<p><img src="figures/study.ru.svg" alt="От входного файла до отчёта" /></p>
+<p><em>Рисунок 1. От входного файла до отчёта.</em></p>
+<p><em>Таблица 1. Тесты программы-примера</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Вход</th>
+<th>Ожидаемый результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>4 -3 0 5 -2</code></td>
+<td><code>2 0</code></td>
+</tr>
+<tr>
+<td><code>0</code></td>
+<td><code>0 0</code></td>
+</tr>
+<tr>
+<td><code>2 -50 50</code></td>
+<td><code>1 0</code></td>
+</tr>
+<tr>
+<td><code>2 5</code></td>
+<td><code>INPUT_ERROR</code></td>
+</tr>
+<tr>
+<td><code>1 7 9</code></td>
+<td><code>INPUT_ERROR</code></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-4"><h2>4. Учебные упражнения</h2>
+<p><strong>4.1.</strong> Предскажите результат для <code>3 1 0 -1</code> и <code>3 1 -1</code>. Чем различаются эти записи?</p>
+<p><strong>4.2.</strong> Запишите <code>OLD</code> в <code>summary.txt</code> и <code>1 X</code> во входной файл. Зафиксируйте состояние отчёта и диагностический вывод после запуска.</p>
+<p><strong>4.3.</strong> Оставьте две пустые строки после последнего числа. Изменится ли отчёт? Повторите опыт, дописав <code>X</code>.</p>
+</section><section id="section-5"><h2>5. Практический кейс</h2>
+<p>Библиотекарь записывает число возвратов по дням. Нужны число дней с возвратами и общее количество книг.</p>
+<p>В <code>days.txt</code> сначала <code>n</code> (0–31), затем <code>n</code> целых от 0 до 500 книг. В <code>returns.txt</code> выведите количество положительных записей и сумму. Отдельно обработайте <code>n=0</code>. При нехватке, избытке или недопустимом значении выдайте <code>INPUT_ERROR</code>, сохранив прежний отчёт.</p>
+<p>Создайте реальные файлы в рабочей папке. Проверьте обычный и пустой список, затем повреждённую запись. В расширении добавьте дневной максимум, а для пустого списка выведите <code>NONE</code>.</p>
+<p><em>Таблица 2. Приёмочные тесты кейса</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Вход</th>
+<th>Ожидаемый результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>5 0 4 2 0 3</code></td>
+<td><code>3 9</code></td>
+</tr>
+<tr>
+<td><code>0</code></td>
+<td><code>0 0</code></td>
+</tr>
+<tr>
+<td><code>2 0 0</code></td>
+<td><code>0 0</code></td>
+</tr>
+<tr>
+<td><code>2 7</code></td>
+<td><code>INPUT_ERROR</code></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-6"><h2>6. Задания для самостоятельной работы</h2>
+<p><strong>Обязательная работа.</strong> Выполните один назначенный вариант.</p>
+<p>Для каждого варианта в <code>data.txt</code> заданы <code>n</code> (0–100) и <code>n</code> целых от −50 до 50. В единственной строке <code>answer.txt</code> запишите два показателя из таблицы в указанном порядке. При отсутствии подходящих значений количество и сумма равны 0, для экстремума или первого значения выведите <code>NONE</code>. Ошибочный ввод обработайте по образцу.</p>
+<p><em>Таблица 3. Индивидуальные варианты и проверочные примеры</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>№</th>
+<th>Правило и задача</th>
+<th>Вход</th>
+<th>Ожидаемый результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Морозные дни. Количество и сумма отрицательных.</td>
+<td><code>5 -2 0 3 -5 1</code></td>
+<td><code>2 -7</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Продажи. Количество и сумма положительных.</td>
+<td><code>4 5 0 -3 2</code></td>
+<td><code>2 7</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Нулевые метки. Число нулей и индекс первого нуля с нуля, при отсутствии <code>NONE</code>.</td>
+<td><code>5 4 0 3 0 0</code></td>
+<td><code>3 1</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Чётные измерения. Количество и сумма чётных.</td>
+<td><code>4 2 -4 3 0</code></td>
+<td><code>3 -2</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Нечётные импульсы. Число и максимум нечётных.</td>
+<td><code>5 -5 -2 0 7 3</code></td>
+<td><code>3 7</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Отклонения. Сумма модулей и максимальный модуль.</td>
+<td><code>4 -3 1 -4 0</code></td>
+<td><code>8 4</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Границы. Минимум и максимум.</td>
+<td><code>5 7 -2 7 1 0</code></td>
+<td><code>-2 7</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Контрольный интервал. Число значений внутри [−5,5] и вне его.</td>
+<td><code>5 -6 -5 0 5 9</code></td>
+<td><code>3 2</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Подъёмы. Количество положительных приращений и их сумма по соседним значениям.</td>
+<td><code>5 1 4 4 2 7</code></td>
+<td><code>2 8</code></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Повторы. Число соседних равных пар и левый индекс первой пары с нуля, при отсутствии <code>NONE</code>.</td>
+<td><code>5 1 3 3 3 2</code></td>
+<td><code>2 1</code></td>
+</tr>
+<tr>
+<td>11</td>
+<td>Выше уровня. Число значений выше 10 и сумма их превышений над 10.</td>
+<td><code>4 10 11 15 -1</code></td>
+<td><code>2 6</code></td>
+</tr>
+<tr>
+<td>12</td>
+<td>Баллы. Максимум и число его появлений.</td>
+<td><code>4 6 2 6 1</code></td>
+<td><code>6 2</code></td>
+</tr>
+<tr>
+<td>13</td>
+<td>Позиции. Отдельно суммы элементов чётных и нечётных индексов, нумерация с 0.</td>
+<td><code>5 4 1 2 3 5</code></td>
+<td><code>11 4</code></td>
+</tr>
+<tr>
+<td>14</td>
+<td>Заявки. Минимум и количество чисел, кратных 3.</td>
+<td><code>5 2 -6 9 0 5</code></td>
+<td><code>-6 3</code></td>
+</tr>
+<tr>
+<td>15</td>
+<td>Баланс. Сумма положительных и сумма модулей отрицательных.</td>
+<td><code>5 -2 7 0 -3 1</code></td>
+<td><code>8 5</code></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-7"><h2>7. Проверка решений и типичные ошибки</h2>
+<p>Даже одна буква в имени файла меняет путь. Увеличивайте счётчик после успешного чтения. Для проверки сохранности прежнего отчёта при ошибке используйте контрольную строку <code>OLD</code>.</p>
+<p>Сверьте программу-пример с таблицей 1, кейс с таблицей 2. Для своего варианта подготовьте обычный, граничный и дополнительный тест. Укажите, что каждый проверяет, и рассчитайте ожидаемый результат до запуска.</p>
+</section><section id="section-8"><h2>8. Контрольные вопросы и самопроверка</h2>
+<p><strong>Открытые вопросы</strong></p>
+<ol>
+<li>Чем пустой файл отличается от файла со значением <code>0</code>?</li>
+<li>Когда следует открывать файл отчёта и почему?</li>
+<li>Когда одной проверки <code>eof()</code> недостаточно?</li>
+<li>Какой тест выявит включение нуля в число отрицательных?</li>
+<li>Зачем проверяют состояние выходного потока после закрытия?</li>
+</ol>
+<p><strong>Короткий тест. В каждом вопросе выберите один ответ.</strong></p>
+<ol>
+<li>Каков ответ для <code>1 0</code>? A) <code>0 0</code> · B) <code>1 0</code> · C) <code>INPUT_ERROR</code></li>
+<li>Какой поток читает файл? A) <code>ofstream</code> · B) <code>ifstream</code> · C) <code>cout</code></li>
+<li>Чего недостаёт записи <code>2 9</code>? A) Имени файла · B) Заголовка · C) Второго значения</li>
+<li>Где находится корректный результат? A) <code>cerr</code> · B) <code>summary.txt</code> · C) <code>readings.txt</code></li>
+</ol>
+</section><section id="section-9"><h2>9. Требования к результатам и критерии оценивания</h2>
+<p>Сдайте исходный код C++17 для кейса и назначенного варианта, краткий разбор решения и таблицу ожидаемых и фактических результатов. При расхождении укажите исправление и результат повторной проверки.</p>
+<p><em>Таблица 4. Рекомендуемые критерии оценивания</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Критерий</th>
+<th>Баллы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Формат файла и проверка входа</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Корректность кейса и индивидуального результата</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Тесты, границы и обоснование</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Исходный код и воспроизводимый запуск</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Итого</td>
+<td>10</td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-10"><h2>10. Ответы и указания для самопроверки</h2>
+<ol>
+<li><strong>A.</strong> Ноль не отрицателен, сумма равна нулю.</li>
+<li><strong>B.</strong> <code>ifstream</code> извлекает данные из файла.</li>
+<li><strong>C.</strong> Заголовок 2 требует двух значений.</li>
+<li><strong>B.</strong> Диагностика направляется в поток ошибок, результат — в файл.</li>
+</ol>
+<p>Для упражнения 1 первый файл даст <code>1 0</code>, во втором недостаёт значения. В упражнении 2 сохраняется <code>OLD</code> и выводится <code>INPUT_ERROR</code>.</p>
+</section><section id="references"><h2>Список использованной литературы</h2>
+<p><a id="ref-1"></a>[1] O. R. Yalgʻashev, E. Sh. Mamayev, <em>Dasturlash I, II-qism fanining oʻquv dasturi</em>. Самаркандский государственный университет, 2026. Семестр 1, A19.</p>
+<p><a id="ref-2"></a>[2] Т. А. Павловская, <em>C/C++. Программирование на языке высокого уровня</em>. Санкт-Петербург, Питер, 2003, 280–282 с. <a href="https://lib.agu.site/files/c-c-programming-in-high-level-language-89bde9fb.pdf#page=280">PDF</a>.</p>
+<p><a id="ref-3"></a>[3] R. Smith (ed.), <em>Working Draft, Standard for Programming Language C++</em>, WG21, N4659, 2017. <a href="https://timsong-cpp.github.io/cppwp/n4659/fstream">fstream</a>, <a href="https://timsong-cpp.github.io/cppwp/n4659/istream.formatted">istream.formatted</a>.</p>
+</section><nav class="lab-neighbours" aria-label="Практическая работа"><a href="../A18/index_ru.html">← A18 · Копирование и ссылки</a><a href="../A20/index_ru.html">A20 · Модульная программа и тестирование →</a></nav></article></div></main><footer><div class="wrap"><span>Программирование I</span><a href="../index_ru.html">Все практические работы</a></div></footer><button class="to-top" title="Наверх" aria-label="Наверх" hidden>↑</button></body></html>

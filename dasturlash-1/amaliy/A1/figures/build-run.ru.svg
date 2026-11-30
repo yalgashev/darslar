@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:lang="ru" width="800" height="286" viewBox="0 0 800 286" role="img" aria-labelledby="title desc">
+  <title id="title">От исходного файла до вывода в терминале</title>
+  <desc id="desc">Файл main.cpp редактируют и сохраняют. Компилятор g++ запускает компиляцию и компоновку. Полученный файл main.exe запускают в PowerShell. Если вывод отличается от образца, исходный код исправляют и программу собирают заново.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M0,0 L8,4 L0,8 Z" fill="#292929"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: Arial, sans-serif; fill: #202020; }
+    .heading { font-size: 19px; font-weight: bold; }
+    .file { font-family: Consolas, 'DejaVu Sans Mono', monospace; font-size: 22px; }
+    .note { font-size: 17px; }
+    .edge-label { font-size: 16px; }
+    .box { fill: #fff; stroke: #343434; stroke-width: 1.7; }
+    .process { fill: #f4f4f4; }
+    .outline { fill: none; stroke: #343434; stroke-width: 1.7; }
+    .edge { fill: none; stroke: #292929; stroke-width: 2; marker-end: url(#arrow); }
+  </style>
+  <rect width="800" height="286" fill="#fff"/>
+  <path class="box" d="M12,12 H325 L350,37 V90 H12 Z"/>
+  <path class="outline" d="M325,12 V37 H350"/>
+  <text class="heading" x="28" y="43">Введите и сохраните код</text>
+  <text class="file" x="28" y="72">main.cpp</text>
+  <rect class="box process" x="450" y="12" width="338" height="78" rx="8"/>
+  <text class="heading" x="467" y="43">Компиляция и компоновка</text>
+  <text class="file" x="467" y="72">g++</text>
+  <path class="box" d="M450,188 H763 L788,213 V274 H450 Z"/>
+  <path class="outline" d="M763,188 V213 H788"/>
+  <text class="heading" x="467" y="221">Исполняемый файл</text>
+  <text class="file" x="467" y="253">main.exe</text>
+  <rect class="box process" x="12" y="188" width="338" height="86" rx="8"/>
+  <text class="heading" x="28" y="211">PowerShell</text>
+  <text class="file" x="28" y="237">.\main.exe</text>
+  <text class="note" x="28" y="260">Проверьте вывод в терминале</text>
+  <path class="edge" d="M352,51 H446"/>
+  <path class="edge" d="M619,92 V184"/>
+  <path class="edge" d="M448,231 H354"/>
+  <text class="edge-label" x="400" y="219" text-anchor="middle">Запуск</text>
+  <path class="edge" d="M181,186 V94" stroke-dasharray="6 5"/>
+  <text class="edge-label" x="194" y="134">Если вывод отличается</text>
+  <text class="edge-label" x="194" y="155">от образца</text>
+</svg>

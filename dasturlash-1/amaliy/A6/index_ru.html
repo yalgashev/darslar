@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Практическая работа A6. Многовариантный выбор и вложенные условия</title><link rel="stylesheet" href="../../../css/style.css"><link rel="stylesheet" href="../../../dasturlash-1/amaliy/practice.css"><script defer src="../../../js/main.js"></script></head>
+<body><a class="skip" href="#main">К содержанию</a><div class="read-progress" aria-hidden="true"></div><header class="top"><div class="top-in"><a class="brand" href="../../../index_ru.html"><img class="brand-logo" src="../../../assets/samdu-logo.png" width="48" height="48" alt=""><span>Самаркандский государственный университет</span></a><a class="home-link" href="../index_ru.html">← Все практические работы</a><div class="right"><button class="toc-toggle" data-toc-toggle aria-controls="contents" aria-expanded="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m3-12h5m-5 4h5m-5 4h3"/></svg><span>Содержание</span></button><div class="controls"><div class="font-tools" role="group" aria-label="Размер текста">
+<button data-size="-2" title="Уменьшить текст">A−</button><button data-size="0" title="Обычный размер">A</button><button data-size="2" title="Увеличить текст">A+</button></div>
+<button class="theme" aria-pressed="false" aria-label="Тёмная тема" title="Тёмная тема"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14A8 8 0 0110 4a8.5 8.5 0 1010 10z"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<div class="langs" aria-label="Язык"><a lang="uz" hreflang="uz" href="index.html" >UZ</a><a lang="ru" hreflang="ru" href="index_ru.html" aria-current="page">RU</a></div></div></div></div></header>
+<main id="main" class="wrap practice-main"><div class="chapter-hero practical-cover"><p class="eyebrow">Практическая работа A6</p><h1>Многовариантный выбор и вложенные условия</h1><div class="resource-actions"><a download href="A6.uz-ru.docx">Скачать Word</a><a href="../../../maruza5/index_ru.html#interactive-lab">Интерактивное задание лекции 5</a></div></div><div class="reading-layout"><aside id="contents" class="toc"><div class="toc-head"><b>Содержание</b><button data-toc-close aria-label="Закрыть">×</button></div><nav aria-label="Содержание"><a href="#plan" data-spy="plan">План работы</a><a href="#section-1" data-spy="section-1">1. Цель работы и ожидаемые результаты</a><a href="#section-2" data-spy="section-2">2. Краткие теоретические сведения</a><a href="#section-3" data-spy="section-3">3. Разбор типовых задач</a><a href="#section-4" data-spy="section-4">4. Учебные упражнения</a><a href="#section-5" data-spy="section-5">5. Практический кейс</a><a href="#section-6" data-spy="section-6">6. Задания для самостоятельной работы</a><a href="#section-7" data-spy="section-7">7. Проверка решений и типичные ошибки</a><a href="#section-8" data-spy="section-8">8. Контрольные вопросы и самопроверка</a><a href="#section-9" data-spy="section-9">9. Требования к результатам работы и критерии оценивания</a><a href="#section-10" data-spy="section-10">10. Ответы и указания для самопроверки</a><a href="#references" data-spy="references">Список использованной литературы</a></nav></aside><div class="scrim" hidden></div><article class="textbook practical-text">
+<p>У камеры хранения есть отдельные режимы проверки состояния и выбора длительности хранения. Минуты влияют на ответ только во втором режиме. <a href="#ref-1">[1]</a></p>
+<section id="plan"><h2>План работы</h2>
+<ol>
+<li>Разобрать код услуги.</li>
+<li>Проверить зависимый признак внутри нужной ветви.</li>
+<li>Проверить каждый путь выбора.</li>
+</ol>
+</section><section id="section-1"><h2>1. Цель работы и ожидаемые результаты</h2>
+<p>Объедините условие из A5 с несколькими вариантами выбора по целому коду или упорядоченным диапазонам. <a href="#ref-1">[1]</a> <a href="#ref-2">[2]</a></p>
+<ul>
+<li>Выберете конструкцию для кодов или диапазонов.</li>
+<li>Объясните назначение <code>break</code> и <code>default</code>.</li>
+<li>Проследите путь через внешний и внутренний выбор.</li>
+</ul>
+</section><section id="section-2"><h2>2. Краткие теоретические сведения</h2>
+<h3 id="section-3">2.1. Код или диапазон</h3>
+<p><code>switch</code> сопоставляет целое значение с постоянными метками <code>case</code>. При отсутствии совпадения выполняется <code>default</code>. Независимые ветви завершают <code>break</code>. Для диапазонов удобна цепочка <code>if</code>, <code>else if</code>, <code>else</code>: после первой истинной проверки остальные варианты пропускаются. <a href="#ref-3">[3]</a></p>
+<h3 id="section-4">2.2. Вложенная проверка</h3>
+<p>Внутренний <code>if</code> в выбранном <code>case</code> выполняется только после перехода на эту метку. Например, длительность может иметь значение лишь для услуги 2. Запишите путь в два этапа: сначала код, затем, если требуется, проверка признака. <code>break</code> завершает ближайший <code>switch</code> или цикл. <a href="#ref-4">[4]</a></p>
+</section><section id="section-3"><h2>3. Разбор типовых задач</h2>
+<h3 id="section-6">3.1. Режим камеры хранения</h3>
+<p>На входе целые <code>mode</code> (0–9) и <code>minutes</code> (0–1440). Код 1 даёт <code>STATUS</code>. При коде 2 срок менее 60 минут даёт <code>SHORT</code>, иначе <code>LONG</code>. Для остальных кодов выведите <code>ERROR</code>. Результат — одно слово.</p>
+<p><strong>Решение.</strong> По коду выбирается одна услуга. Во второй услуге граница 60 относится к длительному сроку. Прочие коды допустимы на входе, но не обозначают доступную услугу.</p>
+<p><strong>Полная программа C++17.</strong> <a href="examples/locker.cpp">Режим камеры хранения</a></p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+
+int main() {
+    int mode, minutes;
+    std::cin &gt;&gt; mode &gt;&gt; minutes;
+    switch (mode) {
+    case 1:
+        std::cout &lt;&lt; &quot;STATUS\n&quot;;
+        break;
+    case 2:
+        if (minutes &lt; 60) {
+            std::cout &lt;&lt; &quot;SHORT\n&quot;;
+        } else {
+            std::cout &lt;&lt; &quot;LONG\n&quot;;
+        }
+        break;
+    default:
+        std::cout &lt;&lt; &quot;ERROR\n&quot;;
+    }
+    return 0;
+}
+</code></pre>
+<p>На рисунке 1 при 60 минутах внутреннее условие ложно. При коде 1 до него вовсе не доходят.</p>
+<p><img src="figures/trace.ru.svg" alt="Путь выбора для второй услуги и 60 минут" /></p>
+<p><em>Рисунок 1. Путь выбора для второй услуги и 60 минут.</em></p>
+<p><em>Таблица 1. Проверка разобранной программы.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Случай</th>
+<th>Ввод</th>
+<th>Ожидаемый вывод</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Первый код</td>
+<td><code>1 60</code></td>
+<td><code>STATUS</code></td>
+</tr>
+<tr>
+<td>До границы</td>
+<td><code>2 59</code></td>
+<td><code>SHORT</code></td>
+</tr>
+<tr>
+<td>Равенство</td>
+<td><code>2 60</code></td>
+<td><code>LONG</code></td>
+</tr>
+<tr>
+<td>Другой код</td>
+<td><code>8 5</code></td>
+<td><code>ERROR</code></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-4"><h2>4. Учебные упражнения</h2>
+<p><strong>4.1.</strong> Опишите путь для <code>2 0</code>.</p>
+<p><strong>4.2.</strong> Что выведет <code>1 70</code> без <code>break</code> после первого кода?</p>
+<p><strong>4.3.</strong> Почему цепочка с <code>x&gt;=10</code> до <code>x&gt;=20</code> пропустит категорию для 20?</p>
+</section><section id="section-5"><h2>5. Практический кейс</h2>
+<p><strong>Заказ в типографии.</strong> Оператор вычисляет цену по виду печати и числу страниц. Обычная и цветная печать имеют разные тарифы.</p>
+<p>Введите целый <code>kind</code> (0–9), затем <code>pages</code> (1–100 страниц). Код 1 стоит 2 единицы за страницу. При коде 2 цена страницы равна 5 для заказа менее 20 страниц и 4 при заказе от 20 страниц. Выведите целую стоимость или <code>ERROR</code> для другого кода.</p>
+<p><strong>Обязательная работа.</strong> Запишите дерево выбора тарифа. Сравните заказы на 19 и 20 страниц. Дополнительно к таблице обязательно испытайте неизвестный код.</p>
+<p>Заранее рассчитайте три ожидаемых ответа из таблицы 3. Решение принимается, если во всех трёх испытаниях порядок и формат вывода соответствуют условию.</p>
+<p><strong>По желанию.</strong> Добавьте код 3 для двустороннего чёрно-белого заказа по 1 единице за страницу.</p>
+</section><section id="section-6"><h2>6. Задания для самостоятельной работы</h2>
+<p>Выполните один вариант. Все значения целые, по умолчанию от 0 до 100. В задачах с кодом он вводится первым. Печатайте слова точно по условию. Проверьте все возможные конечные ветви и случаи равенства.</p>
+<p><em>Таблица 2. Индивидуальные варианты.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th style="text-align: right;">№</th>
+<th>Условие, порядок входа и выход</th>
+<th>Пример, вход → выход</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td><code>level</code> — уровень воды в см. Ниже 20 выдайте <code>LOW</code>, 20–79 — <code>OK</code>, от 80 — <code>HIGH</code>.</td>
+<td><code>80</code> → <code>HIGH</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td><code>mode x</code>. Для лифта коды 1 и 2 дают <code>UP</code> и <code>DOWN</code>. При 3 выведите <code>OPEN</code>, если <code>x=1</code>, иначе <code>CLOSED</code>. Прочие коды дают <code>ERROR</code>.</td>
+<td><code>3 0</code> → <code>CLOSED</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td><code>age</code> — возраст. Билет до 7 лет стоит 0, в 7–17 лет — 8, от 18 лет — 15.</td>
+<td><code>17</code> → <code>8</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td><code>code n</code> — код услуги и число копий. Коды 1 и 2 стоят <code>2*n</code> и <code>3*n</code>. При 3 до 10 копий включительно платят <code>n+5</code>, иначе <code>n</code>. Прочий код даёт <code>ERROR</code>.</td>
+<td><code>3 10</code> → <code>15</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td><code>a,b</code> — длины сторон в см. Нулевая сторона даёт <code>EMPTY</code>, равные положительные — <code>SQUARE</code>, иначе <code>RECT</code>.</td>
+<td><code>0 0</code> → <code>EMPTY</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td><code>day</code> (1–7), <code>hour</code> (0–23). Дни 6–7 дают <code>WEEKEND</code>. В остальные дни с 9 до 17 без 17 выведите <code>OPEN</code>, иначе <code>CLOSED</code>.</td>
+<td><code>5 17</code> → <code>CLOSED</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td><code>score</code> — баллы. От 90 категория <code>A</code>, от 70 — <code>B</code>, от 50 — <code>C</code>, ниже — <code>D</code>. Выведите высшую подходящую категорию.</td>
+<td><code>70</code> → <code>B</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td><code>code q</code>. Напитки 1 и 2 стоят 6 и 9 за штуку. У третьего одна штука стоит 12, при покупке нескольких цена каждой 10. <code>q≥1</code>. Выведите сумму либо <code>ERROR</code> для иного кода.</td>
+<td><code>3 3</code> → <code>30</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td><code>old now</code> — температуры (−50..50 °C). При равенстве <code>SAME</code>, при повышении более чем на 5 — <code>FAST</code>, ином повышении — <code>UP</code>, снижении — <code>DOWN</code>.</td>
+<td><code>10 15</code> → <code>UP</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td><code>m</code> — месяц (1–12). Декабрь–февраль дают <code>WINTER</code>, март–май <code>SPRING</code>, июнь–август <code>SUMMER</code>, остальные <code>AUTUMN</code>.</td>
+<td><code>12</code> → <code>WINTER</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td><code>zone kg</code>. Базовая ставка зон 1, 2, 3 равна 5, 8, 10 соответственно. При массе свыше 10 кг добавьте 3 к ставке. Иной код даёт <code>ERROR</code>.</td>
+<td><code>2 11</code> → <code>11</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td><code>stock order</code> — запас и запрос. Нулевой запрос даёт <code>NONE</code>, превышение запаса — <code>WAIT</code>, равенство — <code>LAST</code>, иначе <code>OK</code>.</td>
+<td><code>9 9</code> → <code>LAST</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td><code>mode x</code> — режим и балл. В режиме 1 выведите сам балл, в режиме 2 — удвоенный, в режиме 3 — 100 при балле от 50, иначе 0. Другие коды дают <code>ERROR</code>.</td>
+<td><code>3 49</code> → <code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td><code>a,b,c</code> — очки трёх команд. Выведите номер единоличного лидера (1,2,3), при разделе первого места — 0.</td>
+<td><code>8 9 9</code> → <code>0</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td><code>code x</code> — код и длина. При коде 1 переведите метры в см, при 2 — метры в мм, при 3 вычислите полные метры в данном числе см. Для иного кода <code>ERROR</code>.</td>
+<td><code>3 95</code> → <code>0</code></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-7"><h2>7. Проверка решений и типичные ошибки</h2>
+<p>При лишнем сообщении проверьте <code>break</code>, при недостижимом диапазоне — порядок порогов. Чтобы испытать внутреннее условие, сначала подайте внешний код, который к нему приводит.</p>
+<p><em>Таблица 3. Заказ в типографии.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Случай</th>
+<th>Ввод</th>
+<th>Ожидаемый вывод</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Обычная печать</td>
+<td><code>1 20</code></td>
+<td><code>40</code></td>
+</tr>
+<tr>
+<td>Малый цветной</td>
+<td><code>2 19</code></td>
+<td><code>95</code></td>
+</tr>
+<tr>
+<td>Порог цветного</td>
+<td><code>2 20</code></td>
+<td><code>80</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Для своего варианта составьте хотя бы один дополнительный тест с другими значениями. Объясните, какую ошибку он способен обнаружить. При расхождении найдите первый шаг, где фактическое значение отличается от ожидаемого.</p>
+</section><section id="section-8"><h2>8. Контрольные вопросы и самопроверка</h2>
+<p><strong>Вопросы для объяснения</strong></p>
+<ol>
+<li>Когда удобно выбрать <code>switch</code>?</li>
+<li>Зачем нужен <code>default</code>?</li>
+<li>Как установить, что внутренняя проверка достигнута?</li>
+<li>Как решить, какой порог проверять первым?</li>
+<li>Всегда ли одинаковые результаты означают одинаковый путь?</li>
+</ol>
+<p><strong>Короткий тест. Выберите один ответ.</strong></p>
+<ol>
+<li>Куда попадёт неизвестный код? A) <code>case 1</code> · B) <code>default</code> · C) <code>else if</code></li>
+<li>Результат <code>2 59</code>? A) <code>SHORT</code> · B) <code>STATUS</code> · C) <code>LONG</code></li>
+<li>Что делает <code>break</code> в ближайшем <code>switch</code>? A) Завершает программу · B) Читает данные · C) Завершает выбор</li>
+<li>Результат <code>1 1440</code>? A) <code>STATUS</code> · B) <code>LONG</code> · C) <code>ERROR</code></li>
+</ol>
+</section><section id="section-9"><h2>9. Требования к результатам работы и критерии оценивания</h2>
+<p>В отчёте укажите имя, группу, дату, номер варианта и версию компилятора. Представьте ответы к трём упражнениям, редактируемые файлы <code>.cpp</code> для кейса и варианта, описание входа и выхода, краткое обоснование алгоритма. Для каждого испытания зафиксируйте вход, независимо рассчитанный ответ, фактический вывод и результат сравнения.</p>
+<p><em>Таблица 4. Рекомендуемые критерии оценивания.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Проверяемый результат</th>
+<th style="text-align: right;">Баллы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Верно определены данные, границы и формат вывода</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Правильно заданы пути многовариантного и вложенного выбора</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Индивидуальный вариант полностью реализован</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Обоснованы проверки, разбор ошибки и собственный тест</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td><strong>Всего</strong></td>
+<td style="text-align: right;"><strong>10</strong></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-10"><h2>10. Ответы и указания для самопроверки</h2>
+<p><strong>Ответы на тест</strong></p>
+<ol>
+<li><strong>B.</strong> При отсутствии совпадения выбирается <code>default</code>.</li>
+<li><strong>A.</strong> 59 меньше порога.</li>
+<li><strong>C.</strong> Выполнение продолжается за конструкцией.</li>
+<li><strong>A.</strong> Код 1 не проверяет длительность.</li>
+</ol>
+<p><strong>Указания к упражнениям</strong></p>
+<ul>
+<li><strong>4.1.</strong> Вторая услуга, 0 &lt; 60, <code>SHORT</code>.</li>
+<li><strong>4.2.</strong> Сначала <code>STATUS</code>, затем <code>LONG</code> отдельными строками.</li>
+<li><strong>4.3.</strong> 20 удовлетворяет первой проверке. Сначала проверьте больший порог.</li>
+</ul>
+</section><section id="references"><h2>Список использованной литературы</h2>
+<p><a id="ref-1"></a>[1] O. R. Yalgʻashev, E. Sh. Mamayev, <em>Dasturlash I, II-qism fanining oʻquv dasturi</em>. Самарканд, Самаркандский государственный университет имени Шарофа Рашидова, 2026. A6.</p>
+<p><a id="ref-2"></a>[2] <em>Многовариантный выбор и вложенные условия</em>. A6.docx, 2026.</p>
+<p><a id="ref-3"></a>[3] Т. А. Павловская, <em>C/C++. Программирование на языке высокого уровня</em>. СПб., Питер, 2003. Гл. 1, с. 40–44. <a href="https://lib.agu.site/files/c-c-programming-in-high-level-language-89bde9fb.pdf#page=40">PDF</a>.</p>
+<p><a id="ref-4"></a>[4] R. Smith (ed.), <em>Working Draft, Standard for Programming Language C++</em>, ISO/IEC JTC1/SC22/WG21, N4659, 2017. <a href="https://timsong-cpp.github.io/cppwp/n4659/stmt.select">stmt.select</a>.</p>
+</section><nav class="lab-neighbours" aria-label="Практическая работа"><a href="../A5/index_ru.html">← A5 · Условные конструкции</a><a href="../A7/index_ru.html">A7 · Циклы с условием →</a></nav></article></div></main><footer><div class="wrap"><span>Программирование I</span><a href="../index_ru.html">Все практические работы</a></div></footer><button class="to-top" title="Наверх" aria-label="Наверх" hidden>↑</button></body></html>

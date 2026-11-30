@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>A1-amaliy iş. Dasturlaş muhitini sozlaş, dastur tuzilişini örganiş va sodda dasturni işga tuşirişga oid misollar</title><link rel="stylesheet" href="../../../css/style.css"><link rel="stylesheet" href="../../../dasturlash-1/amaliy/practice.css"><script defer src="../../../js/main.js"></script></head>
+<body><a class="skip" href="#main">Mazmunga ötiş</a><div class="read-progress" aria-hidden="true"></div><header class="top"><div class="top-in"><a class="brand" href="../../../index.html"><img class="brand-logo" src="../../../assets/samdu-logo.png" width="48" height="48" alt=""><span>Samarqand davlat universiteti</span></a><a class="home-link" href="../index.html">← Barça amaliy işlar</a><div class="right"><button class="toc-toggle" data-toc-toggle aria-controls="contents" aria-expanded="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m3-12h5m-5 4h5m-5 4h3"/></svg><span>Mundarija</span></button><div class="controls"><div class="font-tools" role="group" aria-label="Matn ölçami">
+<button data-size="-2" title="Matnni kiçraytiriş">A−</button><button data-size="0" title="Odatiy ölçam">A</button><button data-size="2" title="Matnni kattalaştiriş">A+</button></div>
+<button class="theme" aria-pressed="false" aria-label="Tun rejimi" title="Tun rejimi"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14A8 8 0 0110 4a8.5 8.5 0 1010 10z"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<div class="langs" aria-label="Til"><a lang="uz" hreflang="uz" href="index.html" aria-current="page">UZ</a><a lang="ru" hreflang="ru" href="index_ru.html" >RU</a></div></div></div></div></header>
+<main id="main" class="wrap practice-main"><div class="chapter-hero practical-cover"><p class="eyebrow">Amaliy iş A1</p><h1>Dasturlaş muhitini sozlaş, dastur tuzilişini örganiş va sodda dasturni işga tuşirişga oid misollar</h1><div class="resource-actions"><a download href="A1.uz-ru.docx">Word faylini yuklab oliş</a><a href="../../../maruza1/index.html#interactive-lab">1-ma’ruzaning interaktiv maşqi</a></div></div><div class="reading-layout"><aside id="contents" class="toc"><div class="toc-head"><b>Mundarija</b><button data-toc-close aria-label="Yopiş">×</button></div><nav aria-label="Mundarija"><a href="#plan" data-spy="plan">Iş rejasi</a><a href="#section-1" data-spy="section-1">1. Işning maqsadi va kutiladigan natijalar</a><a href="#section-2" data-spy="section-2">2. Qisqaça nazariy ma’lumot</a><a href="#section-3" data-spy="section-3">3. Namunaviy masalalar tahlili</a><a href="#section-4" data-spy="section-4">4. Öquv maşqlari</a><a href="#section-5" data-spy="section-5">5. Amaliy vaziyatli topşiriq</a><a href="#section-6" data-spy="section-6">6. Mustaqil iş uçun topşiriqlar</a><a href="#section-7" data-spy="section-7">7. Yeçimlarni tekşiriş va odatiy xatolar</a><a href="#section-8" data-spy="section-8">8. Nazorat savollari va özini tekşiriş</a><a href="#section-9" data-spy="section-9">9. Topşiriladigan natijalar va baholaş mezonlari</a><a href="#section-10" data-spy="section-10">10. Özini tekşiriş uçun javoblar va körsatmalar</a><a href="#references" data-spy="references">Foydalanilgan adabiyotlar</a></nav></aside><div class="scrim" hidden></div><article class="textbook practical-text">
+<p><code>main.cpp</code> faylida yozuvni özgartirdingiz, lekin terminalda hali ham eski matn körinyapti. Qaysi fayl özgardi? Qaysi faylni işga tuşirdingiz? Bu amaliy işda ikkala faylni özingiz yaratasiz va bir satrni almaştirib, javobni tajribada tekşirasiz. <a href="#ref-1">[1]</a> <a href="#ref-2">[2]</a></p>
+<section id="plan"><h2>Iş rejasi</h2>
+<ol>
+<li>Muharrir, kompilyator va terminalni işga tayyorlaş.</li>
+<li>Birinçi C++17 dasturini saqlaş, yiğiş va işga tuşiriş.</li>
+<li>Çiqişni satrma-satr öqiş, matnni özgartiriş va xatoni tuzatiş.</li>
+<li>Laboratoriya kompyuteri uçun yozuv tayyorlaş va alohida papkada bitta individual variantni bajariş.</li>
+</ol>
+</section><section id="section-1"><h2>1. Işning maqsadi va kutiladigan natijalar</h2>
+<p>Maqsad — manba kodidan bajariluvçi fayl hosil qiliş va aynan qaysi dastur işlaganini uning çiqişi orqali tekşiriş. Işni boşlaş uçun Windows’da papka va matnli fayl yarata oliş, matnni tahrirlaş va saqlaş kifoya.</p>
+<p>Iş oxirida siz quyidagilarni bajara olasiz.</p>
+<ul>
+<li>Kompilyatorning versiyasi va joylaşgan manzilini aniqlaysiz hamda terminal qaysi papkada oçilganini körsatasiz.</li>
+<li><code>main</code>, <code>std::cout</code> va <code>return 0;</code> ning vazifasini birinçi dastur misolida tuşuntirasiz.</li>
+<li><code>.cpp</code> faylini C++17 rejimida yiğasiz, hosil bölgan dasturni işga tuşirasiz va çiqişini kutiladigan natija bilan satrma-satr soliştirasiz.</li>
+<li>Saqlangan matn bilan eski dastur çiqişi nega farq qilişini tajribada körsatasiz va kompilyator xabaridan foydalanib yozuv xatosini tuzatasiz.</li>
+</ul>
+</section><section id="section-2"><h2>2. Qisqaça nazariy ma’lumot</h2>
+<h3 id="manba-faylidan-terminaldagi-satrgaca">2.1. Manba faylidan terminaldagi satrgaça</h3>
+<p>Visual Studio Code (VS Code) muharririda <strong>manba kodi</strong>ni yozasiz. <code>Ctrl+S</code> bosilganda matn <code>main.cpp</code> fayliga saqlanadi. <strong>Terminal</strong> buyruq kiritiş va natijani köriş uçun xizmat qiladi. Unda <code>g++</code> buyruği kompilyatsiya va boğlaş bosqiçlarini bajarib, Windows uçun <code>main.exe</code> nomli <strong>bajariluvçi fayl</strong>ni hosil qiladi. Uni alohida buyruq bilan işga tuşirganingizda dastur terminalga matn çiqaradi. <a href="#ref-2">[2]</a> <a href="#ref-4">[4]</a> <a href="#ref-6">[6]</a></p>
+<p>1-rasmdagi ketma-ketlikni birinçi tajribada kuzating. Saqlaşdan keyin qaysi bosqiçda yangi <code>main.exe</code> hosil böladi? Agar yiğişda xato çiqsa, muharrirga qayting, xatoni tuzating, faylni saqlang va yana yiğing.</p>
+<p><img src="figures/build-run.uz.svg" alt="Muharrirda main.cpp faylini saqlaş, g++ bilan yiğiş, main.exe faylini işga tuşiriş va terminaldagi matnni tekşiriş." /></p>
+<p><em>1-rasm. Manba kodidan dastur çiqişigaça.</em></p>
+<h3 id="windows-11-x64-da-is-joyini-tayyorlas">2.2. Windows 11 x64 da iş joyini tayyorlaş</h3>
+<ol>
+<li><p><strong>Muharrir.</strong> Windows uçun Visual Studio Code va Microsoft’ning <strong>C/C++</strong> kengaytmasini örnating. Kengaytmani <code>Ctrl+Shift+X</code> orqali nomi va naşr qiluvçisiga qarab topasiz. U kod yozayotganda yordam beradi. Yiğiş uçun alohida GCC kompilyatori kerak. Agar auditoriya kompyuteri oldindan sozlangan bölsa, 4-qadamdan boşlang. <a href="#ref-4">[4]</a></p>
+</li>
+<li><p><strong>Kompilyator.</strong> Windows uçun MSYS2 ning x86_64 versiyasini örnating. Odatda u <code>C:\msys64</code> papkasiga örnatiladi. Quyidagi ikki buyruq <strong>MSYS2 UCRT64</strong> terminaliga tegişli. Avval <code>pacman -Suy</code> bilan paketlarni yangilang. Yangilaniş paytida terminalni yopiş söralsa, jarayon tugagaç UCRT64 ni qayta oçing va buyruqni takrorlang. Keyin quyidagi buyruqni bajaring. Paketlar röyxatini <code>Enter</code> bilan qabul qiling va örnatişni <code>Y</code> bilan tasdiqlang. <a href="#ref-4">[4]</a> <a href="#ref-5">[5]</a></p>
+<pre><code class="language-text">pacman -S --needed base-devel mingw-w64-ucrt-x86_64-toolchain
+</code></pre>
+</li>
+<li><p><strong>Kompilyator manzili.</strong> Windows’da foydalanuvçining muhit özgaruvçilarini oçing. <code>Path</code> röyxatiga <code>C:\msys64\ucrt64\bin</code> ni yangi band qilib qöşing. MSYS2 ni boşqa joyga örnatgan bölsangiz, öşa joydagi <code>ucrt64\bin</code> papkasini körsating. VS Code va uning terminallarini yopib, qayta oçing. <a href="#ref-4">[4]</a></p>
+</li>
+<li><p><strong>Tekşiruv.</strong> VS Code’da <strong>Terminal → New Terminal</strong> orqali <strong>PowerShell</strong> terminalini oçing. Quyidagi buyruqlarni navbat bilan bajaring. Birinçisi versiyani, ikkinçisi <code>g++.exe</code> topilgan manzillarni körsatadi. Odatiy örnatilişda birinçi manzil <code>C:\msys64\ucrt64\bin\g++.exe</code> böladi.</p>
+<pre><code class="language-powershell">g++ --version
+where.exe g++
+</code></pre>
+</li>
+<li><p><strong>Iş papkasi.</strong> Fayl yarata oladigan joyda <code>practice01</code> nomli papka yarating va uni VS Code’da <strong>File → Open Folder</strong> orqali oçing. Şu papkada <code>main.cpp</code> faylini yarating, unga 3.1-masaladagi kodni yozing va <code>Ctrl+S</code> bilan saqlang. Yangi PowerShell terminalida <code>Get-Location</code> bilan papkani, <code>Get-ChildItem</code> bilan faylning töliq nomini tekşiring. Röyxatda <code>main.cpp</code> körinişi kerak.</p>
+</li>
+</ol>
+<h3 id="yigis-isga-tusiris-va-kodni-oqis">2.3. Yiğiş, işga tuşiriş va kodni öqiş</h3>
+<p><code>practice01</code> papkasidagi PowerShell terminalida quyidagi ikki satrni navbat bilan bajaring.</p>
+<pre><code class="language-powershell">g++ -std=c++17 -Wall -Wextra -pedantic main.cpp -o main.exe
+$LASTEXITCODE
+</code></pre>
+<p><code>-std=c++17</code> til standartini tanlaydi, <code>-Wall -Wextra -pedantic</code> ogohlantirişlarni yoqadi, <code>-o main.exe</code> natijaviy fayl nomini belgilaydi. Muvaffaqiyatli yiğişda <code>g++</code> heç qanday xabar çiqarmasligi mumkin. <code>$LASTEXITCODE</code> oxirgi bajarilgan taşqi buyruqning tugallaniş kodini körsatadi. Yiğiş kodi <code>0</code> bölganida dasturni quyidagi buyruq bilan işga tuşiring. <code>.\</code> fayl joriy papkada ekanini bildiradi. <a href="#ref-2">[2]</a> <a href="#ref-6">[6]</a> <a href="#ref-8">[8]</a></p>
+<pre><code class="language-powershell">.\main.exe
+</code></pre>
+<p><em>1-jadval. Birinçi dasturdagi belgilarni öqiş.</em> <a href="#ref-7">[7]</a></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Yozuv</th>
+<th>Dasturdagi vazifasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>#include &lt;iostream&gt;</code></td>
+<td>Standart çiqiş oqimidan foydalaniş uçun kerakli sarlavha faylini ulaydi.</td>
+</tr>
+<tr>
+<td><code>int main()</code>, <code>{</code> va <code>}</code></td>
+<td><code>main</code> — dastur işga tuşirilganda çaqiriladigan funksiya. Qavslar uning tanasi qayerda boşlanişi va tugaşini körsatadi.</td>
+</tr>
+<tr>
+<td><code>std::cout &lt;&lt; &quot;A1&quot;</code></td>
+<td><code>&lt;&lt;</code> öngdagi matnni <code>std::cout</code> standart çiqiş oqimiga uzatadi. Qöştirnoqlar matnning çegaralarini belgilaydi.</td>
+</tr>
+<tr>
+<td><code>\n</code></td>
+<td>Qöştirnoq içida yangi satrga ötişni bildiradi.</td>
+</tr>
+<tr>
+<td><code>;</code></td>
+<td>Çiqariş körsatmasi va <code>return</code> körsatmasi oxiriga qöyiladi.</td>
+</tr>
+<tr>
+<td><code>//</code></td>
+<td>Şu belgidan satr oxirigaça izoh yoziladi. Masalan, <code>// Xona kodi</code> dasturçiga qoldirilgan izohdir.</td>
+</tr>
+<tr>
+<td><code>return 0;</code></td>
+<td><code>main</code> işini yakunlab, muhitga muvaffaqiyat kodini qaytaradi. Terminalga <code>0</code> çiqariş uçun alohida çiqariş körsatmasi kerak bölar edi.</td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-3"><h2>3. Namunaviy masalalar tahlili</h2>
+<h3 id="muhitni-ikki-satr-bilan-teksiris">3.1. Muhitni ikki satr bilan tekşiriş</h3>
+<p><strong>Şart.</strong> Birinçi satrda <code>C++</code>, ikkinçisida <code>VS Code</code> çiqsin. Klaviaturadan qiymat kiritilmaydi. Bu ikki yozuv kodda tayyor beriladi. Harflarning katta-kiçikligi, <code>VS</code> va <code>Code</code> orasidagi bitta böş joy va satrlarning tartibi aniq belgilangan. Oxirgi satr ham yangi satrga ötiş belgisi bilan tugaydi.</p>
+<p><strong>Yeçim.</strong> Natija ikki satrdan iborat. Uni tekşiriş oson bölişi uçun har bir satrga bittadan çiqariş körsatmasi yozamiz. Avval til nomi, keyin muharrir nomi çiqadi, söng <code>main</code> tugaydi.</p>
+<p><strong>Töliq dastur.</strong> Quyidagi matnni <code>main.cpp</code> fayliga yozing. <a href="examples/tools.cpp">Namunaning manba fayli</a></p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+
+int main() {
+    std::cout &lt;&lt; &quot;C++\n&quot;;
+    std::cout &lt;&lt; &quot;VS Code\n&quot;;
+    return 0;
+}
+</code></pre>
+<p><strong>Kutiladigan çiqiş</strong></p>
+<pre><code class="language-text">C++
+VS Code
+</code></pre>
+<p>2.3-banddagi buyruqlarni bajaring. Terminalda yiğiş buyruği, dastur çiqişi va PowerShell’ning keyingi buyruq kutayotganini bildiruvçi satrni ajrating. Namuna bilan faqat dastur çiqargan ikki satrni soliştiring. <code>.\main.exe</code> buyruğini yana bir marta bajaring. Fayl özgarmagani uçun ikkala satr ham avvalgidek çiqadi.</p>
+<h3 id="bitta-satrni-bolaklardan-tuzis-va-bos-satr-qoldiris">3.2. Bitta satrni bölaklardan tuziş va böş satr qoldiriş</h3>
+<p><strong>Şart.</strong> Belgi kartasining birinçi satrida <code>A1 / 07</code>, uçinçisida <code>OK</code> yozilsin. Ikkinçi satr böş bölsin. <code>/</code> belgisining ikki tomonida bittadan böş joy, <code>7</code> oldida esa <code>0</code> turişi kerak. Bu yerdagi <code>07</code> — ikki belgili kod. Klaviaturadan qiymat kiritilmaydi.</p>
+<p><strong>Yeçim.</strong> Birinçi körsatma <code>A1</code> ni çiqaradi va keyingi yozuv şu satrda davom etadi. Keyingisi satrning qolgan qismini yozadi va yangi satrga ötadi. Yana bitta <code>\n</code> böş satr hosil qiladi. Söng <code>OK</code> yoziladi.</p>
+<p><strong>Töliq dastur.</strong> Birinçi misolni alohida saqlang. Keyin quyidagi kodni <code>main.cpp</code> ga köçiring, saqlang va qayta yiğing. <a href="examples/badge.cpp">Namunaning manba fayli</a></p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+
+int main() {
+    std::cout &lt;&lt; &quot;A1&quot;;
+    std::cout &lt;&lt; &quot; / 07\n&quot;;
+    std::cout &lt;&lt; &quot;\n&quot;;
+    std::cout &lt;&lt; &quot;OK\n&quot;;
+    return 0;
+}
+</code></pre>
+<p><strong>Kutiladigan çiqiş</strong></p>
+<pre><code class="language-text">A1 / 07
+
+OK
+</code></pre>
+<p><em>2-jadval. Çiqariş körsatmalarini qölda kuzatiş. Satr va ustunlar 1 dan sanaladi.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Qadam</th>
+<th>Oqimga uzatilgan matn</th>
+<th>Keyingi belgi yoziladigan örin</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>&quot;A1&quot;</code></td>
+<td>1-satr, 3-ustun</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>&quot; / 07\n&quot;</code></td>
+<td>2-satr, 1-ustun</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>&quot;\n&quot;</code></td>
+<td>3-satr, 1-ustun</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>&quot;OK\n&quot;</code></td>
+<td>4-satr, 1-ustun</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Tekşiruv.</strong> Bu kartada <code>00</code> ham yozuv sifatida mumkin. Manba kodidagi <code>07</code> ni <code>00</code> ga almaştiring. Faylni saqlab, dasturni qayta yiğib işga tuşirganda birinçi satr <code>A1 / 00</code> böladi, ikkinçi satr böş qoladi, uçinçi satrda <code>OK</code> çiqadi. Oldindagi nolning körinişi ikkala belgi ham çiqqanini tasdiqlaydi.</p>
+</section><section id="section-4"><h2>4. Öquv maşqlari</h2>
+<p><strong>4.1. Neçta satr çiqadi?</strong> 3.1-dasturdagi ikkita çiqariş körsatmasi örniga quyidagi parçani qöying. Dasturni işga tuşirişdan oldin har bir körsatmadan keyin yozuv qaysi örinda davom etişini kuzating. Kutiladigan çiqişni yozing. Keyin <code>A</code>, <code>B</code> va <code>C</code> ni uçta alohida satrda çiqariş uçun birinçi körsatmani özgartiring. Ikkala natijani sinang.</p>
+<pre><code class="language-cpp">std::cout &lt;&lt; &quot;A&quot;;
+std::cout &lt;&lt; &quot;B\n&quot;;
+std::cout &lt;&lt; &quot;C\n&quot;;
+</code></pre>
+<p><strong>4.2. Saqlaş va qayta yiğiş.</strong> 3.1-masaladagi dasturdan boşlang. Uni yiğib, işga tuşiring. Manba kodida <code>VS Code</code> ni <code>GCC</code> ga almaştiring va faylni saqlang. Hozirça qayta yiğmasdan <code>.\main.exe</code> ni işga tuşiring. Söng yiğiş buyruğini bajaring va yana işga tuşiring. Ikkala tajribadagi ikkinçi satrni qayd eting. Farqni qaysi fayl qaysi paytda yangilangani bilan izohlang.</p>
+<p><strong>4.3. Xatoni birinçi xabardan izlaş.</strong> Quyidagi xatoli kod parçasi 3.1-dasturdagi ikkita çiqariş körsatmasi örniga yozilgan. Faylni saqlang va yiğing. Kompilyatorning birinçi xabarini, u körsatgan satrni va undan oldingi satrni öqing. Bitta xatoni tuzating, qayta yiğing, söng qolgan xatoni tuzatib, yana yiğing. Muvaffaqiyatli yiğişdan keyin ikki satrni tekşiring.</p>
+<p><strong>Xatoli kod</strong> (<code>main</code> içidagi parça)</p>
+<pre><code class="language-cpp">std::cout &lt;&lt; &quot;A1\n&quot;
+std::Cout &lt;&lt; &quot;OK\n&quot;;
+</code></pre>
+</section><section id="section-5"><h2>5. Amaliy vaziyatli topşiriq</h2>
+<p><strong>Laboratoriya kompyuterining belgisi.</strong> Laborant kompyuterni tekşirganda qaysi xona va iş joyida turganini terminaldan öqiydi. Har bir kompyuter uçun unga tegişli qisqa belgi manba kodida yoziladi.</p>
+<p><strong>Berilganlar.</strong> Birinçi qiymat — xona kodi (<code>01</code> dan <code>12</code> gaça), ikkinçisi — kompyuter kodi (<code>01</code> dan <code>30</code> gaça). Ikkalasi ham ikki raqamdan iborat matn. Ular identifikator bölib, ölçov birligiga ega emas. Kodlarni dasturçi yiğişdan oldin manba fayliga yozadi. Dastur işlaganda klaviaturadan kiritiş talab qilinmaydi. Berilgan kodlar körsatilgan oraliqqa kiradi.</p>
+<p><strong>Talab qilingan çiqiş.</strong> Birinçi satrga <code>LAB</code>, bitta böş joy va xona kodi yoziladi. Ikkinçi satrga <code>PC-</code> va darhol kompyuter kodi, uçinçi satrga <code>READY</code> yoziladi. Uçala satr ham <code>\n</code> bilan tugaydi. <code>01</code> kabi kodlarda oldindagi nol saqlanadi. Ikkala kod bir xil bölsa ham, har biri öz örnida çiqadi.</p>
+<p>Masalan, manbaga tartib bilan <code>07</code> va <code>03</code> yozilganda, kutiladigan çiqiş quyidagiça.</p>
+<pre><code class="language-text">LAB 07
+PC-03
+READY
+</code></pre>
+<p><strong>Majburiy iş.</strong> Avval uç satrning namunasini qölda yozing. Ularni qaysi tartibda çiqariş kerakligini tuşuntiring. Dasturni yozing, har bir satrni namuna bilan soliştiring. 4-jadvaldagi uçta holatni va özingiz tanlagan törtinçi holatni sinang. Har safar kodlar özgarsa, kutiladigan natijani işga tuşirişdan oldin yozing, manbani saqlang va dasturni qayta yiğing. Öz sinovingizda tayyor juftliklardan biridagi faqat bitta kodni özgartiring. Qaysi satr özgarişi kerakligini va natijani qanday tekşirganingizni bir gap bilan ifodalang.</p>
+<p><strong>Qabul mezoni.</strong> Asosiy dastur C++17 rejimida yiğiladi, kiritişni kutmasdan tugaydi va har bir sinovda uçta satrni namunadagi tartibda çiqaradi. Harflar, kodlar, böş joy, defis va satrlar soni kutilgan natijaga mos kelişi kerak.</p>
+<p><strong>Ixtiyoriy.</strong> Asosiy yeçimning alohida nusxasida oxiriga <code>A1</code> yozilgan törtinçi satr qöşing. Kutiladigan çiqiş namunasini ham yangilang va törtala satrni tekşiring.</p>
+</section><section id="section-6"><h2>6. Mustaqil iş uçun topşiriqlar</h2>
+<p><strong>Majburiy iş.</strong> 3-jadvaldan özingizga berilgan bitta variantni bajaring. Dastur klaviaturadan ma’lumot kiritilmasdan, işga tuşirilgandayoq belgilangan satrlarni çiqarsin. Jadvaldagi <code>PWR=ON</code> kabi yozuvlar aynan şu körinişda terminalga çiqariladi. <strong>↵</strong> belgisi yangi satrga ötişni bildiradi. <strong>∅</strong> belgisi butunlay böş satr örnida turadi. Bu ikki belgi faqat jadvalni öqiş uçun xizmat qiladi. Har bir ekran namunasi oxirgi satrdan keyin ham yangi satrga ötiş bilan tugaydi.</p>
+<p><em>3-jadval. Individual variantlar va har bir özgartirişdan keyin kutiladigan ekran yozuvi.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>№ va vazifa</th>
+<th>Dastlabki natija</th>
+<th>Kodga kiritiladigan özgartiriş</th>
+<th>Yangi natija</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Qurilma holati</td>
+<td><code>PWR=ON</code> ↵ <code>NET=OFF</code></td>
+<td>Tarmoq holatini <code>ON</code> qiling.</td>
+<td><code>PWR=ON</code> ↵ <code>NET=ON</code></td>
+</tr>
+<tr>
+<td>2. Yönaliş lavhasi</td>
+<td><code>A -&gt; B</code> ↵ <code>B -&gt; C</code></td>
+<td>Yölning C dan D gaça bölgan qismini oxiriga qöşing.</td>
+<td><code>A -&gt; B</code> ↵ <code>B -&gt; C</code> ↵ <code>C -&gt; D</code></td>
+</tr>
+<tr>
+<td>3. Quti yorliği</td>
+<td><code>BOX</code> ↵ <code>B2 14</code></td>
+<td>Tokça kodi bilan quti raqamini alohida satrlarga joylaştiring.</td>
+<td><code>BOX</code> ↵ <code>B2</code> ↵ <code>14</code></td>
+</tr>
+<tr>
+<td>4. Ikki qismli talon</td>
+<td><code>R-07</code> ↵ <code>---</code> ↵ <code>R-07</code></td>
+<td>Qismlarni ajratuvçi çiziqni beşta defisgaça uzaytiring.</td>
+<td><code>R-07</code> ↵ <code>-----</code> ↵ <code>R-07</code></td>
+</tr>
+<tr>
+<td>5. Yuk ortiş navbati</td>
+<td><code>K-12</code> ↵ <code>K-09</code></td>
+<td>Ikkinçi yuk birinçi ortilişi uçun ikki satrning örnini almaştiring.</td>
+<td><code>K-09</code> ↵ <code>K-12</code></td>
+</tr>
+<tr>
+<td>6. Uçraşuv vaqti</td>
+<td><code>START</code> ↵ <code>09.05</code></td>
+<td>Soat va daqiqa orasiga ikki nuqta qöying.</td>
+<td><code>START</code> ↵ <code>09:05</code></td>
+</tr>
+<tr>
+<td>7. Savol-javob varaqasi</td>
+<td><code>Q1</code> ↵ <code>A1</code></td>
+<td>Savol kodi bilan javob kodi orasida bitta böş satr qoldiring.</td>
+<td><code>Q1</code> ↵ <strong>∅</strong> ↵ <code>A1</code></td>
+</tr>
+<tr>
+<td>8. Yetkaziş manzili</td>
+<td><code>ZONE</code> ↵ <code>A1</code></td>
+<td>Hudud kodini kvadrat qavsga oling.</td>
+<td><code>ZONE</code> ↵ <code>[A1]</code></td>
+</tr>
+<tr>
+<td>9. Poyezd çiptasi</td>
+<td><code>T-4</code> ↵ <code>W2</code> ↵ <code>S15</code></td>
+<td>Vagon va joy kodlarini bitta satrga aynan bitta böş joy bilan yozing.</td>
+<td><code>T-4</code> ↵ <code>W2 S15</code></td>
+</tr>
+<tr>
+<td>10. Harflardan zina</td>
+<td><code>X</code> ↵ <code>XX</code> ↵ <code>XXX</code></td>
+<td>Törtta X harfidan iborat keyingi poğonani qöşing.</td>
+<td><code>X</code> ↵ <code>XX</code> ↵ <code>XXX</code> ↵ <code>XXXX</code></td>
+</tr>
+<tr>
+<td>11. Kalitlar röyxati</td>
+<td><code>A-1</code> ↵ <code>B-2</code> ↵ <code>C-3</code></td>
+<td>Röyxatdan B-2 kalitining satrini olib taşlang.</td>
+<td><code>A-1</code> ↵ <code>C-3</code></td>
+</tr>
+<tr>
+<td>12. Qurilma yorliği</td>
+<td><code>ID</code> ↵ <code>K-7</code></td>
+<td>K dan keyingi tartib raqamini uçta raqam bilan yozing.</td>
+<td><code>ID</code> ↵ <code>K-007</code></td>
+</tr>
+<tr>
+<td>13. Jihozlar röyxati</td>
+<td><code>KIT</code> ↵ <code>PEN</code> ↵ <code>USB</code></td>
+<td>Har bir jihoz nomi oldiga defis va bitta böş joy qöying.</td>
+<td><code>KIT</code> ↵ <code>- PEN</code> ↵ <code>- USB</code></td>
+</tr>
+<tr>
+<td>14. Belgi namunasi</td>
+<td><code>AB</code> ↵ <code>BA</code></td>
+<td>Naqşning har bir satrini yonma-yon ikki marta yozing.</td>
+<td><code>ABAB</code> ↵ <code>BABA</code></td>
+</tr>
+<tr>
+<td>15. Fayl nomi va holati</td>
+<td><code>DATA.txt</code> ↵ <code>ok</code></td>
+<td>Holat yozuvini boş harflarga ötkazing.</td>
+<td><code>DATA.txt</code> ↵ <code>OK</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Birinçi sinovda faylni saqlang, dasturni yiğing va işga tuşiring. Satrlar tartibi, harflar, böş joylar va tiniş belgilarini dastlabki namuna bilan soliştiring. Ikkinçi sinovda öz variantingizda talab qilingan özgartirişni kiriting, yana saqlang, qayta yiğing va işga tuşirib, yangi natijani jadval bilan tekşiring. Uçinçi sinov uçun qöştirnoq içidagi bitta yozuvga özingiz kiçik özgartiriş tanlang. Kutiladigan satrlarni yozing. Kodni saqlang, dasturni qayta yiğing va işga tuşiring. Hisobotda uçala sinovning kutilgan va kuzatilgan natijalarini keltiring. Öz sinovingiz qaysi xatoni aniqlaşga yordam berişini tuşuntiring.</p>
+</section><section id="section-7"><h2>7. Yeçimlarni tekşiriş va odatiy xatolar</h2>
+<p>Quyidagi jadval 5-bölimdagi belgi uçun tuzilgan. Avval kutiladigan qiymatni qölda yozing, keyin haqiqiy çiqiş bilan soliştiring. Bunday tekşiruvda koddagi qiymat, kutiladigan natija va amalda kuzatilgan natija alohida qayd etiladi. <a href="#ref-3">[3]</a></p>
+<p><em>4-jadval. Laboratoriya belgisi uçun nazorat sinovlari. Har bir çiqiş ustuni terminaldagi bitta satrga mos.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Holat</th>
+<th>Xona, kompyuter</th>
+<th>1-satr</th>
+<th>2-satr</th>
+<th>3-satr</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Oddiy, kodlar turli</td>
+<td><code>07</code>, <code>03</code></td>
+<td><code>LAB 07</code></td>
+<td><code>PC-03</code></td>
+<td><code>READY</code></td>
+</tr>
+<tr>
+<td>Ikkala quyi çegara</td>
+<td><code>01</code>, <code>01</code></td>
+<td><code>LAB 01</code></td>
+<td><code>PC-01</code></td>
+<td><code>READY</code></td>
+</tr>
+<tr>
+<td>Ikkala yuqori çegara</td>
+<td><code>12</code>, <code>30</code></td>
+<td><code>LAB 12</code></td>
+<td><code>PC-30</code></td>
+<td><code>READY</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Xatoni alomatiga qarab toping.</strong></p>
+<ul>
+<li><strong>PowerShell <code>g++</code> ni topolmayapti.</strong> <code>where.exe g++</code> ni bajaring. Manzil çiqmasa, UCRT64 asboblari örnatilganini va <code>Path</code> yozuvini tekşiring. Yangilangan muhitda VS Code’ni qayta oçing.</li>
+<li><strong>Kompilyator <code>main.cpp</code> ni topolmayapti.</strong> <code>Get-Location</code> va <code>Get-ChildItem</code> yordamida joriy papkani va faylning töliq nomini tekşiring. <code>main.cpp.txt</code> boşqa nom hisoblanadi.</li>
+<li><strong>Xato xabari keyingi satrga işora qilyapti.</strong> Avvalgi satrda yopuvçi qöştirnoq yoki <code>;</code> yetişmasligi mumkin. Eng birinçi xabardan boşlang va har tuzatişdan keyin qayta yiğing.</li>
+<li><strong>Dastur işladi, lekin eski matn çiqdi.</strong> Oçiq fayl, terminal papkasi va oxirgi yiğiş kodini tekşiring. Faylni saqlang, kerakli papkada yiğing va hozir hosil bölgan faylni işga tuşiring.</li>
+<li><strong>Belgilar töğri, satrlar farq qiladi.</strong> Oxirgi mos kelgan belgini toping. Undan keyingi <code>\n</code>, böş joy yoki defisni tekşiring. Masalan, <code>PC-3</code> va <code>PC-03</code> turli yozuvlardir.</li>
+</ul>
+</section><section id="section-8"><h2>8. Nazorat savollari va özini tekşiriş</h2>
+<p><strong>Oçiq savollar</strong></p>
+<ol>
+<li>Muharrirda kodni yozdingiz va saqladingiz. Uni işga tuşiriş uçun kompilyator qanday iş bajaradi?</li>
+<li>Diskda <code>main.cpp</code> fayli bor, ammo <code>g++</code> uni topolmadi. Qaysi ikkita buyruq yordamida sababni aniqlaş mumkin?</li>
+<li><code>main</code> va <code>return 0;</code> ning vazifalari qanday? Dastur muvaffaqiyatli tugaganini çiqiş matnidan qanday ajratasiz?</li>
+<li>Yiğiş vaqtida terminalda matn paydo bölmadi. Yiğiş muvaffaqiyatini va dastur çiqişini qanday tartibda tekşirasiz?</li>
+<li>Notöğri matn eski <code>.exe</code> faylidanmi yoki manba kodidagi yozuvdanmi? Buni qaysi tajriba bilan ajratasiz?</li>
+<li>Laboratoriya belgisi uçun quyi va yuqori çegaralarni nega alohida sinaysiz? Kodlar örni almaşib qolganini qaysi sinov yaxşiroq oçib beradi?</li>
+</ol>
+<p><strong>Qisqa testlar.</strong> Har bir savol uçun bitta javobni tanlang.</p>
+<ol>
+<li>Dasturning matnini özgartiriş uçun qaysi fayl tahrirlanadi? A) <code>main.exe</code> · B) <code>main.cpp</code> · C) <code>g++.exe</code></li>
+<li>Qaysi yozuv <code>X</code> va <code>Y</code> orasida bitta böş satr qoldiradi? A) <code>&quot;X\nY\n&quot;</code> · B) <code>&quot;X Y\n&quot;</code> · C) <code>&quot;X\n\nY\n&quot;</code></li>
+<li><code>-o main.exe</code> yiğiş buyruğida nimani bildiradi? A) natijaviy fayl nomini · B) dasturni işga tuşirişni · C) til standartini</li>
+<li><code>std::cout &lt;&lt; &quot;007\n&quot;;</code> satrida ekranga qaysi yozuv çiqadi? A) <code>7</code> · B) <code>007</code> · C) <code>&quot;007&quot;</code> (qöştirnoqlari bilan)</li>
+</ol>
+</section><section id="section-9"><h2>9. Topşiriladigan natijalar va baholaş mezonlari</h2>
+<p><strong>Majburiy töplam.</strong> 4.1–4.3-maşqlarni, laboratoriya belgisi dasturini va sizga berilgan bitta variantni bajaring. Variant uçun yangi <code>practice01_check</code> papkasini oçing. U yerda <code>main.cpp</code> yarating, uni özingiz yiğing va işga tuşiring. Keys va individual variantning manba fayllarini alohida saqlang.</p>
+<p>Hisobotda ism-familiya, guruh, sana, mavzu, maqsad va variant raqamini körsating. Kompilyator versiyasini, uning manzilini va iş papkangizni yozing. Terminalning ikkita ekran tasvirini ilova qiling. Birinçisida <code>g++ --version</code> natijasi, ikkinçisida mustaqil dasturingizning muvaffaqiyatli yiğilişi, işga tuşiriş buyruği va çiqişi körinsin.</p>
+<p>Tahrirlanadigan <code>.cpp</code> fayllarini, yeçimdagi qadamlar tartibining qisqa izohini va sinov qaydlarini topşiring. Xulosada manba faylini tahrirlagandan keyin yangi yozuvni ekranda köriş uçun qaysi amallarni bajarganingizni ayting. Har bir qaydda manbada berilgan matn, kutiladigan çiqiş, haqiqiy çiqiş va soliştiriş xulosasi bölsin. 4.2-maşqda qayta yiğişdan oldingi va keyingi farqni, 4.3-maşqda birinçi xabar va ikkala tuzatişni yozing. Keys hamda variant uçun öz sinovlaringiz nimani tekşirganini izohlang.</p>
+<p><em>5-jadval. Tavsiya etilgan baholaş mezonlari.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Baholanadigan iş</th>
+<th style="text-align: right;">Ball</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Muhitni sozlaş, kompilyator versiyasi va iş papkasini tekşiriş</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Dastur tuzilişi va satrlarni çiqariş tartibini tuşuntiriş</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Keysda aniq çiqiş oliş va çegara holatlarini tekşiriş</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Individual variantni yangi papkada mustaqil yiğiş va uçta sinov natijasini qayd etiş</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Xatoni topiş, tuzatiş va kutilgan hamda haqiqiy natijalarni hisobotda soliştiriş</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td><strong>Jami</strong></td>
+<td style="text-align: right;"><strong>10</strong></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-10"><h2>10. Özini tekşiriş uçun javoblar va körsatmalar</h2>
+<p><strong>Qisqa test javoblari</strong></p>
+<ol>
+<li><strong>B.</strong> <code>main.cpp</code> manba kodi yozilgan fayl. Uni saqlagandan keyin undan yangi <code>main.exe</code> yiğiladi.</li>
+<li><strong>C.</strong> Birinçi <code>\n</code> yozuvni ikkinçi satrga ötkazadi. Ikkinçi <code>\n</code> şu satrni böş qoldiradi va <code>Y</code> uçinçi satrdan yoziladi.</li>
+<li><strong>A.</strong> <code>-o</code> dan keyin natijaviy fayl nomi keladi. Til standartini <code>-std=c++17</code> tanlaydi.</li>
+<li><strong>B.</strong> Qöştirnoq içidagi <code>007</code> uçta belgidan iborat. Uçalasi ham yoziladi, keyin <code>\n</code> yangi satrni boşlaydi.</li>
+</ol>
+<p><strong>Maşqlarni tekşiriş</strong></p>
+<ul>
+<li><strong>4.1.</strong> Avval birinçi satrda <code>AB</code>, ikkinçisida <code>C</code> çiqadi. Birinçi körsatmadagi <code>&quot;A&quot;</code> örniga <code>&quot;A\n&quot;</code> yozilsa, har bir harf öz satrida çiqadi.</li>
+<li><strong>4.2.</strong> Faqat manba saqlanganda eski <code>main.exe</code> ikkinçi satrga <code>VS Code</code> çiqaradi. Muvaffaqiyatli qayta yiğişdan söng u yerda <code>GCC</code> körinadi.</li>
+<li><strong>4.3.</strong> Birinçi körsatma oxiriga <code>;</code> qöyiladi. Ikkinçisidagi <code>std::Cout</code> nomi <code>std::cout</code> qilib tuzatiladi. Tekşiruvda avval <code>A1</code>, keyin <code>OK</code> çiqadi.</li>
+</ul>
+<p><strong>Oçiq savollar uçun tayanç.</strong> 1–2-savollarda manba fayli, yiğiş vositasi va joriy papka orasidagi boğlanişni ayting. 3–4-savollarda <code>main</code>, tugallaniş kodi va ekrandagi yozuvga alohida misol keltiring. 5-savolda saqlangan faylni aynan qaysi papkada qayta yiğganingizni körsating. 6-savolda <code>01</code> ning oldindagi noliga va xona bilan kompyuter kodlari turli bölgan holatga e’tibor bering.</p>
+</section><section id="references"><h2>Foydalanilgan adabiyotlar</h2>
+<p><a id="ref-1"></a>[1] O. R. Yalğaşev va E. Ş. Mamayev, <em>Dasturlaş I, II-qism fanining öquv dasturi</em>. Samarqand, Şarof Raşidov nomidagi Samarqand davlat universiteti, 2026. 1-semestr, A1–A4.</p>
+<p><a id="ref-2"></a>[2] <em>Настройка среды программирования, изучение структуры программы и запуск простой программы</em>. A1.docx, amaliy iş qöllanmasi, 2026.</p>
+<p><a id="ref-3"></a>[3] <em>Входные и выходные данные. Псевдокод и блок-схемы</em>. A2.docx, amaliy iş qöllanmasi, 2026.</p>
+<p><a id="ref-4"></a>[4] Microsoft, “Using GCC with MinGW,” <em>Visual Studio Code Documentation</em>. <a href="https://code.visualstudio.com/docs/cpp/config-mingw">Using GCC with MinGW</a>.</p>
+<p><a id="ref-5"></a>[5] MSYS2, <em>MSYS2 Documentation</em>. <a href="https://www.msys2.org/">Getting Started</a> · <a href="https://www.msys2.org/docs/updating/">Updating MSYS2</a>.</p>
+<p><a id="ref-6"></a>[6] Free Software Foundation, <em>Using the GNU Compiler Collection (GCC)</em>. <a href="https://gcc.gnu.org/onlinedocs/gcc/Overall-Options.html">Overall Options</a> · <a href="https://gcc.gnu.org/onlinedocs/gcc/Invoking-G_002b_002b.html">Compiling C++ Programs</a> · <a href="https://gcc.gnu.org/onlinedocs/gcc/C-Dialect-Options.html">C Dialect Options</a> · <a href="https://gcc.gnu.org/onlinedocs/gcc/Warning-Options.html">Warning Options</a>.</p>
+<p><a id="ref-7"></a>[7] R. Smith (muh.), <em>Working Draft, Standard for Programming Language C++</em>, ISO/IEC JTC1/SC22/WG21, N4659, 2017, §§ 6.6.1, 30.4. <a href="https://timsong-cpp.github.io/cppwp/n4659/basic.start.main">main function</a> · <a href="https://timsong-cpp.github.io/cppwp/n4659/iostream.objects">Standard iostream objects</a>.</p>
+<p><a id="ref-8"></a>[8] Microsoft, “about_Automatic_Variables,” <em>PowerShell Documentation</em>. <a href="https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_automatic_variables#lastexitcode">$LASTEXITCODE</a>.</p>
+</section><nav class="lab-neighbours" aria-label="Amaliy iş"><a href="../A2/index.html">A2 · Psevdokod va blok-sxema →</a></nav></article></div></main><footer><div class="wrap"><span>Dasturlaş I</span><a href="../index.html">Barça amaliy işlar</a></div></footer><button class="to-top" title="Yuqoriga" aria-label="Yuqoriga" hidden>↑</button></body></html>

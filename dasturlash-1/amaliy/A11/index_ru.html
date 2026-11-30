@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Практическая работа A11. Примеры построения рекурсивных функций и их сравнения с итеративными решениями</title><link rel="stylesheet" href="../../../css/style.css"><link rel="stylesheet" href="../../../dasturlash-1/amaliy/practice.css"><script defer src="../../../js/main.js"></script></head>
+<body><a class="skip" href="#main">К содержанию</a><div class="read-progress" aria-hidden="true"></div><header class="top"><div class="top-in"><a class="brand" href="../../../index_ru.html"><img class="brand-logo" src="../../../assets/samdu-logo.png" width="48" height="48" alt=""><span>Самаркандский государственный университет</span></a><a class="home-link" href="../index_ru.html">← Все практические работы</a><div class="right"><button class="toc-toggle" data-toc-toggle aria-controls="contents" aria-expanded="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m3-12h5m-5 4h5m-5 4h3"/></svg><span>Содержание</span></button><div class="controls"><div class="font-tools" role="group" aria-label="Размер текста">
+<button data-size="-2" title="Уменьшить текст">A−</button><button data-size="0" title="Обычный размер">A</button><button data-size="2" title="Увеличить текст">A+</button></div>
+<button class="theme" aria-pressed="false" aria-label="Тёмная тема" title="Тёмная тема"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14A8 8 0 0110 4a8.5 8.5 0 1010 10z"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<div class="langs" aria-label="Язык"><a lang="uz" hreflang="uz" href="index.html" >UZ</a><a lang="ru" hreflang="ru" href="index_ru.html" aria-current="page">RU</a></div></div></div></div></header>
+<main id="main" class="wrap practice-main"><div class="chapter-hero practical-cover"><p class="eyebrow">Практическая работа A11</p><h1>Примеры построения рекурсивных функций и их сравнения с итеративными решениями</h1><div class="resource-actions"><a download href="A11.uz-ru.docx">Скачать Word</a><a href="../../../maruza9/index_ru.html#interactive-lab">Интерактивное задание лекции 9</a></div></div><div class="reading-layout"><aside id="contents" class="toc"><div class="toc-head"><b>Содержание</b><button data-toc-close aria-label="Закрыть">×</button></div><nav aria-label="Содержание"><a href="#plan" data-spy="plan">План работы</a><a href="#section-1" data-spy="section-1">1. Цель работы и ожидаемые результаты</a><a href="#section-2" data-spy="section-2">2. Краткие теоретические сведения</a><a href="#section-3" data-spy="section-3">3. Разбор типовой задачи</a><a href="#section-4" data-spy="section-4">4. Учебные упражнения</a><a href="#section-5" data-spy="section-5">5. Практический кейс</a><a href="#section-6" data-spy="section-6">6. Задания для самостоятельной работы</a><a href="#section-7" data-spy="section-7">7. Проверка решений и типичные ошибки</a><a href="#section-8" data-spy="section-8">8. Контрольные вопросы и самопроверка</a><a href="#section-9" data-spy="section-9">9. Требования к результатам работы и критерии оценивания</a><a href="#section-10" data-spy="section-10">10. Ответы и указания для самопроверки</a><a href="#references" data-spy="references">Список использованной литературы</a></nav></aside><div class="scrim" hidden></div><article class="textbook practical-text">
+<p>В алгоритме Евклида один и тот же ряд пар можно получить рекурсивными вызовами или циклом. Какая величина уменьшается на каждом шаге?</p>
+<section id="plan"><h2>План работы</h2>
+<ol>
+<li>Найти базовый случай и убывающий аргумент.</li>
+<li>Проследить вызовы, возвраты и цикл.</li>
+<li>Сравнить две реализации на одинаковых тестах.</li>
+</ol>
+</section><section id="section-1"><h2>1. Цель работы и ожидаемые результаты</h2>
+<p>Используя функции и циклы, постройте завершающуюся рекурсию и проверьте её итеративной реализацией. <a href="#ref-1">[1]</a></p>
+<ul>
+<li>Обоснуете условие остановки вызовов.</li>
+<li>Различите порядок вызовов и возвратов.</li>
+<li>Построите эквивалентный цикл и оцените глубину.</li>
+</ul>
+</section><section id="section-2"><h2>2. Краткие теоретические сведения</h2>
+<p>Рекурсивная функция поручает себе более простую задачу. Базовый случай возвращает результат без следующего вызова. Чтобы обосновать завершение, укажите целую неотрицательную величину, которая уменьшается при каждом рекурсивном шаге. <a href="#ref-2">[2]</a></p>
+<p>У каждого незавершённого вызова свои параметры и точка возврата. Ответ самого глубокого вызова передаётся предыдущему. Большая глубина требует ресурсов. C++17 не гарантирует оптимизацию последнего рекурсивного вызова в цикл. <a href="#ref-3">[3]</a></p>
+<p>На рисунке 1 при b &gt; 0 остаток от деления a на b строго меньше b. Общие делители пар (a,b) и (b,a%b) совпадают, поскольку a = q·b+r. Поэтому преобразование сохраняет НОД.</p>
+<p><img src="figures/trace.ru.svg" alt="От (48,18) переходят к (18,12), (12,6) и (6,0). Ответ 6." /></p>
+<p><em>Рисунок 1. Аргументы и базовый случай алгоритма Евклида.</em></p>
+</section><section id="section-3"><h2>3. Разбор типовой задачи</h2>
+<h3 id="section-4">3.1. Наибольший общий делитель</h3>
+<p>Целые a и b от 0 до 1 000 000, хотя бы одно положительно. Выведите через один пробел результаты рекурсивного и итеративного вычислений НОД.</p>
+<p>Если b равен нулю, верните a. Иначе замените пару на (b,a%b). В цикле остаток вычисляется до обновления переменных, пока прежние a и b ещё доступны.</p>
+<p><strong>Полная программа.</strong> <a href="examples/gcd_pair.cpp">Исходный файл</a></p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+
+int gcdRecursive(int a, int b) {
+    if (b == 0) return a;
+    return gcdRecursive(b, a % b);
+}
+
+int gcdIterative(int a, int b) {
+    while (b != 0) {
+        int remainder = a % b;
+        a = b;
+        b = remainder;
+    }
+    return a;
+}
+
+int main() {
+    int a = 0, b = 0;
+    std::cin &gt;&gt; a &gt;&gt; b;
+    std::cout &lt;&lt; gcdRecursive(a, b) &lt;&lt; ' ' &lt;&lt; gcdIterative(a, b) &lt;&lt; '\n';
+}
+</code></pre>
+<p>Для сборки и запуска откройте PowerShell в папке с исходным файлом.</p>
+<pre><code class="language-powershell">g++ -std=c++17 -Wall -Wextra -pedantic gcd_pair.cpp -o gcd_pair.exe
+.\gcd_pair.exe
+</code></pre>
+<p><strong>Ввод</strong></p>
+<pre><code class="language-text">48 18
+</code></pre>
+<p><strong>Ожидаемый вывод</strong></p>
+<pre><code class="language-text">6 6
+</code></pre>
+<p><strong>Ручная проверка.</strong> Остатки равны 12, 6, 0. Последний из четырёх вызовов возвращает 6. Цикл делает три замены пары и тоже заканчивается значением 6.</p>
+</section><section id="section-4"><h2>4. Учебные упражнения</h2>
+<ol>
+<li>Запишите вызовы и возвраты для <code>gcdRecursive(21, 14)</code>.</li>
+<li>Объясните ошибку на <code>7 0</code>, если <code>a % b</code> вычисляется до проверки b.</li>
+<li>Сколько итераций выполнит <code>gcdIterative(13, 13)</code>?</li>
+</ol>
+</section><section id="section-5"><h2>5. Практический кейс</h2>
+<p><strong>Показание счётчика.</strong> Техник проверяет сумму цифр показания счётчика n от 0 до 999999999. Введите обычное целое в десятичной записи. Ведущие нули самостоятельного значения не имеют.</p>
+<p>Напишите две функции. Первая отделяет последнюю цифру и рекурсивно обрабатывает остаток записи, вторая делает это циклом. Для нуля сумма равна 0. Напечатайте сначала рекурсивный, затем итеративный результат в одной строке.</p>
+<p>Для приёмки нужны независимые реализации, доказательство уменьшения аргумента и совпадение с тремя ожидаемыми ответами. Для одного показания распишите вызовы и возвраты.</p>
+<p><em>Таблица 1. Проверка кейса. Знак / внутри ввода или вывода обозначает переход на новую строку.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Ввод</th>
+<th>Ожидаемый вывод</th>
+<th>Что проверяет тест</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>4072</code></td>
+<td><code>13 13</code></td>
+<td>Ноль внутри записи</td>
+</tr>
+<tr>
+<td><code>0</code></td>
+<td><code>0 0</code></td>
+<td>Сумма для нуля</td>
+</tr>
+<tr>
+<td><code>999999999</code></td>
+<td><code>81 81</code></td>
+<td>Верхняя граница из девяти цифр</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Дополнительная работа.</strong> Сравните число вызовов для 4072 при двух вариантах базы, n &lt; 10 и n == 0.</p>
+</section><section id="section-6"><h2>6. Задания для самостоятельной работы</h2>
+<p><strong>Обязательная работа.</strong> Реализуйте два независимых способа, рекурсивный и циклический. Печатайте в одной строке сначала рекурсивный, затем итеративный результат. Если не сказано иначе, n — целое от 0 до 1000000. Укажите базовый случай и уменьшающуюся величину.</p>
+<p><em>Таблица 2. Индивидуальные варианты. В образце знак / обозначает новую строку.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th style="text-align: right;">№</th>
+<th>Условие и результат</th>
+<th>Ввод → вывод</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>Найдите число десятичных цифр n. У нуля одна цифра.</td>
+<td><code>1000</code> → <code>4 4</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Найдите максимальную цифру n.</td>
+<td><code>80632</code> → <code>8 8</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Найдите минимальную цифру n.</td>
+<td><code>7059</code> → <code>0 0</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>Сколько раз встречается цифра d (0…9) в n? Ввод n d, запись нуля содержит один 0.</td>
+<td><code>4002 0</code> → <code>2 2</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>Найдите сумму нечётных цифр n.</td>
+<td><code>13458</code> → <code>9 9</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>Найдите число двоичных разрядов n, для нуля верните 1.</td>
+<td><code>16</code> → <code>5 5</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>Подсчитайте единицы в двоичной записи n.</td>
+<td><code>13</code> → <code>3 3</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>Найдите сумму от 1 до n, n от 0 до 200. Пустая сумма равна 0.</td>
+<td><code>7</code> → <code>28 28</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>Сложите нечётные числа от 1 до n, n от 0 до 200.</td>
+<td><code>8</code> → <code>16 16</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>Вычислите n!, n от 0 до 12, 0! = 1.</td>
+<td><code>6</code> → <code>720 720</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td>Вычислите a в степени k. Ввод a k, a от 1 до 10, k от 0 до 9.</td>
+<td><code>3 4</code> → <code>81 81</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td>Вычислите произведение положительных целых от n вниз с шагом 2. n от 0 до 12, пустое произведение 1.</td>
+<td><code>7</code> → <code>105 105</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td>Найдите первую десятичную цифру n.</td>
+<td><code>62045</code> → <code>6 6</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td>Найдите НОД вычитаниями, a и b от 1 до 100. При равенстве верните это число.</td>
+<td><code>20 12</code> → <code>4 4</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td>Сколько целочисленных делений на 3 доведут n до нуля? При n=0 ответ 0.</td>
+<td><code>27</code> → <code>4 4</code></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-7"><h2>7. Проверка решений и типичные ошибки</h2>
+<p><em>Таблица 3. Тесты программы из раздела 3. Знак / обозначает новую строку.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Ввод</th>
+<th>Ожидаемый вывод</th>
+<th>Проверяемое свойство</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>48 18</code></td>
+<td><code>6 6</code></td>
+<td>Несколько вызовов</td>
+</tr>
+<tr>
+<td><code>1000000 0</code></td>
+<td><code>1000000 1000000</code></td>
+<td>Базовый случай сразу</td>
+</tr>
+<tr>
+<td><code>0 17</code></td>
+<td><code>17 17</code></td>
+<td>Первый аргумент равен нулю</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Если база недостижима, выпишите аргументы, прежде чем запускать код.</li>
+<li>Передайте полученный результат наверх с помощью <code>return</code>.</li>
+<li>Обе реализации могут одинаково ошибиться. Проверьте результат независимым ручным расчётом.</li>
+</ul>
+<p>Проверьте вариант на приведённом примере, на допустимой границе и на третьем наборе собственного выбора. Каждый раз запишите ожидаемый ответ до запуска. Объясните, какую ошибку способен обнаружить ваш третий тест.</p>
+</section><section id="section-8"><h2>8. Контрольные вопросы и самопроверка</h2>
+<p><strong>Открытые вопросы</strong></p>
+<ol>
+<li>Почему для НОД мерой служит b?</li>
+<li>Как базовый случай предотвращает деление на ноль?</li>
+<li>Как связаны возврат из рекурсии и завершение цикла?</li>
+<li>Почему недостаточно проверить только равенство реализаций?</li>
+<li>В каких вариантах глубина связана с длиной записи и почему?</li>
+</ol>
+<p><strong>Короткий тест. В каждом вопросе один правильный ответ.</strong></p>
+<ol>
+<li>Чему равен НОД(a,0) при a&gt;0? A) 0 · B) a · C) a+1</li>
+<li>Каково 12 % 18? A) 12 · B) 0 · C) 6</li>
+<li>Какой вызов вернётся первым? A) внешний · B) второй · C) базовый</li>
+<li>Сумма цифр нуля? A) 1 · B) 0 · C) −1</li>
+</ol>
+</section><section id="section-9"><h2>9. Требования к результатам работы и критерии оценивания</h2>
+<p>Укажите имя, группу, дату и номер варианта. Выполните упражнения раздела 4, кейс и один назначенный вариант. Для кейса и варианта сдайте редактируемые файлы .cpp, описание входа и выхода, обоснование алгоритма и протокол испытаний. Запишите ожидаемые и фактические результаты отдельно.</p>
+<p><em>Таблица 4. Рекомендуемые критерии оценивания.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Результат</th>
+<th style="text-align: right;">Баллы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Описание исходных данных и границ</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Пояснение базы, завершения и итеративной альтернативы</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Обязательные упражнения и кейс</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Корректная программа индивидуального варианта</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Ручная проверка, три теста и пояснение</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td><strong>Итого</strong></td>
+<td style="text-align: right;"><strong>10</strong></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-10"><h2>10. Ответы и указания для самопроверки</h2>
+<p><strong>Ответы к короткому тесту</strong></p>
+<ol>
+<li><strong>B</strong>. a делит само себя и ноль.</li>
+<li><strong>A</strong>. Делимое меньше делителя.</li>
+<li><strong>C</strong>. Он не ждёт другого вызова.</li>
+<li><strong>B</strong>. Единственная цифра равна 0.</li>
+</ol>
+<p><strong>Указания к упражнениям</strong></p>
+<ol>
+<li>(21,14) → (14,7) → (7,0). Все три вызова возвращают 7.</li>
+<li>Остаток при делении на ноль вычислять нельзя. Обработайте базовый случай до этой операции.</li>
+<li>Один раз, так как 13 % 13 = 0.</li>
+</ol>
+</section><section id="references"><h2>Список использованной литературы</h2>
+<p><a id="ref-1"></a>[1] O. R. Yalgʻashev, E. Sh. Mamayev, <em>Dasturlash I, II-qism fanining oʻquv dasturi</em>. Самарканд, Самаркандский государственный университет имени Шарофа Рашидова, 2026. Семестр 1, M9, A11.</p>
+<p><a id="ref-2"></a>[2] Т. А. Павловская, <em>C/C++. Программирование на языке высокого уровня</em>. Санкт-Петербург, Питер, 2003, гл. 2, с. 82. <a href="https://djvu.online/file/jqAgJiX1ZVMRQ">Текст учебника</a>.</p>
+<p><a id="ref-3"></a>[3] R. Smith (ред.), <em>Working Draft, Standard for Programming Language C++</em>, ISO/IEC JTC1/SC22/WG21, N4659, 2017. <a href="https://timsong-cpp.github.io/cppwp/n4659/expr.call">Function call</a>.</p>
+</section><nav class="lab-neighbours" aria-label="Практическая работа"><a href="../A10/index_ru.html">← A10 · Область видимости и передача аргументов</a><a href="../A12/index_ru.html">A12 · Одномерные массивы →</a></nav></article></div></main><footer><div class="wrap"><span>Программирование I</span><a href="../index_ru.html">Все практические работы</a></div></footer><button class="to-top" title="Наверх" aria-label="Наверх" hidden>↑</button></body></html>

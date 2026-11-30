@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Практическая работа A8. Решение числовых задач с использованием циклов со счётчиком и вложенных циклов</title><link rel="stylesheet" href="../../../css/style.css"><link rel="stylesheet" href="../../../dasturlash-1/amaliy/practice.css"><script defer src="../../../js/main.js"></script></head>
+<body><a class="skip" href="#main">К содержанию</a><div class="read-progress" aria-hidden="true"></div><header class="top"><div class="top-in"><a class="brand" href="../../../index_ru.html"><img class="brand-logo" src="../../../assets/samdu-logo.png" width="48" height="48" alt=""><span>Самаркандский государственный университет</span></a><a class="home-link" href="../index_ru.html">← Все практические работы</a><div class="right"><button class="toc-toggle" data-toc-toggle aria-controls="contents" aria-expanded="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m3-12h5m-5 4h5m-5 4h3"/></svg><span>Содержание</span></button><div class="controls"><div class="font-tools" role="group" aria-label="Размер текста">
+<button data-size="-2" title="Уменьшить текст">A−</button><button data-size="0" title="Обычный размер">A</button><button data-size="2" title="Увеличить текст">A+</button></div>
+<button class="theme" aria-pressed="false" aria-label="Тёмная тема" title="Тёмная тема"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14A8 8 0 0110 4a8.5 8.5 0 1010 10z"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<div class="langs" aria-label="Язык"><a lang="uz" hreflang="uz" href="index.html" >UZ</a><a lang="ru" hreflang="ru" href="index_ru.html" aria-current="page">RU</a></div></div></div></div></header>
+<main id="main" class="wrap practice-main"><div class="chapter-hero practical-cover"><p class="eyebrow">Практическая работа A8</p><h1>Решение числовых задач с использованием циклов со счётчиком и вложенных циклов</h1><div class="resource-actions"><a download href="A8.uz-ru.docx">Скачать Word</a><a href="../../../maruza7/index_ru.html#interactive-lab">Интерактивное задание лекции 7</a></div></div><div class="reading-layout"><aside id="contents" class="toc"><div class="toc-head"><b>Содержание</b><button data-toc-close aria-label="Закрыть">×</button></div><nav aria-label="Содержание"><a href="#plan" data-spy="plan">План работы</a><a href="#section-1" data-spy="section-1">1. Цель работы и ожидаемые результаты</a><a href="#section-2" data-spy="section-2">2. Краткие теоретические сведения</a><a href="#section-3" data-spy="section-3">3. Разбор типовых задач</a><a href="#section-4" data-spy="section-4">4. Учебные упражнения</a><a href="#section-5" data-spy="section-5">5. Практический кейс</a><a href="#section-6" data-spy="section-6">6. Задания для самостоятельной работы</a><a href="#section-7" data-spy="section-7">7. Проверка решений и типичные ошибки</a><a href="#section-8" data-spy="section-8">8. Контрольные вопросы и самопроверка</a><a href="#section-9" data-spy="section-9">9. Требования к результатам работы и критерии оценивания</a><a href="#section-10" data-spy="section-10">10. Ответы и указания для самопроверки</a><a href="#references" data-spy="references">Список использованной литературы</a></nav></aside><div class="scrim" hidden></div><article class="textbook practical-text">
+<p>Сколько делителей у каждого числа от 1 до 4? Для очередного числа проверку начинают заново. Один счётчик выбирает числа, второй перебирает возможные делители. <a href="#ref-1">[1]</a></p>
+<section id="plan"><h2>План работы</h2>
+<ol>
+<li>Задать границы и шаг <code>for</code>.</li>
+<li>Проследить новый запуск внутреннего цикла.</li>
+<li>Решить числовые задачи с одним и двумя циклами.</li>
+</ol>
+</section><section id="section-1"><h2>1. Цель работы и ожидаемые результаты</h2>
+<p>Используя повторение из A7 и остаток от деления из A4, запрограммируйте перебор интервала и вложенные повторы. <a href="#ref-1">[1]</a> <a href="#ref-2">[2]</a></p>
+<ul>
+<li>Проверите обработку первого и последнего значений.</li>
+<li>Обнулите локальный накопитель в нужном цикле.</li>
+<li>Подсчитаете число проходов на небольшом примере.</li>
+</ul>
+</section><section id="section-2"><h2>2. Краткие теоретические сведения</h2>
+<h3 id="section-3">2.1. Счётчик и интервал</h3>
+<p><code>for (int i = 1; i &lt;= n; ++i)</code> один раз задаёт начальный счётчик, проверяет условие перед телом и увеличивает счётчик после тела. Интервал <code>1..n</code> содержит <code>n</code> значений. При <code>a&lt;=b</code> интервал <code>a..b</code> с обоими концами содержит <code>b-a+1</code> значений. <a href="#ref-3">[3]</a></p>
+<h3 id="section-4">2.2. Границы внутреннего цикла</h3>
+<p>При каждом значении внешнего счётчика внутренний цикл вновь начинается с исходного значения. По <code>m</code> действий в каждой из <code>n</code> строк дают <code>n*m</code> действий. Если верхняя граница во внутреннем цикле равна номеру строки <code>i</code>, будет <code>1+2+…+n</code> действий. Накопитель строки обнуляют во внешнем теле до внутреннего цикла. <a href="#ref-4">[4]</a></p>
+</section><section id="section-3"><h2>3. Разбор типовых задач</h2>
+<h3 id="section-6">3.1. Число делителей для каждого числа</h3>
+<p>Дано целое <code>n</code> (1–50). Для каждого <code>value</code> от 1 до <code>n</code> выведите само число и количество его положительных делителей. Каждую пару запишите с новой строки, числа идут по возрастанию.</p>
+<p><strong>Решение.</strong> Для каждого <code>value</code> переберите <code>d</code> от 1 до самого числа. При <code>value % d == 0</code> увеличьте счётчик. Проверяемый делитель всегда положителен. Ответ печатается до перехода к следующему числу.</p>
+<p><strong>Полная программа C++17.</strong> <a href="examples/divisors.cpp">Число делителей для каждого числа</a></p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+
+int main() {
+    int limit;
+    std::cin &gt;&gt; limit;
+    for (int value = 1; value &lt;= limit; ++value) {
+        int count = 0;
+        for (int divisor = 1; divisor &lt;= value; ++divisor) {
+            if (value % divisor == 0) {
+                ++count;
+            }
+        }
+        std::cout &lt;&lt; value &lt;&lt; ' ' &lt;&lt; count &lt;&lt; '\n';
+    }
+    return 0;
+}
+</code></pre>
+<p>На рисунке 1 показаны четыре проверки внутреннего цикла. Число 3 не делит 4, поэтому на третьем шаге счётчик сохраняет значение. В таблицах знак ↵ обозначает новую строку.</p>
+<p><img src="figures/trace.ru.svg" alt="Изменение счётчика делителей для числа 4" /></p>
+<p><em>Рисунок 1. Изменение счётчика делителей для числа 4.</em></p>
+<p><em>Таблица 1. Проверка разобранной программы.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Случай</th>
+<th>Ввод</th>
+<th>Ожидаемый вывод</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Обычный</td>
+<td><code>4</code></td>
+<td><code>1 1 ↵ 2 2 ↵ 3 2 ↵ 4 3</code></td>
+</tr>
+<tr>
+<td>Одно число</td>
+<td><code>1</code></td>
+<td><code>1 1</code></td>
+</tr>
+<tr>
+<td>Два числа</td>
+<td><code>2</code></td>
+<td><code>1 1 ↵ 2 2</code></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-4"><h2>4. Учебные упражнения</h2>
+<p><strong>4.1.</strong> Сколько раз выполняется внешнее тело при <code>i=2..4</code>?</p>
+<p><strong>4.2.</strong> Если вынести <code>count</code> перед внешний цикл, какой станет вторая строка при <code>n=2</code>?</p>
+<p><strong>4.3.</strong> Во внутренних циклах трёх строк границы равны 1, 2, 3. Сколько всего проверок кандидатов?</p>
+</section><section id="section-5"><h2>5. Практический кейс</h2>
+<p><strong>Возврат книг по дням.</strong> Библиотека подсчитывает возвраты одинаковое число раз в день. Для каждого дня нужен отдельный итог.</p>
+<p>Сначала введите целые <code>days slots</code> (оба 1–20), затем последовательно по дням <code>days*slots</code> целых чисел (0–100 книг). Нумерация дней с 1. В каждой строке выведите номер дня и сумму возвратов за этот день. День с нулём возвратов также выводится.</p>
+<p><strong>Обязательная работа.</strong> Напишите два <code>for</code>. Обнулите сумму дня перед внутренним циклом и обоснуйте, когда печатать её.</p>
+<p>Заранее рассчитайте три ожидаемых ответа из таблицы 3. Решение принимается, если во всех трёх испытаниях порядок и формат вывода соответствуют условию.</p>
+<p><strong>По желанию.</strong> После всех дней дополнительно выведите общую сумму за весь период.</p>
+</section><section id="section-6"><h2>6. Задания для самостоятельной работы</h2>
+<p>Обязательны обе задачи одного варианта. Подготовьте два отдельных файла <code>.cpp</code>. Для задачи I используйте один <code>for</code>, для II — два вложенных <code>for</code>. Целые <code>n</code> и <code>m</code> лежат в диапазоне 1–100. Границы включаются, строки и столбцы нумеруются с 1. В задаче II для каждого <code>i</code> выводите одно число с новой строки. Количество и сумма при отсутствии подходящих значений равны 0. Проведите не менее трёх разных испытаний каждой программы.</p>
+<p><em>Таблица 2. Индивидуальные варианты.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th style="text-align: right;">№</th>
+<th>Условие, порядок входа и выход</th>
+<th>Пример, вход → выход</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>I. Сумма чётных в <code>1..n</code>. II. Для каждого <code>i=1..n</code> сумма положительных делителей меньше самого числа.</td>
+<td>I. <code>5</code> → <code>6</code> · II. <code>4</code> → <code>0 ↵ 1 ↵ 1 ↵ 3</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>I. Число кратных 3 в <code>1..n</code>. II. Для <code>n,m</code> в каждой строке <code>i</code> посчитайте столбцы <code>j=1..m</code>, где <code>i+j</code> чётно.</td>
+<td>I. <code>8</code> → <code>2</code> · II. <code>3 3</code> → <code>2 ↵ 1 ↵ 2</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>I. Сумма квадратов чисел <code>1..n</code>. II. Для каждого <code>i=1..n</code> заново найдите сумму квадратов чисел <code>1..i</code>.</td>
+<td>I. <code>3</code> → <code>14</code> · II. <code>3</code> → <code>1 ↵ 5 ↵ 14</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>I. Сумма чисел <code>1..n</code>. II. Для <code>n,m</code> найдите в каждой строке таблицы умножения сумму произведений <code>i*j</code>.</td>
+<td>I. <code>4</code> → <code>10</code> · II. <code>3 3</code> → <code>6 ↵ 12 ↵ 18</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>I. Введите <code>n</code> и <code>n</code> целых (−100..100), посчитайте отрицательные. II. Введите <code>n,m</code> и построчно <code>n*m</code> чисел того же диапазона. Посчитайте отрицательные по строкам.</td>
+<td>I. <code>4 -2 0 -4 5</code> → <code>2</code> · II. <code>2 2 -1 4 0 -3</code> → <code>1 ↵ 1</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>I. Сумма последних цифр чисел <code>1..n</code>. II. Для <code>n,m</code> посчитайте в каждой строке ячейки с <code>i*j≥6</code>.</td>
+<td>I. <code>12</code> → <code>48</code> · II. <code>3 4</code> → <code>0 ↵ 2 ↵ 3</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>I. Сумма положительных делителей <code>n</code>. II. Для <code>n,m</code> в каждой строке <code>i</code> посчитайте числа <code>1..m</code>, кратные <code>i</code>.</td>
+<td>I. <code>6</code> → <code>12</code> · II. <code>3 4</code> → <code>4 ↵ 2 ↵ 1</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>I. В интервале <code>1..n</code> прибавляйте нечётные и вычитайте чётные. II. Для каждого <code>i=1..n</code> найдите сумму нечётных в <code>1..i</code>.</td>
+<td>I. <code>5</code> → <code>3</code> · II. <code>3</code> → <code>1 ↵ 1 ↵ 4</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>I. Для <code>n,m</code> найдите сумму кратных <code>m</code> на <code>1..n</code>. II. Для каждого <code>i=1..n</code> найдите сумму значений <code>j&gt;i</code> среди <code>1..m</code>.</td>
+<td>I. <code>8 3</code> → <code>9</code> · II. <code>3 4</code> → <code>9 ↵ 7 ↵ 4</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>I. Посчитайте положительные целые, квадрат которых не превышает <code>n</code>. II. Для <code>n,m</code> посчитайте в каждой строке ячейки с <code>i≠j</code>.</td>
+<td>I. <code>10</code> → <code>3</code> · II. <code>3 3</code> → <code>2 ↵ 2 ↵ 2</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td>I. После <code>n</code> даны <code>n</code> баллов 0–100. Выведите позицию первого максимума, начиная с 1. II. После <code>n,m</code> даны построчно <code>n*m</code> баллов 0–100. Выведите максимум каждой строки.</td>
+<td>I. <code>4 2 5 5 1</code> → <code>2</code> · II. <code>2 2 2 8 4 1</code> → <code>8 ↵ 4</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td>I. Число положительных нечётных делителей <code>n</code>. II. Для <code>n,m</code> в каждой строке <code>i</code> найдите сумму абсолютных разностей между <code>i</code> и <code>j</code>.</td>
+<td>I. <code>12</code> → <code>2</code> · II. <code>3 3</code> → <code>3 ↵ 2 ↵ 3</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td>I. Выведите минимум из <code>n</code> целых 0–100, следующих за <code>n</code>. II. Для <code>n,m</code> в каждой строке выведите номер столбца ячейки <code>j=i</code> или 0 при её отсутствии.</td>
+<td>I. <code>3 7 0 4</code> → <code>0</code> · II. <code>3 2</code> → <code>1 ↵ 2 ↵ 0</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td>I. Число кратных 2 или 3 в <code>1..n</code>, без двойного счёта. II. Для каждого <code>i=1..n</code> найдите число его положительных чётных делителей.</td>
+<td>I. <code>6</code> → <code>4</code> · II. <code>4</code> → <code>0 ↵ 1 ↵ 0 ↵ 2</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td>I. После <code>n</code> даны <code>n</code> значений 0–100. Сложите абсолютные разности соседей, при одном значении выведите 0. II. После <code>n,m</code> даны <code>n*m</code> значений 0–100 по строкам. В каждой строке сложите значения, умноженные на номера их столбцов.</td>
+<td>I. <code>4 4 7 3 5</code> → <code>9</code> · II. <code>2 3 2 0 1 0 1 2</code> → <code>5 ↵ 8</code></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-7"><h2>7. Проверка решений и типичные ошибки</h2>
+<p>Если сумма необоснованно растёт от дня к дню, найдите место её обнуления. При исчезновении последнего числа или строки проверьте включение верхней границы. Начало с 1 также исключает нулевой делитель.</p>
+<p><em>Таблица 3. Возврат книг по дням.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Случай</th>
+<th>Ввод</th>
+<th>Ожидаемый вывод</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Два дня</td>
+<td><code>2 3 2 0 5 1 1 1</code></td>
+<td><code>1 7 ↵ 2 3</code></td>
+</tr>
+<tr>
+<td>Нулевой возврат</td>
+<td><code>1 1 0</code></td>
+<td><code>1 0</code></td>
+</tr>
+<tr>
+<td>Один замер в день</td>
+<td><code>2 1 4 3</code></td>
+<td><code>1 4 ↵ 2 3</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Для своего варианта составьте хотя бы один дополнительный тест с другими значениями. Объясните, какую ошибку он способен обнаружить. При расхождении найдите первый шаг, где фактическое значение отличается от ожидаемого.</p>
+</section><section id="section-8"><h2>8. Контрольные вопросы и самопроверка</h2>
+<p><strong>Вопросы для объяснения</strong></p>
+<ol>
+<li>Как <code>&lt; n</code> и <code>&lt;= n</code> влияют на число повторов?</li>
+<li>Почему счётчик строки обнуляют заново?</li>
+<li>Когда внутреннюю границу задают внешним счётчиком?</li>
+<li>Почему перебор делителей начинают с 1?</li>
+<li>Какой тест обнаруживает перенос состояния из предыдущей строки?</li>
+</ol>
+<p><strong>Короткий тест. Выберите один ответ.</strong></p>
+<ol>
+<li>Сколько чисел в <code>1..5</code>? A) 4 · B) 5 · C) 6</li>
+<li>Сколько ячеек в 2 строках по 3? A) 5 · B) 3 · C) 6</li>
+<li>Сколько положительных делителей у 1? A) 1 · B) 0 · C) 2</li>
+<li>Что не является делителем 4? A) 2 · B) 3 · C) 4</li>
+</ol>
+</section><section id="section-9"><h2>9. Требования к результатам работы и критерии оценивания</h2>
+<p>В отчёте укажите имя, группу, дату, номер варианта и версию компилятора. Представьте ответы к трём упражнениям, редактируемые файлы <code>.cpp</code> для кейса и варианта, описание входа и выхода, краткое обоснование алгоритма. Для каждого испытания зафиксируйте вход, независимо рассчитанный ответ, фактический вывод и результат сравнения.</p>
+<p><em>Таблица 4. Рекомендуемые критерии оценивания.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Проверяемый результат</th>
+<th style="text-align: right;">Баллы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Верно определены данные, границы и формат вывода</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Верны границы, перезапуск внутреннего цикла и результаты по строкам</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Индивидуальный вариант полностью реализован</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Обоснованы проверки, разбор ошибки и собственный тест</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td><strong>Всего</strong></td>
+<td style="text-align: right;"><strong>10</strong></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-10"><h2>10. Ответы и указания для самопроверки</h2>
+<p><strong>Ответы на тест</strong></p>
+<ol>
+<li><strong>B.</strong> Включены обе границы.</li>
+<li><strong>C.</strong> <code>2*3=6</code>.</li>
+<li><strong>A.</strong> Только 1.</li>
+<li><strong>B.</strong> <code>4 % 3 = 1</code>.</li>
+</ol>
+<p><strong>Указания к упражнениям</strong></p>
+<ul>
+<li><strong>4.1.</strong> Три раза: 2, 3, 4.</li>
+<li><strong>4.2.</strong> <code>2 3</code>. Сохранился счёт для числа 1.</li>
+<li><strong>4.3.</strong> <code>1+2+3=6</code>.</li>
+</ul>
+</section><section id="references"><h2>Список использованной литературы</h2>
+<p><a id="ref-1"></a>[1] O. R. Yalgʻashev, E. Sh. Mamayev, <em>Dasturlash I, II-qism fanining oʻquv dasturi</em>. Самарканд, Самаркандский государственный университет имени Шарофа Рашидова, 2026. A8.</p>
+<p><a id="ref-2"></a>[2] <em>Решение числовых задач с использованием циклов со счётчиком и вложенных циклов</em>. A8_Zadachi.docx, 2026.</p>
+<p><a id="ref-3"></a>[3] Т. А. Павловская, <em>C/C++. Программирование на языке высокого уровня</em>. СПб., Питер, 2003. Гл. 1, с. 44–49. <a href="https://lib.agu.site/files/c-c-programming-in-high-level-language-89bde9fb.pdf#page=44">PDF</a>.</p>
+<p><a id="ref-4"></a>[4] R. Smith (ed.), <em>Working Draft, Standard for Programming Language C++</em>, ISO/IEC JTC1/SC22/WG21, N4659, 2017. <a href="https://timsong-cpp.github.io/cppwp/n4659/stmt.iter">stmt.iter</a>.</p>
+</section><nav class="lab-neighbours" aria-label="Практическая работа"><a href="../A7/index_ru.html">← A7 · Циклы с условием</a><a href="../A9/index_ru.html">A9 · Функции и параметры →</a></nav></article></div></main><footer><div class="wrap"><span>Программирование I</span><a href="../index_ru.html">Все практические работы</a></div></footer><button class="to-top" title="Наверх" aria-label="Наверх" hidden>↑</button></body></html>

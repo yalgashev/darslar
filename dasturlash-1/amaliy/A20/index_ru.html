@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Практическая работа A20. Разбиение программы на модули, поиск ошибок и проверка на тестовых данных</title><link rel="stylesheet" href="../../../css/style.css"><link rel="stylesheet" href="../../../dasturlash-1/amaliy/practice.css"><script defer src="../../../js/main.js"></script></head>
+<body><a class="skip" href="#main">К содержанию</a><div class="read-progress" aria-hidden="true"></div><header class="top"><div class="top-in"><a class="brand" href="../../../index_ru.html"><img class="brand-logo" src="../../../assets/samdu-logo.png" width="48" height="48" alt=""><span>Самаркандский государственный университет</span></a><a class="home-link" href="../index_ru.html">← Все практические работы</a><div class="right"><button class="toc-toggle" data-toc-toggle aria-controls="contents" aria-expanded="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m3-12h5m-5 4h5m-5 4h3"/></svg><span>Содержание</span></button><div class="controls"><div class="font-tools" role="group" aria-label="Размер текста">
+<button data-size="-2" title="Уменьшить текст">A−</button><button data-size="0" title="Обычный размер">A</button><button data-size="2" title="Увеличить текст">A+</button></div>
+<button class="theme" aria-pressed="false" aria-label="Тёмная тема" title="Тёмная тема"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14A8 8 0 0110 4a8.5 8.5 0 1010 10z"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<div class="langs" aria-label="Язык"><a lang="uz" hreflang="uz" href="index.html" >UZ</a><a lang="ru" hreflang="ru" href="index_ru.html" aria-current="page">RU</a></div></div></div></div></header>
+<main id="main" class="wrap practice-main"><div class="chapter-hero practical-cover"><p class="eyebrow">Практическая работа A20</p><h1>Разбиение программы на модули, поиск ошибок и проверка на тестовых данных</h1><div class="resource-actions"><a download href="A20.uz-ru.docx">Скачать Word</a><a href="../../../maruza15/index_ru.html#interactive-lab">Интерактивное задание лекции 15</a></div></div><div class="reading-layout"><aside id="contents" class="toc"><div class="toc-head"><b>Содержание</b><button data-toc-close aria-label="Закрыть">×</button></div><nav aria-label="Содержание"><a href="#plan" data-spy="plan">План работы</a><a href="#section-1" data-spy="section-1">1. Цель работы и ожидаемые результаты</a><a href="#section-2" data-spy="section-2">2. Краткие теоретические сведения</a><a href="#section-3" data-spy="section-3">3. Разбор типовых задач</a><a href="#section-4" data-spy="section-4">4. Учебные упражнения</a><a href="#section-5" data-spy="section-5">5. Практический кейс</a><a href="#section-6" data-spy="section-6">6. Задания для самостоятельной работы</a><a href="#section-7" data-spy="section-7">7. Проверка решений и типичные ошибки</a><a href="#section-8" data-spy="section-8">8. Контрольные вопросы и самопроверка</a><a href="#section-9" data-spy="section-9">9. Требования к результатам и критерии оценивания</a><a href="#section-10" data-spy="section-10">10. Ответы и указания для самопроверки</a><a href="#references" data-spy="references">Список использованной литературы</a></nav></aside><div class="scrim" hidden></div><article class="textbook practical-text">
+<p>Если правило упаковки изменится, исправлять одну формулу в нескольких программах неудобно. Вынесите правило в одну функцию и проверьте её независимо от консольного ввода.</p>
+<section id="plan"><h2>План работы</h2>
+<p>Опишите интерфейс, соберите две единицы трансляции в одну программу и выберите минимальный тест, различающий верное и ошибочное правила.</p>
+</section><section id="section-1"><h2>1. Цель работы и ожидаемые результаты</h2>
+<p>Вспомните параметры и результат функции из A9. Разместите объявление и определение, отличите ошибки компиляции, компоновки и вычисления, сравните результаты до и после исправления. <a href="#ref-1">[1]</a></p>
+</section><section id="section-2"><h2>2. Краткие теоретические сведения</h2>
+<p>Заголовок сообщает вызывающему коду имя функции, типы параметров и результата. Директива <code>#include</code> включает содержимое заголовка при трансляции. Защитный макрос предотвращает повторное включение в одной единице трансляции. Каждый обычный файл <code>.cpp</code> можно компилировать отдельно. <a href="#ref-2">[2]</a> <a href="#ref-3">[3]</a></p>
+<p>Файл <code>packing.cpp</code> определяет объявленную функцию. Файл <code>main.cpp</code> подключает тот же заголовок и вызывает её. Компоновщик объединяет результаты трансляции. Если включить файл <code>.cpp</code> и одновременно скомпилировать его отдельно, одно определение может попасть в программу дважды. <a href="#ref-3">[3]</a></p>
+<p>Успешная сборка не гарантирует верной формулы на границе. Сохраните вход, воспроизводящий ошибку. Получите ожидаемый ответ из условия и после исправления повторите как этот тест, так и ранее успешные. <a href="#ref-2">[2]</a></p>
+</section><section id="section-3"><h2>3. Разбор типовых задач</h2>
+<h3 id="section-4">3.1. Минимальное число коробок для партии</h3>
+<p>Даны число предметов <code>items</code> от 0 до 10000 и вместимость <code>capacity</code> от 1 до 1000 штук. Выведите наименьшее целое число коробок, вмещающее всю партию. Для пустой партии ответ ноль. Сохраните все три файла в одной папке.</p>
+<p>Целая часть частного даёт число полных коробок. Если есть остаток, добавьте одну. Правило не зависит от <code>main</code> и допускает отдельную проверку. Линии на рисунке 1 показывают связи файлов.</p>
+<p><strong>Сборка и запуск.</strong> Перейдите в папку <code>examples</code> в PowerShell и по очереди выполните две команды.</p>
+<pre><code class="language-powershell">g++ -std=c++17 -Wall -Wextra -pedantic packing.cpp main.cpp -o app.exe
+.\app.exe
+</code></pre>
+<p><strong>Исходный файл</strong> <a href="examples/packing.hpp">packing.hpp</a></p>
+<pre><code class="language-cpp">#ifndef PACKING_HPP
+#define PACKING_HPP
+
+int boxesNeeded(int items, int capacity);
+
+#endif
+</code></pre>
+<p><strong>Исходный файл</strong> <a href="examples/packing.cpp">packing.cpp</a></p>
+<pre><code class="language-cpp">#include &quot;packing.hpp&quot;
+
+int boxesNeeded(int items, int capacity) {
+    return items / capacity + (items % capacity != 0);
+}
+</code></pre>
+<p><strong>Исходный файл</strong> <a href="examples/main.cpp">main.cpp</a></p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &quot;packing.hpp&quot;
+
+int main() {
+    int items, capacity;
+    std::cin &gt;&gt; items &gt;&gt; capacity;
+    std::cout &lt;&lt; boxesNeeded(items, capacity) &lt;&lt; '\n';
+}
+</code></pre>
+<p>Для <code>12 4</code> получаются три полные коробки и нулевой остаток, ответ 3. Для <code>13 4</code> после трёх полных коробок остаётся предмет, ответ 4. Формула с безусловной прибавкой единицы неверна для первого случая.</p>
+<p><img src="figures/study.ru.svg" alt="Один интерфейс и две единицы трансляции" /></p>
+<p><em>Рисунок 1. Один интерфейс и две единицы трансляции.</em></p>
+<p><em>Таблица 1. Тесты программы-примера</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Вход</th>
+<th>Ожидаемый результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>12 4</code></td>
+<td><code>3</code></td>
+</tr>
+<tr>
+<td><code>13 4</code></td>
+<td><code>4</code></td>
+</tr>
+<tr>
+<td><code>0 9</code></td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td><code>10000 1</code></td>
+<td><code>10000</code></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-4"><h2>4. Учебные упражнения</h2>
+<p><strong>4.1.</strong> Уберите <code>packing.cpp</code> из команды сборки. Объясните, почему диагностика появляется до запуска.</p>
+<p><strong>4.2.</strong> Подберите проходящий и проваливающийся тесты для ошибочного выражения <code>items / capacity + 1</code>.</p>
+<p><strong>4.3.</strong> Какой вход проверяет пустую партию? Отделите его от обычной проверки с вместимостью больше одного.</p>
+</section><section id="section-5"><h2>5. Практический кейс</h2>
+<p>Нужен модуль расчёта платы. Первые 30 минут бесплатны. Затем каждые начатые 15 минут стоят 200 сумов.</p>
+<p><code>minutes</code> от 0 до 1440. Результат — целое число сумов. Объявите <code>int fee(int minutes);</code> в <code>fee.hpp</code>, определите в <code>fee.cpp</code>, оставьте только ввод и вывод в <code>main.cpp</code>. На 30-й минуте плата нулевая, на 31-й начинается первый платный интервал.</p>
+<p>Запишите ожидания для 30, 31 и 45 минут. Добавьте собственную проверку для 46 минут. После изменения функции повторите весь набор. В расширении соберите отдельный исполняемый файл с проверками.</p>
+<p><em>Таблица 2. Приёмочные тесты кейса</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Вход</th>
+<th>Ожидаемый результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>30</code></td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td><code>31</code></td>
+<td><code>200</code></td>
+</tr>
+<tr>
+<td><code>45</code></td>
+<td><code>200</code></td>
+</tr>
+<tr>
+<td><code>46</code></td>
+<td><code>400</code></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-6"><h2>6. Задания для самостоятельной работы</h2>
+<p><strong>Обязательная работа.</strong> Выполните один назначенный вариант.</p>
+<p>Объявите чистую функцию в заголовке, определите её в другом файле. Отдельный <code>main.cpp</code> читает аргументы и печатает один целый результат. Подберите ещё один тест, опровергающий ошибочное предположение, и контрольный тест, где ошибка не проявляется. Все входы целые и удовлетворяют указанным границам.</p>
+<p><em>Таблица 3. Индивидуальные варианты и проверочные примеры</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>№</th>
+<th>Правило и задача</th>
+<th>Вход</th>
+<th>Ожидаемый результат</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Билет. Возраст 0–100. До 7 лет цена 0, иначе 5. Ошибка — включить возраст 7 в бесплатный интервал.</td>
+<td><code>7</code></td>
+<td><code>5</code></td>
+</tr>
+<tr>
+<td>2</td>
+<td>Тариф. Первые 10 из 0–500 единиц бесплатны, следующие стоят по 3. Ошибка — после порога брать плату за весь объём.</td>
+<td><code>12</code></td>
+<td><code>6</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td>Раскрой. Длина 0–100, деталь 1–20. Подсчитайте полные детали. Ошибка — учесть неполную деталь.</td>
+<td><code>11 4</code></td>
+<td><code>2</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>Часы. К часу 0–23 прибавьте 0–48 часов и верните час в суточном формате. Ошибка — не учитывать смену даты.</td>
+<td><code>22 4</code></td>
+<td><code>2</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>Память. Для 0–500 элементов нужны блоки по 8 мест. Найдите минимум блоков. Ошибка — посчитать только целиком занятые.</td>
+<td><code>9</code></td>
+<td><code>2</code></td>
+</tr>
+<tr>
+<td>6</td>
+<td>Ограничитель. Ограничьте вход −100…100 диапазоном [0,20]. Ошибка — проверять только верхнюю границу.</td>
+<td><code>-2</code></td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td>7</td>
+<td>Расстояние. Найдите расстояние между точками −50…50. Ошибка — вычитать первую из второй без модуля.</td>
+<td><code>8 3</code></td>
+<td><code>5</code></td>
+</tr>
+<tr>
+<td>8</td>
+<td>Сравнение. Для двух чисел −100…100 верните 0 при равенстве, 1 если первое больше, иначе −1. Ошибка — отнести равенство к большему.</td>
+<td><code>9 9</code></td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td>9</td>
+<td>Скидка. Из цены 0–1000 вычтите 10 при цене от 100, иначе сохраните цену. Ошибка — не включить 100.</td>
+<td><code>100</code></td>
+<td><code>90</code></td>
+</tr>
+<tr>
+<td>10</td>
+<td>Индекс. Даны индекс 0–99 и длина 1–100. Верните 1 для допустимого индекса, иначе 0. Ошибка — допустить индекс, равный длине.</td>
+<td><code>6 6</code></td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td>11</td>
+<td>Ступени. За каждые 5 из 0–100 шагов выдаётся знак. Ошибка — сдвинуть каждую границу выдачи на один шаг позже.</td>
+<td><code>5</code></td>
+<td><code>1</code></td>
+</tr>
+<tr>
+<td>12</td>
+<td>Погода. Для −50…50 °C верните знак −1, 0 или 1. Ошибка — отнести ноль к положительным.</td>
+<td><code>0</code></td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td>13</td>
+<td>Длительность. Начало и конец от 0 до 23, допускается переход через полночь. При равенстве ноль. Ошибка — обычная разность при переходе суток.</td>
+<td><code>23 1</code></td>
+<td><code>2</code></td>
+</tr>
+<tr>
+<td>14</td>
+<td>Сдача. Цена и платёж 0–1000. При недоплате сдача 0, иначе разность. Ошибка — всегда брать модуль разности.</td>
+<td><code>20 17</code></td>
+<td><code>0</code></td>
+</tr>
+<tr>
+<td>15</td>
+<td>Пересечение. Целые интервалы [a,b), [c,d), 0≤a≤b≤24, 0≤c≤d≤24. Найдите общую длительность. Ошибка — оставить отрицательную разность для непересекающихся интервалов.</td>
+<td><code>1 4 6 9</code></td>
+<td><code>0</code></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-7"><h2>7. Проверка решений и типичные ошибки</h2>
+<p>Сверьте имя функции и типы параметров во всех файлах. Проверьте список единиц трансляции. Если программа запускается, но ответ расходится, найдите первый неверный шаг вычисления.</p>
+<p>Сверьте программу-пример с таблицей 1, кейс с таблицей 2. Для своего варианта подготовьте обычный, граничный и дополнительный тест. Укажите, что каждый проверяет, и рассчитайте ожидаемый результат до запуска.</p>
+</section><section id="section-8"><h2>8. Контрольные вопросы и самопроверка</h2>
+<p><strong>Открытые вопросы</strong></p>
+<ol>
+<li>Почему файл с определением также подключает свой заголовок?</li>
+<li>Почему случай деления без остатка особенно важен?</li>
+<li>Что ещё не проверено после успешной сборки?</li>
+<li>Как удаление подсказки ввода в <code>main</code> влияет на вычислительную функцию?</li>
+<li>Зачем повторять ранее успешный тест после исправления?</li>
+</ol>
+<p><strong>Короткий тест. В каждом вопросе выберите один ответ.</strong></p>
+<ol>
+<li>Где находится определение функции? A) <code>packing.cpp</code> · B) <code>packing.hpp</code> · C) В файле результата</li>
+<li>Сколько коробок для <code>0 7</code>? A) 7 · B) 1 · C) 0</li>
+<li>На каком этапе обычно обнаружится отсутствие определения при сборке одного <code>main.cpp</code>? A) Ввод · B) Компоновка · C) Вывод</li>
+<li>Какой тест выявляет ошибочное <code>items/capacity</code>? A) <code>8 4</code> · B) <code>0 8</code> · C) <code>9 4</code></li>
+</ol>
+</section><section id="section-9"><h2>9. Требования к результатам и критерии оценивания</h2>
+<p>Сдайте исходный код C++17 для кейса и назначенного варианта, краткий разбор решения и таблицу ожидаемых и фактических результатов. При расхождении укажите исправление и результат повторной проверки.</p>
+<p><em>Таблица 4. Рекомендуемые критерии оценивания</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Критерий</th>
+<th>Баллы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Интерфейс, определение и сборка</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Корректность кейса и индивидуального результата</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Тесты, границы и обоснование</td>
+<td>3</td>
+</tr>
+<tr>
+<td>Исходный код и воспроизводимый запуск</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Итого</td>
+<td>10</td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-10"><h2>10. Ответы и указания для самопроверки</h2>
+<ol>
+<li><strong>A.</strong> Именно здесь находится тело вычисления.</li>
+<li><strong>C.</strong> Партия пуста.</li>
+<li><strong>B.</strong> Для вызова нет доступного определения.</li>
+<li><strong>C.</strong> Для 9 предметов нужны три коробки, а выражение даёт 2.</li>
+</ol>
+<p>В упражнении 2 для <code>13 4</code> случайно получается верный ответ 4. Для <code>12 4</code> ошибочная формула даст 4 вместо 3. В упражнении 3 подойдёт <code>0 5</code>.</p>
+</section><section id="references"><h2>Список использованной литературы</h2>
+<p><a id="ref-1"></a>[1] O. R. Yalgʻashev, E. Sh. Mamayev, <em>Dasturlash I, II-qism fanining oʻquv dasturi</em>. Самаркандский государственный университет, 2026. Семестр 1, A20.</p>
+<p><a id="ref-2"></a>[2] Т. А. Павловская, <em>C/C++. Программирование на языке высокого уровня</em>. Санкт-Петербург, Питер, 2003, 72–74, 93–95, 109–113 с. <a href="https://lib.agu.site/files/c-c-programming-in-high-level-language-89bde9fb.pdf#page=72">PDF</a>.</p>
+<p><a id="ref-3"></a>[3] R. Smith (ed.), <em>Working Draft, Standard for Programming Language C++</em>, WG21, N4659, 2017. <a href="https://timsong-cpp.github.io/cppwp/n4659/basic.link">basic.link</a>.</p>
+</section><nav class="lab-neighbours" aria-label="Практическая работа"><a href="../A19/index_ru.html">← A19 · Работа с файлами</a><a href="../A21/index_ru.html">A21 · Итоговый консольный проект →</a></nav></article></div></main><footer><div class="wrap"><span>Программирование I</span><a href="../index_ru.html">Все практические работы</a></div></footer><button class="to-top" title="Наверх" aria-label="Наверх" hidden>↑</button></body></html>

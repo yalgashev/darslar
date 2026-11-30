@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Практическая работа A10. Примеры анализа области видимости, способов передачи аргументов и повторного использования функций</title><link rel="stylesheet" href="../../../css/style.css"><link rel="stylesheet" href="../../../dasturlash-1/amaliy/practice.css"><script defer src="../../../js/main.js"></script></head>
+<body><a class="skip" href="#main">К содержанию</a><div class="read-progress" aria-hidden="true"></div><header class="top"><div class="top-in"><a class="brand" href="../../../index_ru.html"><img class="brand-logo" src="../../../assets/samdu-logo.png" width="48" height="48" alt=""><span>Самаркандский государственный университет</span></a><a class="home-link" href="../index_ru.html">← Все практические работы</a><div class="right"><button class="toc-toggle" data-toc-toggle aria-controls="contents" aria-expanded="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m3-12h5m-5 4h5m-5 4h3"/></svg><span>Содержание</span></button><div class="controls"><div class="font-tools" role="group" aria-label="Размер текста">
+<button data-size="-2" title="Уменьшить текст">A−</button><button data-size="0" title="Обычный размер">A</button><button data-size="2" title="Увеличить текст">A+</button></div>
+<button class="theme" aria-pressed="false" aria-label="Тёмная тема" title="Тёмная тема"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14A8 8 0 0110 4a8.5 8.5 0 1010 10z"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<div class="langs" aria-label="Язык"><a lang="uz" hreflang="uz" href="index.html" >UZ</a><a lang="ru" hreflang="ru" href="index_ru.html" aria-current="page">RU</a></div></div></div></div></header>
+<main id="main" class="wrap practice-main"><div class="chapter-hero practical-cover"><p class="eyebrow">Практическая работа A10</p><h1>Примеры анализа области видимости, способов передачи аргументов и повторного использования функций</h1><div class="resource-actions"><a download href="A10.uz-ru.docx">Скачать Word</a><a href="../../../maruza8/index_ru.html#interactive-lab">Интерактивное задание лекции 8</a></div></div><div class="reading-layout"><aside id="contents" class="toc"><div class="toc-head"><b>Содержание</b><button data-toc-close aria-label="Закрыть">×</button></div><nav aria-label="Содержание"><a href="#plan" data-spy="plan">План работы</a><a href="#section-1" data-spy="section-1">1. Цель работы и ожидаемые результаты</a><a href="#section-2" data-spy="section-2">2. Краткие теоретические сведения</a><a href="#section-3" data-spy="section-3">3. Разбор типовой задачи</a><a href="#section-4" data-spy="section-4">4. Учебные упражнения</a><a href="#section-5" data-spy="section-5">5. Практический кейс</a><a href="#section-6" data-spy="section-6">6. Задания для самостоятельной работы</a><a href="#section-7" data-spy="section-7">7. Проверка решений и типичные ошибки</a><a href="#section-8" data-spy="section-8">8. Контрольные вопросы и самопроверка</a><a href="#section-9" data-spy="section-9">9. Требования к результатам работы и критерии оценивания</a><a href="#section-10" data-spy="section-10">10. Ответы и указания для самопроверки</a><a href="#references" data-spy="references">Список использованной литературы</a></nav></aside><div class="scrim" hidden></div><article class="textbook practical-text">
+<p>После выделения мест группе остаток должен сохраниться к следующему вызову. Какой параметр отвечает за этот остаток?</p>
+<section id="plan"><h2>План работы</h2>
+<ol>
+<li>Определить область видимости локального имени.</li>
+<li>Сравнить передачу по значению и по ссылке.</li>
+<li>Повторно вызвать функцию с обновлённым состоянием.</li>
+</ol>
+</section><section id="section-1"><h2>1. Цель работы и ожидаемые результаты</h2>
+<p>Опираясь на параметры и результат из A9, предсказывайте, какие изменения увидит вызывающая сторона. <a href="#ref-1">[1]</a></p>
+<ul>
+<li>Выделите входные параметры и изменяемое состояние.</li>
+<li>Различите время жизни локального объекта и область видимости имени.</li>
+<li>Проверите состояние после двух вызовов.</li>
+</ul>
+</section><section id="section-2"><h2>2. Краткие теоретические сведения</h2>
+<p>Область видимости задаёт участок программы, где используют имя. Одноимённая переменная вложенного блока может скрыть внешнюю. Обычный автоматический локальный объект создаётся заново при выполнении объявления и прекращает существование при выходе из блока. <a href="#ref-2">[2]</a></p>
+<p>Параметр <code>int request</code> получает отдельное значение. Параметр <code>int&amp; freeSeats</code> становится ещё одним именем объекта вызывающей стороны. Изменение через ссылку видно после возврата. Ссылка <code>const int&amp;</code> даёт доступ для чтения. Небольшой числовой вход удобно передавать по значению. <a href="#ref-3">[3]</a></p>
+<p>На рисунке 1 оба вызова используют один счётчик. Локальная величина <code>granted</code> вычисляется заново, а внешний остаток сохраняется между вызовами.</p>
+<p><img src="figures/trace.ru.svg" alt="Свободных мест 7, после первого запроса 2, после второго 0." /></p>
+<p><em>Рисунок 1. Один счётчик и два последовательных запроса.</em></p>
+</section><section id="section-3"><h2>3. Разбор типовой задачи</h2>
+<h3 id="section-4">3.1. Выделение мест в зале</h3>
+<p>Введите количество свободных мест и два последовательных запроса. Все числа от 0 до 1000 мест. Каждый раз выдаётся меньшее из запрошенного и доступного. Выведите две выдачи, затем конечный остаток в одной строке.</p>
+<p>Запрос передаётся по значению, остаток — по ссылке. Функция сохраняет величину выдачи, вычитает её из остатка и возвращает. Два отдельных оператора явно задают порядок вызовов.</p>
+<p><strong>Полная программа.</strong> <a href="examples/reserve.cpp">Исходный файл</a></p>
+<pre><code class="language-cpp">#include &lt;algorithm&gt;
+#include &lt;iostream&gt;
+
+int reserve(int request, int&amp; freeSeats) {
+    int granted = std::min(request, freeSeats);
+    freeSeats -= granted;
+    return granted;
+}
+
+int main() {
+    int seats = 0, first = 0, second = 0;
+    std::cin &gt;&gt; seats &gt;&gt; first &gt;&gt; second;
+    int a = reserve(first, seats);
+    int b = reserve(second, seats);
+    std::cout &lt;&lt; a &lt;&lt; ' ' &lt;&lt; b &lt;&lt; ' ' &lt;&lt; seats &lt;&lt; '\n';
+}
+</code></pre>
+<p>Для сборки и запуска откройте PowerShell в папке с исходным файлом.</p>
+<pre><code class="language-powershell">g++ -std=c++17 -Wall -Wextra -pedantic reserve.cpp -o reserve.exe
+.\reserve.exe
+</code></pre>
+<p><strong>Ввод</strong></p>
+<pre><code class="language-text">7 5 6
+</code></pre>
+<p><strong>Ожидаемый вывод</strong></p>
+<pre><code class="language-text">5 2 0
+</code></pre>
+<p><strong>Ручная проверка.</strong> Из 7 мест выдали 5, осталось 2. Следующая группа запросила 6, получила 2. Сумма обеих выдач и остатка равна исходным 7.</p>
+</section><section id="section-4"><h2>4. Учебные упражнения</h2>
+<ol>
+<li>Что напечатает изменённая программа для <code>7 5 6</code>, если убрать <code>&amp;</code> у второго параметра?</li>
+<li>Объясните значение внешней n после <code>int n = 4; { int n = 9; }</code>.</li>
+<li>Почему <code>reserve(2, 7)</code> не компилируется? Предложите вызов, сохраняющий остаток.</li>
+</ol>
+</section><section id="section-5"><h2>5. Практический кейс</h2>
+<p><strong>Электронный кошелёк.</strong> Кассир проводит две покупки по очереди. Ввод <code>balance p q</code>, целые числа от 0 до 1000 сумов. Если денег хватает на всю покупку, спишите цену и верните 1. При нехватке денег покупка отменяется, баланс сохраняется и возвращается 0.</p>
+<p>Дважды вызовите <code>bool pay(int price, int&amp; balance)</code>. Выведите в одной строке два результата (0 или 1) и остаток в сумах. Нулевая цена и цена, равная остатку, разрешены.</p>
+<p>Запишите баланс до и после каждой попытки. Примените одну функцию к обеим покупкам без глобального состояния. Критерий приёмки — результаты таблицы 1 и собственного теста.</p>
+<p><em>Таблица 1. Проверка кейса. Знак / внутри ввода или вывода обозначает переход на новую строку.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Ввод</th>
+<th>Ожидаемый вывод</th>
+<th>Что проверяет тест</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>12 9 5</code></td>
+<td><code>1 0 3</code></td>
+<td>На вторую покупку денег не хватает</td>
+</tr>
+<tr>
+<td><code>6 9 6</code></td>
+<td><code>0 1 0</code></td>
+<td>Полная оплата после отказа</td>
+</tr>
+<tr>
+<td><code>0 0 1</code></td>
+<td><code>1 0 0</code></td>
+<td>Нулевая цена и пустой счёт</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Дополнительная работа.</strong> Добавьте третью покупку тем же вызовом и заранее запишите новую строку результата.</p>
+</section><section id="section-6"><h2>6. Задания для самостоятельной работы</h2>
+<p><strong>Обязательная работа.</strong> Напишите функцию <code>void</code> с одним или двумя изменяемыми параметрами <code>int&amp;</code>. Прочие аргументы передавайте по значению. В main прочитайте ввод, вызовите функцию и выведите указанные обновлённые величины через пробел. По умолчанию входные числа целые от 0 до 1000, данные допустимы.</p>
+<p><em>Таблица 2. Индивидуальные варианты. В образце знак / обозначает новую строку.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th style="text-align: right;">№</th>
+<th>Условие и результат</th>
+<th>Ввод → вывод</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>Обменяйте количества изделий в ящиках <code>a b</code>. Выведите обе величины.</td>
+<td><code>14 9</code> → <code>9 14</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Упорядочьте пару <code>a b</code> по неубыванию. Равные значения допустимы.</td>
+<td><code>12 3</code> → <code>3 12</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Для <code>stock add cap</code>, stock ≤ cap, примите add изделий в пределах ёмкости cap. Выведите новый запас.</td>
+<td><code>7 6 10</code> → <code>10</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>Для <code>a b k</code> перелейте из a в b не более k литров. Выведите оба остатка.</td>
+<td><code>3 4 8</code> → <code>0 7</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>Передвиньте время <code>h m</code> на минуту вперёд, h от 0 до 23, m от 0 до 59. Выведите h и m.</td>
+<td><code>23 59</code> → <code>0 0</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>Ограничьте <code>x</code> замкнутым диапазоном для ввода <code>x low high</code>, low ≤ high. Выведите x.</td>
+<td><code>3 10 20</code> → <code>10</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>Для <code>full loose k</code> (полные коробки, отдельные изделия, вместимость k ≥ 1) упакуйте новые полные коробки. Выведите full и loose.</td>
+<td><code>2 13 5</code> → <code>4 3</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td>Для <code>n zeros</code> удалите конечные нули положительного n и добавьте их число к zeros. Выведите n и zeros.</td>
+<td><code>800 2</code> → <code>8 4</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>Расширьте [low,high] минимально так, чтобы включить x. Ввод <code>low high x</code>, low ≤ high. Выведите обе границы.</td>
+<td><code>8 14 6</code> → <code>6 14</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>Для <code>total count x</code> прибавьте x к total и 1 к count, только если x положительно. Выведите оба счётчика.</td>
+<td><code>10 2 4</code> → <code>14 3</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td>Приведите <code>metres cm</code> к записи, где cm &lt; 100. Выведите метры и сантиметры.</td>
+<td><code>4 238</code> → <code>6 38</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td>Ввод <code>won lost score</code>. При нулевом score увеличьте lost на один, иначе увеличьте won. Выведите оба счётчика.</td>
+<td><code>3 2 0</code> → <code>3 3</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td>Из <code>balance</code> удержите <code>rate</code> процентов, округлив комиссию вниз до целых сумов (rate 0…100). Выведите остаток.</td>
+<td><code>25 10</code> → <code>23</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td>Для <code>page last</code>, 1 ≤ page ≤ last, перейдите к следующей странице или первой, если открыта последняя. Выведите page.</td>
+<td><code>7 7</code> → <code>1</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td>Для <code>even odd x</code> прибавьте x к even при чётном x, иначе к odd. Выведите обе суммы.</td>
+<td><code>4 3 7</code> → <code>4 10</code></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-7"><h2>7. Проверка решений и типичные ошибки</h2>
+<p><em>Таблица 3. Тесты программы из раздела 3. Знак / обозначает новую строку.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Ввод</th>
+<th>Ожидаемый вывод</th>
+<th>Проверяемое свойство</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>7 5 6</code></td>
+<td><code>5 2 0</code></td>
+<td>Второй запрос выполнен частично</td>
+</tr>
+<tr>
+<td><code>0 8 1</code></td>
+<td><code>0 0 0</code></td>
+<td>Свободных мест нет</td>
+</tr>
+<tr>
+<td><code>1000 0 1000</code></td>
+<td><code>0 1000 0</code></td>
+<td>Нулевой запрос и точное заполнение</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Если остаток каждый раз начинается заново, проверьте ссылочный параметр и источник значения.</li>
+<li>Одноимённая локальная переменная скрывает внешнюю. Проследите границы блока.</li>
+<li>При отказе остаток не должен стать отрицательным. Сначала проверьте достаточность средств.</li>
+</ul>
+<p>Проверьте вариант на приведённом примере, на допустимой границе и на третьем наборе собственного выбора. Каждый раз запишите ожидаемый ответ до запуска. Объясните, какую ошибку способен обнаружить ваш третий тест.</p>
+</section><section id="section-8"><h2>8. Контрольные вопросы и самопроверка</h2>
+<p><strong>Открытые вопросы</strong></p>
+<ol>
+<li>Почему остаток передаётся по ссылке?</li>
+<li>Почему для запроса достаточно копии?</li>
+<li>Как различить область видимости имени и время жизни объекта?</li>
+<li>Чем глобальный баланс мешает проверять два разных кошелька?</li>
+<li>Какой тест покажет порчу состояния после первого отказа?</li>
+</ol>
+<p><strong>Короткий тест. В каждом вопросе один правильный ответ.</strong></p>
+<ol>
+<li>Где ссылочный параметр? A) <code>int&amp; r</code> · B) <code>int r</code> · C) <code>void</code></li>
+<li>Когда завершается жизнь обычного локального объекта блока? A) при компиляции · B) при выходе из блока · C) при закрытии файла</li>
+<li>Что можно передать в <code>int&amp; r</code>? A) <code>2</code> · B) <code>3+4</code> · C) изменяемую <code>int n</code></li>
+<li>Результат покупки при точном остатке? A) 0 · B) 1 · C) 2</li>
+</ol>
+</section><section id="section-9"><h2>9. Требования к результатам работы и критерии оценивания</h2>
+<p>Укажите имя, группу, дату и номер варианта. Выполните упражнения раздела 4, кейс и один назначенный вариант. Для кейса и варианта сдайте редактируемые файлы .cpp, описание входа и выхода, обоснование алгоритма и протокол испытаний. Запишите ожидаемые и фактические результаты отдельно.</p>
+<p><em>Таблица 4. Рекомендуемые критерии оценивания.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Результат</th>
+<th style="text-align: right;">Баллы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Описание исходных данных и границ</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Обоснование ссылок, значений и локального состояния</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Обязательные упражнения и кейс</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Корректная программа индивидуального варианта</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Ручная проверка, три теста и пояснение</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td><strong>Итого</strong></td>
+<td style="text-align: right;"><strong>10</strong></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-10"><h2>10. Ответы и указания для самопроверки</h2>
+<p><strong>Ответы к короткому тесту</strong></p>
+<ol>
+<li><strong>A</strong>. r связывается с внешним объектом.</li>
+<li><strong>B</strong>. Длительность автоматического хранения связана с блоком.</li>
+<li><strong>C</strong>. Такая ссылка привязывается к изменяемому объекту.</li>
+<li><strong>B</strong>. Средств хватает на всю покупку.</li>
+</ol>
+<p><strong>Указания к упражнениям</strong></p>
+<ol>
+<li>Оба вызова работают с копией 7. Вывод <code>5 6 7</code>.</li>
+<li>Внутренняя n прекратила существование. Внешняя n равна 4.</li>
+<li>Второму параметру нужен изменяемый объект, например <code>int seats = 7;</code> и <code>reserve(2, seats)</code>.</li>
+</ol>
+</section><section id="references"><h2>Список использованной литературы</h2>
+<p><a id="ref-1"></a>[1] O. R. Yalgʻashev, E. Sh. Mamayev, <em>Dasturlash I, II-qism fanining oʻquv dasturi</em>. Самарканд, Самаркандский государственный университет имени Шарофа Рашидова, 2026. Семестр 1, M8, A10.</p>
+<p><a id="ref-2"></a>[2] Т. А. Павловская, <em>C/C++. Программирование на языке высокого уровня</em>. Санкт-Петербург, Питер, 2003, гл. 1, с. 29–30; гл. 2, с. 75–80. <a href="https://djvu.online/file/jqAgJiX1ZVMRQ">Текст учебника</a>.</p>
+<p><a id="ref-3"></a>[3] R. Smith (ред.), <em>Working Draft, Standard for Programming Language C++</em>, ISO/IEC JTC1/SC22/WG21, N4659, 2017. <a href="https://timsong-cpp.github.io/cppwp/n4659/dcl.ref">References</a>.</p>
+</section><nav class="lab-neighbours" aria-label="Практическая работа"><a href="../A9/index_ru.html">← A9 · Функции и параметры</a><a href="../A11/index_ru.html">A11 · Рекурсия и итерация →</a></nav></article></div></main><footer><div class="wrap"><span>Программирование I</span><a href="../index_ru.html">Все практические работы</a></div></footer><button class="to-top" title="Наверх" aria-label="Наверх" hidden>↑</button></body></html>

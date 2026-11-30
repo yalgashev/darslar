@@ -1,3 +1,6 @@
 /books_md/
 *.pdf
 *.docx
+
+!/dasturlash-1/amaliy/A*/A*.uz-ru.docx
+!/dasturlash-1/amaliy/A4-A21.uz-ru.docx

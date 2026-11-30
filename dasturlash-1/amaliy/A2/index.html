@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>A2-amaliy iş. Masalaning kiriş va çiqiş ma’lumotlarini aniqlaş, algoritmini psevdokod va blok-sxema orqali ifodalaşga oid misollar</title><link rel="stylesheet" href="../../../css/style.css"><link rel="stylesheet" href="../../../dasturlash-1/amaliy/practice.css"><script defer src="../../../js/main.js"></script></head>
+<body><a class="skip" href="#main">Mazmunga ötiş</a><div class="read-progress" aria-hidden="true"></div><header class="top"><div class="top-in"><a class="brand" href="../../../index.html"><img class="brand-logo" src="../../../assets/samdu-logo.png" width="48" height="48" alt=""><span>Samarqand davlat universiteti</span></a><a class="home-link" href="../index.html">← Barça amaliy işlar</a><div class="right"><button class="toc-toggle" data-toc-toggle aria-controls="contents" aria-expanded="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m3-12h5m-5 4h5m-5 4h3"/></svg><span>Mundarija</span></button><div class="controls"><div class="font-tools" role="group" aria-label="Matn ölçami">
+<button data-size="-2" title="Matnni kiçraytiriş">A−</button><button data-size="0" title="Odatiy ölçam">A</button><button data-size="2" title="Matnni kattalaştiriş">A+</button></div>
+<button class="theme" aria-pressed="false" aria-label="Tun rejimi" title="Tun rejimi"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14A8 8 0 0110 4a8.5 8.5 0 1010 10z"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<div class="langs" aria-label="Til"><a lang="uz" hreflang="uz" href="index.html" aria-current="page">UZ</a><a lang="ru" hreflang="ru" href="index_ru.html" >RU</a></div></div></div></div></header>
+<main id="main" class="wrap practice-main"><div class="chapter-hero practical-cover"><p class="eyebrow">Amaliy iş A2</p><h1>Masalaning kiriş va çiqiş ma’lumotlarini aniqlaş, algoritmini psevdokod va blok-sxema orqali ifodalaşga oid misollar</h1><div class="resource-actions"><a download href="A2.uz-ru.docx">Word faylini yuklab oliş</a><a href="../../../maruza2/index.html#interactive-lab">2-ma’ruzaning interaktiv maşqi</a></div></div><div class="reading-layout"><aside id="contents" class="toc"><div class="toc-head"><b>Mundarija</b><button data-toc-close aria-label="Yopiş">×</button></div><nav aria-label="Mundarija"><a href="#plan" data-spy="plan">Iş rejasi</a><a href="#section-1" data-spy="section-1">1. Işning maqsadi va kutiladigan natijalar</a><a href="#section-2" data-spy="section-2">2. Qisqaça nazariy ma’lumot</a><a href="#section-3" data-spy="section-3">3. Namunaviy masalalar tahlili</a><a href="#section-4" data-spy="section-4">4. Öquv maşqlari</a><a href="#section-5" data-spy="section-5">5. Amaliy vaziyatli topşiriq</a><a href="#section-6" data-spy="section-6">6. Mustaqil iş uçun topşiriqlar</a><a href="#section-7" data-spy="section-7">7. Yeçimlarni tekşiriş va odatiy xatolar</a><a href="#section-8" data-spy="section-8">8. Nazorat savollari va özini tekşiriş</a><a href="#section-9" data-spy="section-9">9. Topşiriladigan natijalar va baholaş mezonlari</a><a href="#section-10" data-spy="section-10">10. Özini tekşiriş uçun javoblar va körsatmalar</a><a href="#references" data-spy="references">Foydalanilgan adabiyotlar</a></nav></aside><div class="scrim" hidden></div><article class="textbook practical-text">
+<p>Zalda 24 ta örin bor, ulardan 7 tasi band. Böş örinlar sonini topiş oson. Ammo faqat qatorlar soni, har bir qatordagi örinlar soni va band örinlar berilsa, avval nimani hisoblaysiz? Bu işda masala şartidan yeçim qadamlarini ajratasiz, ularni ikki usulda ifodalaysiz va qölda tekşirasiz. <a href="#ref-1">[1]</a> <a href="#ref-2">[2]</a></p>
+<section id="plan"><h2>Iş rejasi</h2>
+<ol>
+<li>Masala şartidan ma’lumotlar pasportini tuziş.</li>
+<li>Hisoblaş tartibini psevdokod va blok-sxemada ifodalaş.</li>
+<li>Har bir qadamdan keyingi qiymatni kuzatiş va xatoni topiş.</li>
+<li>Kutubxona jönatmasi va bitta individual variantni uçta qiymatlar töplamida tekşiriş.</li>
+</ol>
+</section><section id="section-1"><h2>1. Işning maqsadi va kutiladigan natijalar</h2>
+<p>Maqsad — berilgan va izlanayotgan qiymatlarni farqlaş hamda har bir qadamni oldingi qadamda olingan qiymatlar bilan bajariş mumkinligini tekşiriş. A1 dagi ketma-ket çiqiş va natijani namuna bilan soliştiriş tajribasi, oddiy arifmetik amallar va ölçov birliklarini biliş kifoya. Iş daftar yoki matn muharririda bajariladi. <a href="#ref-1">[1]</a> <a href="#ref-2">[2]</a></p>
+<p>Iş oxirida quyidagi könikmalarni namoyiş etasiz.</p>
+<ul>
+<li>Kattalikning nomi, vazifasi, turi, birligi va ruxsat etilgan qiymatlarini ma’lumotlar pasportida qayd etasiz.</li>
+<li>Hisoblaşga kerakli oraliq natijani tanlaysiz va qadamlar tartibini asoslaysiz.</li>
+<li>Bir algoritmning psevdokodi va blok-sxemasidagi mos amallarni topasiz.</li>
+<li>Oddiy va çegaraviy sinovlarni qölda bajarib, birinçi nomuvofiq qadamni körsatasiz.</li>
+</ul>
+</section><section id="section-2"><h2>2. Qisqaça nazariy ma’lumot</h2>
+<h3 id="malumotlar-pasporti">2.1. Ma’lumotlar pasporti</h3>
+<p>Avval «Qanday javob kerak?» degan savolga javob bering. <strong>Kiriş ma’lumoti</strong> bajarilişdan oldin beriladi. <strong>Çiqiş ma’lumoti</strong> — masalada söralgan natija. <strong>Oraliq qiymat</strong> keyingi qadamga kerak böladi. Masalan, ikki sumkaning umumiy massasini topişda ikki massa — kiriş, yiğindi — çiqiş. Agar sumkalar qutiga joylansa va quti bilan birga jami massa söralsa, ikki sumka massasining yiğindisi oraliq qiymat böladi. Kattalikning rolini uning masaladagi vazifasi belgilaydi. <a href="#ref-2">[2]</a> <a href="#ref-3">[3]</a></p>
+<p>Pasportda har bir kattalik uçun belgi, ma’no, rol, tur, birlik va çegara körsatiladi. <code>r</code> belgi, <code>r = 4</code> esa bir sinovdagi qiymat. Formulani yozayotganda qöşiladigan yoki ayriladigan qiymatlarning birliklarini tekşiring. Javob aniqligi va berilgan qiymatlarga qöyilgan şartlarni oldindan belgilang. <a href="#ref-3">[3]</a></p>
+<h3 id="psevdokodni-oqis-va-yozis">2.2. Psevdokodni öqiş va yoziş</h3>
+<p>Çiziqli algoritmda amallar yozilgan tartibda, har biri bir martadan bajariladi. Bu bobda <code>BOŞLANIŞ</code> va <code>TUGAŞ</code> çegaralarni, <code>KIRIT</code> berilgan qiymatlarni olişni, <code>ÇIQAR</code> natijalarni körsatilgan tartibda çiqarişni bildiradi. <code>x ← a + b</code> avval öng tomondagi ifodani hisoblaydi, keyin natijani <code>x</code> nomi bilan saqlaydi. Masalan, <code>a = 7</code> va <code>b = 5</code> bölsa, bu qadamdan keyin <code>x = 12</code>. <code>ÇIQAR x</code> natijada <code>12</code> ni beradi. Har bir amalni alohida satrga yozing. <a href="#ref-2">[2]</a> <a href="#ref-4">[4]</a></p>
+<p><code>+</code>, <code>−</code>, <code>*</code>, <code>/</code> oddiy matematik amallar. <code>/</code> da kasr qism saqlanadi. Mazkur işda qiymatlar aniq hisoblanadi, yaxlitlaş talab qilinmaydi. Natijani aniq kasr yoki çekli önli kasr şaklida yoziş mumkin. Namunalarda önli ajratkiç — nuqta. Masalan, <code>3 / 2 = 1.5</code>, <code>1 / 3</code> esa aniq kasr sifatida qoladi. Barça kiriş qiymatlari masala şartiga mos beriladi.</p>
+<h3 id="blok-sxema-va-qolda-teksiruv">2.3. Blok-sxema va qölda tekşiruv</h3>
+<p>Boşlaniş va tugaş oval yoki uçlari yumaloq blok bilan belgilanadi. Kiritiş va çiqariş uçun parallelogramm, hisoblaş uçun töğri törtburçak işlatiladi. Strelka navbatdagi amalni körsatadi. Psevdokod va sxemada bir xil kattalikka bir xil belgi qöying. 1-rasmdagi strelkalar böylab yursangiz, natijagaça bölgan yölni öqiysiz. <a href="#ref-5">[5]</a> <a href="#ref-3">[3]</a></p>
+<p>Qölda tekşirişda avval masala şartidan kutiladigan javobni mustaqil hisoblang. Keyin har bir qiymat beriş amalidan söng özgargan kattalikni yozing. Psevdokodni va sxemani alohida bajaring. Zlatopolskiyning 1.18–1.21-maşqlarida ham ketma-ket qiymat berilganda belgining joriy qiymatini kuzatiş talab qilinadi. <a href="#ref-2">[2]</a> <a href="#ref-6">[6]</a></p>
+</section><section id="section-3"><h2>3. Namunaviy masalalar tahlili</h2>
+<h3 id="zaldagi-jami-va-bos-orinlar">3.1. Zaldagi jami va böş örinlar</h3>
+<p><strong>Şart.</strong> Zalda <code>r</code> ta bir xil qator, har bir qatorda <code>k</code> tadan örin bor. <code>b</code> ta örin oldindan band qilingan. Tartib bilan jami örinlar va böş örinlar sonini çiqaring.</p>
+<p><em>1-jadval. Zaldagi örinlar masalasining ma’lumotlar pasporti.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Belgi</th>
+<th>Ma’nosi va roli</th>
+<th>Turi, birligi va çegarasi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>r</code></td>
+<td>Qatorlar soni, kiriş 1</td>
+<td>Butun, qator, 1–40</td>
+</tr>
+<tr>
+<td><code>k</code></td>
+<td>Har bir qatordagi örinlar, kiriş 2</td>
+<td>Butun, örin/qator, 1–30</td>
+</tr>
+<tr>
+<td><code>b</code></td>
+<td>Band örinlar, kiriş 3</td>
+<td>Butun, örin, 0 dan <code>r*k</code> gaça</td>
+</tr>
+<tr>
+<td><code>cap</code></td>
+<td>Jami örinlar, çiqiş 1</td>
+<td>Butun, örin, 1–1200</td>
+</tr>
+<tr>
+<td><code>free</code></td>
+<td>Böş örinlar, çiqiş 2</td>
+<td>Butun, örin, 0 dan <code>cap</code> gaça</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Yeçim ğoyasi.</strong> Har bir qatorda örinlar soni teng. <code>cap</code> ni topiş uçun qatorlar sonini bitta qatordagi örinlar soniga köpaytiramiz. Keyin <code>cap</code> dan band örinlarni ayiramiz. <code>cap</code> — çiqişlardan biri. U böş örinlarni hisoblaşda ham işlatiladi. Alohida oraliq kattalik kerak emas.</p>
+<p><strong>Töliq psevdokod</strong></p>
+<pre><code class="language-text">BOŞLANIŞ
+    KIRIT r, k, b
+    cap ← r * k
+    free ← cap − b
+    ÇIQAR cap, free
+TUGAŞ
+</code></pre>
+<p><img src="figures/seats.uz.svg" alt="Birinçi qatorda kirişdan jami örinlarni hisoblaşga, ikkinçi qatorda böş örinlar hisobidan natijalar çiqişiga ötuvçi blok-sxema." /></p>
+<p><em>1-rasm. Jami va böş örinlarni hisoblaş algoritmi. Strelkalarni yuqori çapdan kuzating.</em></p>
+<p><strong>Tekşiruv.</strong> <code>4, 6, 7</code> berilganda qölda <code>6 + 6 + 6 + 6 = 24</code> ta örin sanaymiz. <code>24 − 7 = 17</code> ta örin böş. Kutiladigan çiqiş tartib bilan <code>24, 17</code>. 2-jadvalda şu töplam psevdokodga qöllangan. <code>—</code> hali qiymat olinmaganini yoki çiqiş bölmaganini bildiradi.</p>
+<p><em>2-jadval. Namunani qadamlar böyiça qölda bajariş.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Qadam</th>
+<th><code>r, k, b</code></th>
+<th style="text-align: right;"><code>cap</code></th>
+<th style="text-align: right;"><code>free</code></th>
+<th>Çiqiş</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kiriş</td>
+<td>4, 6, 7</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Jami örinlar</td>
+<td>4, 6, 7</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Böş örinlar</td>
+<td>4, 6, 7</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">17</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Çiqariş</td>
+<td>4, 6, 7</td>
+<td style="text-align: right;">24</td>
+<td style="text-align: right;">17</td>
+<td>24, 17</td>
+</tr>
+</tbody>
+</table></div>
+<p>1-rasmda ham natijalar juftligi <code>24, 17</code>. Yana ikki sinov qiling. <code>2, 3, 6</code> berilsa zal töla va natija <code>6, 0</code>. Eng kiçik zalda band örin bölmasa, <code>1, 1, 0</code> dan <code>1, 1</code> çiqadi.</p>
+</section><section id="section-4"><h2>4. Öquv maşqlari</h2>
+<p><strong>4.1. Ortiqça kiriş.</strong> Ikki bölimga <code>p = 8</code> va <code>q = 5</code> ta daftar keltirildi. <code>s</code> — ularning yiğindisi. Bir talaba <code>KIRIT p, q, s</code> deb yozdi. Qaysi belgi ortiqça? Kiritiş, qiymat beriş va çiqariş amallarini yozing. Kutiladigan natijani hisoblang.</p>
+<p><strong>4.2. Tartibdagi xato.</strong> <code>d</code> — masofa (km), <code>v</code> — tezlik (km/soat), <code>v &gt; 0</code>. Psevdokod parçasi <code>KIRIT d, v</code>, <code>ÇIQAR t</code>, <code>t ← d / v</code> ketma-ketligida yozilgan. Birinçi bajarib bölmaydigan qadamni körsating va tartibni tuzating. <code>d = 9</code>, <code>v = 2</code> uçun natijani birligi bilan yozing.</p>
+<p><strong>4.3. Sxemadagi amal.</strong> 1-rasmni köçirgan talaba <code>free ← cap + b</code> deb yozib qöydi. Qolgan qadamlar namunadagi bilan bir xil. <code>2, 5, 0</code> va <code>2, 5, 3</code> töplamlarini sinang. Qaysi töplam xatoni körsatadi? Psevdokod va xatoli sxema qaysi blokda birinçi marta farq qilişini yozing.</p>
+</section><section id="section-5"><h2>5. Amaliy vaziyatli topşiriq</h2>
+<p><strong>Kutubxona jönatmasi.</strong> Kutubxonaçi bir xil massadagi kitoblarni qutiga joylaydi. U tarozida qança massa körinişini va jönatma uçun belgilangan çegaragaça neça gramm qolganini oldindan bilişi kerak.</p>
+<p><strong>Kiriş.</strong> Tartib bilan tört butun son beriladi. <code>n</code> — kitoblar soni, 0–30 dona. <code>m</code> — bitta kitob massasi, 1–2000 g. <code>t</code> — böş quti massasi, 1–1000 g. <code>L</code> — jönatma uçun ruxsat etilgan eng katta massa, 1–70000 g. <code>n*m + t ≤ L</code> şarti kafolatlangan.</p>
+<p><strong>Çiqiş.</strong> Avval quti bilan birga jami massa <code>gross</code>, söng qöşiş mumkin bölgan massa <code>spare</code> grammda yoziladi. Kitoblar massasi <code>books</code> keyingi hisobga kerak. Böş qutining ham öz massasi bor. Jami massa çegaraga teng kelganda ikkinçi javob nol böladi.</p>
+<p><strong>Namuna.</strong> Kiriş <code>6, 250, 150, 2000</code> bölsa, oltita kitob <code>1500</code> g, quti bilan <code>1650</code> g tortadi. <code>2000 − 1650 = 350</code> g qöşiş mumkin. Çiqiş <code>1650, 350</code>.</p>
+<p><strong>Majburiy iş.</strong> Ma’lumotlar pasportini tuzing. Kitoblar massasidan jami massaga, undan zaxiraga qanday ötilişini izohlang. Psevdokod va blok-sxemani tuzing. 4-jadvaldagi uçta töplamdan birini qadamlar jadvalida kuzating, uçalasini ham har ikkala ifoda böyiça mustaqil tekşiring.</p>
+<p><strong>Qabul mezoni.</strong> Tört kiriş kerakli tartibda olinadi, butun hisob davomida massalar grammda ifodalanadi, har bir amal bajarilişidan oldin unga kerakli qiymatlar ma’lum. Psevdokod va sxema har uçala sinovda bir xil ikkita sonni belgilangan tartibda beradi.</p>
+<p><strong>Ixtiyoriy.</strong> Alohida nusxada uçinçi natija sifatida jami massani kilogrammda çiqaring. <code>1 kg = 1000 g</code>. Namuna uçun uçinçi natija <code>1.65</code>.</p>
+</section><section id="section-6"><h2>6. Mustaqil iş uçun topşiriqlar</h2>
+<p>Berilgan bitta variantni bajaring. Ma’lumotlar jadvalda körsatilgan tartibda olinadi. Alohida çegara berilmagan har bir kiriş butun son bölib, <code>0</code> dan <code>1000</code> gaça, çegaralar ham kiradi. Ikkala çegarasi alohida körsatilgan oraliq umumiy oraliqni almaştiradi, boşqa şartlar unga qöşiladi. Matematik natijalar aniq saqlanadi. Har bir variantda bitta natija çiqadi. Jadvaldagi formula masala şartining bir qismi. Hisobni ma’noli qadamlar bilan ifodalang va oraliq kattalikka nom tanlang.</p>
+<p><em>3-jadval. Individual variantlar. Namuna kiriş tartibi va kutiladigan natijani körsatadi.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>№ va masala</th>
+<th>Kiriş va şartlar</th>
+<th>Hisob va çiqiş</th>
+<th>Namuna</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Qoğoz zaxirasi</td>
+<td><code>n</code> boğlam, har birida <code>k</code> varaq, <code>u</code> varaq sarflangan. <code>u ≤ n*k</code>.</td>
+<td><code>n*k − u</code> — qolgan varaq.</td>
+<td><code>4, 50, 65</code> → <code>135</code></td>
+</tr>
+<tr>
+<td>2. Yetib keliş vaqti</td>
+<td><code>h</code> soat, <code>m</code> daqiqa — jönaş vaqti, <code>d</code> — yöl daqiqalari. <code>0 ≤ h ≤ 23</code>, <code>0 ≤ m ≤ 59</code>.</td>
+<td><code>60*h + m + d</code> — manzilga yetib kelgunça jönaş kunining boşidan ötgan daqiqalar soni.</td>
+<td><code>9, 25, 50</code> → <code>615</code></td>
+</tr>
+<tr>
+<td>3. Muzey çiptalari</td>
+<td><code>n</code> kişi, <code>p</code> — bir çipta narxi (söm), <code>f</code> — butun buyurtma uçun tölov (söm). <code>n ≥ 1</code>.</td>
+<td><code>n*p + f</code> — jami tölov, söm.</td>
+<td><code>7, 300, 50</code> → <code>2150</code></td>
+</tr>
+<tr>
+<td>4. Tokçadagi böş joy</td>
+<td><code>w</code> — tokça uzunligi, <code>a</code> va <code>b</code> — ikki quti egallagan uzunliklar (cm). <code>a + b ≤ w</code>.</td>
+<td><code>w − (a + b)</code> — böş uzunlik, cm.</td>
+<td><code>80, 23, 19</code> → <code>38</code></td>
+</tr>
+<tr>
+<td>5. Velosiped yölida</td>
+<td><code>a</code> va <code>b</code> — ikki yöl qismining uzunligi (km), <code>t</code> — umumiy vaqt (soat). <code>t ≥ 1</code>.</td>
+<td><code>(a + b) / t</code> — örtaça tezlik, km/soat.</td>
+<td><code>12, 18, 2</code> → <code>15</code></td>
+</tr>
+<tr>
+<td>6. Suv hajmi</td>
+<td><code>a</code> va <code>b</code> — töğri burçakli idiş tubining tomonlari, <code>h</code> — suv balandligi (dm). <code>a, b ≥ 1</code>.</td>
+<td><code>a*b*h</code> — hajm, litr (1 dm³ = 1 litr).</td>
+<td><code>5, 4, 3</code> → <code>60</code></td>
+</tr>
+<tr>
+<td>7. Markalar albomi</td>
+<td><code>a</code> va <code>b</code> — ikki albomdagi töldirilgan sahifalar soni, <code>k</code> — bitta sahifadagi markalar soni. <code>k ≥ 1</code>.</td>
+<td><code>(a + b)*k</code> — jami markalar soni.</td>
+<td><code>3, 2, 8</code> → <code>40</code></td>
+</tr>
+<tr>
+<td>8. Uçta harorat ölçovi</td>
+<td><code>a</code>, <code>b</code>, <code>c</code> — bir kunda ölçangan uçta harorat (°C). <code>−50 ≤ a, b, c ≤ 50</code>.</td>
+<td><code>(a + b + c) / 3</code> — örtaça harorat, °C.</td>
+<td><code>−3, 0, 6</code> → <code>1</code></td>
+</tr>
+<tr>
+<td>9. Qadamlar uzunligi</td>
+<td><code>n</code> — qadamlar soni, <code>l</code> — bitta qadam uzunligi (cm). <code>1 ≤ l ≤ 150</code>.</td>
+<td><code>n*l / 100</code> — masofa, m.</td>
+<td><code>125, 60</code> → <code>75</code></td>
+</tr>
+<tr>
+<td>10. Şarbat uluşi</td>
+<td><code>n</code> idiş, har birida <code>v</code> ml şarbat. <code>p</code> kişi şarbatni teng bölib oladi. <code>p ≥ 1</code>.</td>
+<td><code>n*v / p</code> — bir kişiga, ml.</td>
+<td><code>3, 500, 4</code> → <code>375</code></td>
+</tr>
+<tr>
+<td>11. Akkumulyatordagi energiya</td>
+<td><code>b</code> — dastlabki energiya (Wh), <code>p</code> — doimiy quvvat (W), <code>t</code> — zaryadlaş vaqti (soat). Yöqotiş hisobga olinmaydi.</td>
+<td><code>b + p*t</code> — yakuniy energiya, Wh.</td>
+<td><code>80, 12, 3</code> → <code>116</code></td>
+</tr>
+<tr>
+<td>12. Mato rulonlari</td>
+<td><code>g</code> — jami massa, <code>b</code> — qadoq massasi (kg), <code>n</code> — bir xil massali rulonlar soni. <code>b ≤ g</code>, <code>n ≥ 1</code>.</td>
+<td><code>(g − b) / n</code> — bitta rulon massasi, kg.</td>
+<td><code>19, 1, 4</code> → <code>4.5</code></td>
+</tr>
+<tr>
+<td>13. Suratning bosma eni</td>
+<td><code>w</code> — qoğoz eni, <code>a</code> — ikki tomondagi teng hoşiyalardan birining eni (mm). <code>2*a ≤ w</code>.</td>
+<td><code>w − 2*a</code> — suratga qolgan en, mm.</td>
+<td><code>210, 15</code> → <code>180</code></td>
+</tr>
+<tr>
+<td>14. Elektr hisoblagiçi</td>
+<td><code>a</code> va <code>b</code> — oldingi va yangi körsatkiçlar (kWh), <code>c</code> — 1 kWh narxi (söm). <code>b ≥ a</code>.</td>
+<td><code>(b − a)*c</code> — tölov, söm.</td>
+<td><code>123, 131, 20</code> → <code>160</code></td>
+</tr>
+<tr>
+<td>15. Ovoz yozuvlari</td>
+<td><code>a</code> va <code>b</code> — ikki yozuv davomiyligi (s), <code>r</code> — sekundiga yoziladigan hajm (KiB/s). <code>r ≥ 1</code>.</td>
+<td><code>(a + b)*r / 1024</code> — jami hajm, MiB (1 MiB = 1024 KiB).</td>
+<td><code>30, 34, 32</code> → <code>2</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Uç xil, bir-biridan farqli va ruxsat etilgan töplam tanlang. Birinçisi jadvaldagi namuna, ikkinçisi biror qiymatning çegarasi yoki qiymatlar teng böladigan holat, uçinçisi öz sinovingiz bölsin. Ikkinçi va uçinçi sinovning kutiladigan javobini oldindan hisoblang. Har bir töplamni psevdokod va sxema böyiça ötkazing. Bittasi uçun qadamlar jadvalini ham töldiring. Öz sinovingiz qanday xatoni oçib berişini tuşuntiring.</p>
+</section><section id="section-7"><h2>7. Yeçimlarni tekşiriş va odatiy xatolar</h2>
+<p>Kutubxona jönatmasini tekşiriş uçun 4-jadvaldan foydalaning. Oddiy sinov iş tartibini tekşiradi. <code>n = 0</code> holati qutining massasi taşlab ketilganini, <code>gross = L</code> holati esa zaxiraning çegara qiymatini aniqlaşga yordam beradi. Avval kutiladigan javobni yozing. Psevdokod va sxema böyiça olingan juftliklarni alohida qayd eting. <a href="#ref-2">[2]</a> <a href="#ref-3">[3]</a></p>
+<p><em>4-jadval. Kutubxona jönatmasi uçun qölda hisoblangan kutiladigan natijalar.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Holat</th>
+<th>Kiriş <code>n, m, t, L</code></th>
+<th style="text-align: right;"><code>gross</code>, g</th>
+<th style="text-align: right;"><code>spare</code>, g</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Oddiy jönatma</td>
+<td>6, 250, 150, 2000</td>
+<td style="text-align: right;">1650</td>
+<td style="text-align: right;">350</td>
+</tr>
+<tr>
+<td>Böş quti</td>
+<td>0, 250, 150, 2000</td>
+<td style="text-align: right;">150</td>
+<td style="text-align: right;">1850</td>
+</tr>
+<tr>
+<td>Çegaraga yetgan jönatma</td>
+<td>4, 450, 200, 2000</td>
+<td style="text-align: right;">2000</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Öz variantingizda xato çiqsa, ikkita yozuvdagi qiymatlar birinçi marta qayerda farq qilganini izlang.</p>
+<ul>
+<li><strong>Hisoblaş uçun son yetişmayapti.</strong> Kiriş yoki oldingi qiymat beriş qadamini toping. Masalan, <code>free</code> ni hisoblaşgaça <code>cap</code> olinadi.</li>
+<li><strong>Javob töğri körinadi, lekin birlik mos emas.</strong> Formuladagi har bir qöşiluvçi yoniga birligini yozing. Masalan, <code>kg</code> bilan <code>g</code> ni qöşişdan oldin bir xil birlikka öting.</li>
+<li><strong>Hamma sonlar bor, ammo javoblar örni almaşgan.</strong> Çiqariş blokini masaladagi «avval» va «söng» sözlari bilan soliştiring.</li>
+<li><strong>Faqat oddiy namuna mos keldi.</strong> Natijani oldindan taxmin qiliş oson bölgan qonuniy qiymat tanlang. Boşqa usul bilan hisoblang. Natijalar mos kelsa ham, har bir amal nima uçun töğri va öz örnida ekanini izohlang.</li>
+</ul>
+</section><section id="section-8"><h2>8. Nazorat savollari va özini tekşiriş</h2>
+<p><strong>Oçiq savollar</strong></p>
+<ol>
+<li>Nima uçun foydalanuvçidan <code>free</code> yoki <code>gross</code> ni kiritişni söraş masala şartini özgartiradi?</li>
+<li>Qaysi holatda hisoblangan kattalik ham keyingi qadamga kerak böladi, ham majburiy çiqiş bölib qoladi? Misol keltiring.</li>
+<li>Psevdokoddagi amal bilan sxemadagi blokning mosligini qanday tekşirasiz?</li>
+<li>Qadamlar jadvalidagi <code>—</code> va nol orasidagi farqni qay tarzda körsata olasiz?</li>
+<li>4.3-maşqdagi ikki sinovdan faqat birini bajariş xatoni nega yaşirişi mumkin?</li>
+<li>Qöşiş yoki ayirişdan oldin birliklarni tekşiriş qaysi xatoning oldini oladi?</li>
+</ol>
+<p><strong>Qisqa testlar.</strong> Har bir savolda bitta javobni tanlang.</p>
+<ol>
+<li><code>x = 4</code>. <code>y ← x + 3</code> va <code>x ← 2*y</code> bajarilganda <code>y</code> qança? A) <code>4</code> · B) <code>7</code> · C) <code>14</code>.</li>
+<li><code>ÇIQAR free</code> qaysi blokda yoziladi? A) parallelogramm · B) töğri törtburçak · C) oval.</li>
+<li><code>a ← 5 / 2</code> dan söng <code>a</code> qança? A) <code>2</code> · B) <code>3</code> · C) <code>2.5</code>.</li>
+<li><code>r = 2</code>, <code>k = 4</code> bölsa, qaysi <code>b</code> zal masalasining şartiga mos? A) <code>−1</code> · B) <code>8</code> · C) <code>9</code>.</li>
+</ol>
+</section><section id="section-9"><h2>9. Topşiriladigan natijalar va baholaş mezonlari</h2>
+<p><strong>Majburiy töplam.</strong> Ism-familiya, guruh, sana va variant raqamini yozing. 4.1–4.3-maşqlarga javoblar, kutubxona jönatmasi va öz variantingizning yeçimlarini topşiring. Keys va variantning har biri uçun şart, ma’lumotlar pasporti, amallar tartibining qisqa asosi, psevdokod, blok-sxema, bitta töplamning qadamlar jadvali va uçta sinov xulosasi kerak. Sinov qaydida kiriş, mustaqil kutiladigan natija, psevdokod natijasi, sxema natijasi va soliştiriş xulosasini ajrating. Xulosada tekşirilgan xatoni yoki topilib, tuzatilgan nomuvofiqlikni körsating. <a href="#ref-2">[2]</a></p>
+<p><em>5-jadval. Tavsiya etilgan baholaş mezonlari.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Mezon</th>
+<th>Tekşiriladigan natija</th>
+<th style="text-align: right;">Ball</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Masalani tahlil qiliş</td>
+<td>Kattaliklarning roli, turi, çegarasi va birligi töğri</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Psevdokod</td>
+<td>Amallar töliq, tartibi asoslangan, çiqiş şartga mos</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Blok-sxema</td>
+<td>Bloklar va strelkalar psevdokodga mos</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Qölda tekşiriş</td>
+<td>Keys va variantda qadamlar jadvali va uçtadan mustaqil soliştiriş bor</td>
+<td style="text-align: right;">3</td>
+</tr>
+<tr>
+<td>Izoh va xulosa</td>
+<td>Maşqlar javobi, öz sinovi va xato tahlili tuşunarli</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr>
+<td><strong>Jami</strong></td>
+<td></td>
+<td style="text-align: right;"><strong>10</strong></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-10"><h2>10. Özini tekşiriş uçun javoblar va körsatmalar</h2>
+<p><strong>Qisqa test javoblari</strong></p>
+<ol>
+<li><strong>B.</strong> Birinçi qiymat beriş <code>y = 7</code> ni beradi. Ikkinçi amal faqat <code>x</code> ni özgartiradi.</li>
+<li><strong>A.</strong> Parallelogrammda kiritiş yoki çiqariş yoziladi. Amalni içidagi yozuv aniqlaydi.</li>
+<li><strong>C.</strong> Bu psevdokoddagi matematik böliş kasr qismini saqlaydi.</li>
+<li><strong>B.</strong> Jami örinlar <code>2 * 4 = 8</code>. Sakkizala örinni band qiliş mumkin, manfiy yoki sakkizdan katta miqdor şartga töğri kelmaydi.</li>
+</ol>
+<p><strong>Maşqlarga körsatmalar</strong></p>
+<ul>
+<li><strong>4.1.</strong> <code>KIRIT p, q</code>, <code>s ← p + q</code>, <code>ÇIQAR s</code>. <code>s</code> — çiqiş. Tekşiruvda <code>8 + 5 = 13</code> ta daftar.</li>
+<li><strong>4.2.</strong> Vaqtga qiymat berilmasdan turib uni çiqarib bölmaydi. Bölişni çiqarişdan oldinga köçiring. <code>9 / 2 = 4.5</code> soat.</li>
+<li><strong>4.3.</strong> <code>b = 0</code> da ikkala yozuv ham <code>10, 10</code> beradi. <code>b = 3</code> da töğri natija <code>10, 7</code>, xatoli natija <code>10, 13</code>. Birinçi farq <code>free</code> hisoblanadigan blokda. Ayiriş belgisini tiklang.</li>
+</ul>
+<p>Oçiq savollarga tayyorlanganda biror konkret töplamdan foydalaning. Ayniqsa, qaysi qadamda qiymat hali mavjud emasligini, qaysi qadamda u nolga teng bölişi mumkinligini misol orqali ajrating.</p>
+</section><section id="references"><h2>Foydalanilgan adabiyotlar</h2>
+<p><a id="ref-1"></a>[1] O. R. Yalğaşev va E. Ş. Mamayev, <em>Dasturlaş I, II-qism fanining öquv dasturi</em>. Samarqand, Şarof Raşidov nomidagi Samarqand davlat universiteti, 2026. 1-semestr, M2 va A2.</p>
+<p><a id="ref-2"></a>[2] <em>Входные и выходные данные. Псевдокод и блок-схемы</em>. A2.docx, amaliy iş qöllanmasi, 2026.</p>
+<p><a id="ref-3"></a>[3] Т. А. Павловская, <em>C/C++. Программирование на языке высокого уровня</em>. Sankt-Peterburg, Питер, 2003, 3-bob, 104, 110–113-b. <a href="https://lib.agu.site/files/c-c-programming-in-high-level-language-89bde9fb.pdf#page=110">Elektron kutubxonadagi kitob</a>.</p>
+<p><a id="ref-4"></a>[4] Cambridge International, <em>Pseudocode Guide for Teachers. AS &amp; A Level Computer Science 9618</em>, 2026-yil imtihonlari uçun, 1-versiya, 2.6 va 5.1–5.2-bölimlar. <a href="https://www.cambridgeinternational.org/Images/697401-2026-pseudocode-guide-for-teachers.pdf">Pseudocode Guide for Teachers</a>.</p>
+<p><a id="ref-5"></a>[5] Cambridge International, <em>Cambridge IGCSE Computer Science 0478. Syllabus for 2026, 2027 and 2028</em>, 6-versiya, 25–26, 33-b. <a href="https://www.cambridgeinternational.org/Images/697167-2026-2028-syllabus.pdf">Computer Science 0478</a>.</p>
+<p><a id="ref-6"></a>[6] Д. М. Златопольский, <em>Сборник задач по программированию</em>, 3-naşr. Sankt-Peterburg, БХВ-Петербург, 2011, 1-bob, 6–7-b., 1.18–1.21-maşqlar. <a href="https://bhv.ru/wp-content/uploads/wpallimport/files/pdfki/view_2065_978-5-9775-0782-0.pdf">Kitobdan parça</a>.</p>
+</section><nav class="lab-neighbours" aria-label="Amaliy iş"><a href="../A1/index.html">← A1 · Dasturlaş muhitini sozlaş</a><a href="../A3/index.html">A3 · Özgaruvçilar va kiritiş-çiqariş →</a></nav></article></div></main><footer><div class="wrap"><span>Dasturlaş I</span><a href="../index.html">Barça amaliy işlar</a></div></footer><button class="to-top" title="Yuqoriga" aria-label="Yuqoriga" hidden>↑</button></body></html>

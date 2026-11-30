@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Практическая работа A15. Примеры применения алгоритмов сортировки и сравнения их результатов</title><link rel="stylesheet" href="../../../css/style.css"><link rel="stylesheet" href="../../../dasturlash-1/amaliy/practice.css"><script defer src="../../../js/main.js"></script></head>
+<body><a class="skip" href="#main">К содержанию</a><div class="read-progress" aria-hidden="true"></div><header class="top"><div class="top-in"><a class="brand" href="../../../index_ru.html"><img class="brand-logo" src="../../../assets/samdu-logo.png" width="48" height="48" alt=""><span>Самаркандский государственный университет</span></a><a class="home-link" href="../index_ru.html">← Все практические работы</a><div class="right"><button class="toc-toggle" data-toc-toggle aria-controls="contents" aria-expanded="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m3-12h5m-5 4h5m-5 4h3"/></svg><span>Содержание</span></button><div class="controls"><div class="font-tools" role="group" aria-label="Размер текста">
+<button data-size="-2" title="Уменьшить текст">A−</button><button data-size="0" title="Обычный размер">A</button><button data-size="2" title="Увеличить текст">A+</button></div>
+<button class="theme" aria-pressed="false" aria-label="Тёмная тема" title="Тёмная тема"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14A8 8 0 0110 4a8.5 8.5 0 1010 10z"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<div class="langs" aria-label="Язык"><a lang="uz" hreflang="uz" href="index.html" >UZ</a><a lang="ru" hreflang="ru" href="index_ru.html" aria-current="page">RU</a></div></div></div></div></header>
+<main id="main" class="wrap practice-main"><div class="chapter-hero practical-cover"><p class="eyebrow">Практическая работа A15</p><h1>Примеры применения алгоритмов сортировки и сравнения их результатов</h1><div class="resource-actions"><a download href="A15.uz-ru.docx">Скачать Word</a><a href="../../../maruza11/index_ru.html#interactive-lab">Интерактивное задание лекции 11</a></div></div><div class="reading-layout"><aside id="contents" class="toc"><div class="toc-head"><b>Содержание</b><button data-toc-close aria-label="Закрыть">×</button></div><nav aria-label="Содержание"><a href="#plan" data-spy="plan">План работы</a><a href="#section-1" data-spy="section-1">1. Цель работы и ожидаемые результаты</a><a href="#section-2" data-spy="section-2">2. Краткие теоретические сведения</a><a href="#section-3" data-spy="section-3">3. Разбор типовых задач</a><a href="#section-4" data-spy="section-4">4. Учебные упражнения</a><a href="#section-5" data-spy="section-5">5. Практический кейс</a><a href="#section-6" data-spy="section-6">6. Задания для самостоятельной работы</a><a href="#section-7" data-spy="section-7">7. Проверка решений и типичные ошибки</a><a href="#section-8" data-spy="section-8">8. Контрольные вопросы и самопроверка</a><a href="#section-9" data-spy="section-9">9. Требования к результатам работы и критерии оценивания</a><a href="#section-10" data-spy="section-10">10. Ответы и указания для самопроверки</a><a href="#references" data-spy="references">Список использованной литературы</a></nav></aside><div class="scrim" hidden></div><article class="textbook practical-text">
+<p>Два способа сортировки одного списка могут дать одинаковый ответ и выполнить разное число сравнений. Чтобы опыт имел смысл, заранее задайте порядок значений и правило подсчёта.</p>
+<section id="plan"><h2>План работы</h2>
+<ol>
+<li>Определить ключ, направление и правило равенства.</li>
+<li>Выполнить сортировки выбором и вставками на двух копиях.</li>
+<li>Проверить промежуточные состояния, порядок и число сравнений.</li>
+</ol>
+</section><section id="section-1"><h2>1. Цель работы и ожидаемые результаты</h2>
+<p>Самостоятельно упорядочите массив и сопоставьте результаты двух алгоритмов. Из A12 и A14 понадобятся индексы, обход массива и понятие упорядоченной последовательности. <a href="#ref-1">[1]</a></p>
+<ul>
+<li>сохраняете одинаковые входные данные для двух алгоритмов;</li>
+<li>показываете упорядоченную часть после каждого прохода;</li>
+<li>проверяете порядок результата и сохранение числа повторов.</li>
+</ul>
+</section><section id="section-2"><h2>2. Краткие теоретические сведения</h2>
+<p>На шаге <code>i</code> сортировка выбором ищет минимальное значение от <code>i</code> до конца. Обмен с позицией <code>i</code> окончательно устанавливает один элемент. Число сравнений ключей равно <code>(n−1)+(n−2)+…+1</code>, то есть <code>n(n−1)/2</code>. Дальний обмен может изменить порядок равных элементов. <a href="#ref-3">[3]</a></p>
+<p>При вставке упорядоченная часть лежит слева. Сохраните очередное <code>value</code>, сдвиньте вправо соседей, которые больше него, и заполните свободную ячейку. Строгое <code>&gt;</code> не сдвигает равные элементы. Для уже упорядоченного массива требуется одно сравнение значений на каждый новый элемент. В § 3.5 пособия Назирова и соавторов разобран иной принцип — разбиение относительно опорного элемента. Здесь удобно проследить именно рост готовой части. <a href="#ref-2">[2]</a> <a href="#ref-3">[3]</a></p>
+<p>На рисунке 1 вертикальная черта отмечает конец упорядоченной части.</p>
+<p><img src="figures/insert.ru.svg" alt="Упорядоченная часть после каждой вставки." /></p>
+<p><em>Рисунок 1. Упорядоченная часть после каждой вставки.</em></p>
+</section><section id="section-3"><h2>3. Разбор типовых задач</h2>
+<h3 id="section-4">3.1. Один список и два счётчика</h3>
+<p>Прочитайте <code>n</code> (1–100), затем <code>n</code> целых чисел от −1000 до 1000. В первой строке выведите значения по неубыванию, во второй — число сравнений значений при выборе и при вставках соответственно. Разделитель — один пробел. Проверки индексов не учитываются.</p>
+<p>Обе сортировки начинают с одного входного ряда. При вставке увеличивайте счётчик непосредственно перед сравнением значений. Проверка, которая завершает сдвиг на равном или меньшем соседе, тоже учитывается.</p>
+<p><strong>Полная программа на C++17.</strong> <a href="examples/sort_compare.cpp">Исходный файл</a></p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+
+int selectionSort(std::vector&lt;int&gt;&amp; a) {
+    int comparisons = 0;
+    int n = static_cast&lt;int&gt;(a.size());
+    for (int i = 0; i + 1 &lt; n; ++i) {
+        int best = i;
+        for (int j = i + 1; j &lt; n; ++j) {
+            ++comparisons;
+            if (a[j] &lt; a[best]) best = j;
+        }
+        if (best != i) std::swap(a[i], a[best]);
+    }
+    return comparisons;
+}
+
+int insertionSort(std::vector&lt;int&gt;&amp; a) {
+    int comparisons = 0;
+    for (int i = 1; i &lt; static_cast&lt;int&gt;(a.size()); ++i) {
+        int value = a[i];
+        int j = i;
+        while (j &gt; 0) {
+            ++comparisons;
+            if (a[j - 1] &lt;= value) break;
+            a[j] = a[j - 1];
+            --j;
+        }
+        a[j] = value;
+    }
+    return comparisons;
+}
+
+int main() {
+    int n = 0;
+    std::cin &gt;&gt; n;
+    std::vector&lt;int&gt; first(n);
+    for (int&amp; value : first) std::cin &gt;&gt; value;
+    std::vector&lt;int&gt; second = first;
+    int selectCount = selectionSort(first);
+    int insertCount = insertionSort(second);
+    if (first != second) return 1;
+    for (int i = 0; i &lt; n; ++i) {
+        if (i != 0) std::cout &lt;&lt; ' ';
+        std::cout &lt;&lt; first[i];
+    }
+    std::cout &lt;&lt; '\n' &lt;&lt; selectCount &lt;&lt; ' ' &lt;&lt; insertCount &lt;&lt; '\n';
+}
+</code></pre>
+<p><strong>Ввод</strong></p>
+<pre><code class="language-text">5
+4 1 3 2 5
+</code></pre>
+<p><strong>Ожидаемый вывод</strong></p>
+<pre><code class="language-text">1 2 3 4 5
+10 7
+</code></pre>
+<p>Выбор требует 4 + 3 + 2 + 1 = 10 сравнений. При вставках очередные элементы сравниваются с соседями 1, 2, 3 и 1 раз. Сумма равна 7.</p>
+</section><section id="section-4"><h2>4. Учебные упражнения</h2>
+<p><strong>4.1.</strong> Запишите состояние <code>3 1 2</code> после первого прохода выбора.</p>
+<p><strong>4.2.</strong> Пометьте равные двойки <code>2a, 2b</code>. Отсортируйте выбором <code>2a 2b 1</code>. Сохранится ли их порядок?</p>
+<p><strong>4.3.</strong> Что будет подсчитано, если увеличивать счётчик только при сдвиге после проверки с остановкой?</p>
+</section><section id="section-5"><h2>5. Практический кейс</h2>
+<p><strong>Результаты заезда.</strong> Секретарь фиксирует целые секунды. Даны <code>n</code> (1–100) и <code>n</code> результатов (1–1000 с). Меньшее время даёт более высокое место, при равенстве сохраняется исходный порядок. В одной строке напечатайте первоначальные номера участников начиная с 1. Все участники, в том числе с одинаковым временем, должны остаться в списке.</p>
+<p>Создайте две копии списка номеров. При выборе сравнивайте времена, а при равенстве — номера участников. Примените тот же порядок для вставок. Условия приёмки: списки совпадают и каждый исходный номер выведен один раз. Дополнение: напечатайте упорядоченные времена во второй строке.</p>
+<p><em>Таблица 1. Проверки для кейса. ↵ обозначает переход на новую строку, ∅ — пустую строку.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Ввод</th>
+<th>Ожидаемый вывод</th>
+<th>Что проверяется</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>4</code> ↵ <code>19 17 19 16</code></td>
+<td><code>4 2 1 3</code></td>
+<td>Порядок при равенстве</td>
+</tr>
+<tr>
+<td><code>1</code> ↵ <code>24</code></td>
+<td><code>1</code></td>
+<td>Один участник</td>
+</tr>
+<tr>
+<td><code>3</code> ↵ <code>20 20 20</code></td>
+<td><code>1 2 3</code></td>
+<td>Все времена одинаковы</td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-6"><h2>6. Задания для самостоятельной работы</h2>
+<p>В каждом варианте на входе <code>n</code> (1–100) и <code>n</code> целых значений от −100 до 100. Отсортируйте две копии выбором и вставками. По умолчанию порядок неубывающий. Разделитель в строке — один пробел. Сохраните все элементы и повторы. Реализуйте упорядочение без библиотечной сортировки.</p>
+<p>Выполните один назначенный вариант. К образцу добавьте граничную проверку и собственный тест. Для каждого заранее запишите ожидаемый вывод.</p>
+<p><em>Таблица 2. Индивидуальные варианты. ↵ обозначает переход на новую строку, ∅ — пустую строку.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>№ и задание</th>
+<th>Пример ввода</th>
+<th>Ожидаемый вывод</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Выведите массы подносов по возрастанию.</td>
+<td><code>5</code> ↵ <code>18 11 18 9 12</code></td>
+<td><code>9 11 12 18 18</code></td>
+</tr>
+<tr>
+<td>2. Выведите очки турнира по убыванию.</td>
+<td><code>5</code> ↵ <code>4 8 4 6 9</code></td>
+<td><code>9 8 6 4 4</code></td>
+</tr>
+<tr>
+<td>3. Упорядочите погрешности по возрастанию модуля, затем по возрастанию самого числа.</td>
+<td><code>5</code> ↵ <code>2 -1 -2 0 1</code></td>
+<td><code>0 -1 1 -2 2</code></td>
+</tr>
+<tr>
+<td>4. Сначала чётные коды грузов, затем нечётные, внутри группы по возрастанию.</td>
+<td><code>5</code> ↵ <code>5 2 7 4 3</code></td>
+<td><code>2 4 3 5 7</code></td>
+</tr>
+<tr>
+<td>5. Сначала нечётные номера инвентаря, затем чётные, внутри группы по убыванию.</td>
+<td><code>5</code> ↵ <code>8 1 5 4 2</code></td>
+<td><code>5 1 8 4 2</code></td>
+</tr>
+<tr>
+<td>6. Неотрицательные коды упорядочите по возрастанию последней цифры, затем самого кода.</td>
+<td><code>5</code> ↵ <code>21 32 11 14 10</code></td>
+<td><code>10 11 21 32 14</code></td>
+</tr>
+<tr>
+<td>7. Выведите температуры по близости к 20 °C, при равенстве расстояний начните с меньшей температуры.</td>
+<td><code>5</code> ↵ <code>23 19 18 20 21</code></td>
+<td><code>20 19 21 18 23</code></td>
+</tr>
+<tr>
+<td>8. Напечатайте упорядоченный ряд, затем размах (максимум минус минимум).</td>
+<td><code>4</code> ↵ <code>6 -2 8 5</code></td>
+<td><code>-2 5 6 8</code> ↵ <code>10</code></td>
+</tr>
+<tr>
+<td>9. Отсортируйте суммы заказов. Во второй строке укажите число повторов минимума.</td>
+<td><code>5</code> ↵ <code>3 7 3 4 3</code></td>
+<td><code>3 3 3 4 7</code> ↵ <code>3</code></td>
+</tr>
+<tr>
+<td>10. Отсортируйте размеры файлов и выведите число различных значений второй строкой.</td>
+<td><code>5</code> ↵ <code>2 8 5 2 8</code></td>
+<td><code>2 2 5 8 8</code> ↵ <code>3</code></td>
+</tr>
+<tr>
+<td>11. Отсортируйте длины и напечатайте нижнюю медиану второй строкой (индекс с нуля <code>(n−1)/2</code>, целое деление).</td>
+<td><code>4</code> ↵ <code>9 3 4 5</code></td>
+<td><code>3 4 5 9</code> ↵ <code>4</code></td>
+</tr>
+<tr>
+<td>12. Упорядочите очки по убыванию. Во второй строке укажите число максимальных оценок.</td>
+<td><code>5</code> ↵ <code>6 9 3 9 8</code></td>
+<td><code>9 9 8 6 3</code> ↵ <code>2</code></td>
+</tr>
+<tr>
+<td>13. Выведите исходные номера измерений с 1 по возрастанию значения, при равенстве — в исходном порядке.</td>
+<td><code>4</code> ↵ <code>5 2 5 1</code></td>
+<td><code>4 2 1 3</code></td>
+</tr>
+<tr>
+<td>14. Выведите номера участников с 1 по убыванию очков. При равенстве первым идёт меньший номер.</td>
+<td><code>4</code> ↵ <code>5 2 5 1</code></td>
+<td><code>1 3 2 4</code></td>
+</tr>
+<tr>
+<td>15. Отсортируйте входной ряд. Во второй строке выведите число позиций, в которых значение изменилось.</td>
+<td><code>5</code> ↵ <code>2 1 2 4 3</code></td>
+<td><code>1 2 2 3 4</code> ↵ <code>4</code></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-7"><h2>7. Проверка решений и типичные ошибки</h2>
+<p>Если передать второй сортировке массив после первой, опыт начнётся с уже упорядоченных значений. Сделайте копии до первого прохода и обнулите счётчики.</p>
+<p>Проверьте одиночный элемент, обратный порядок и одинаковые значения. В собственном тесте возьмите хотя бы один повтор. Сверьте число вхождений каждого значения: одинаковых минимума и максимума недостаточно.</p>
+</section><section id="section-8"><h2>8. Контрольные вопросы и самопроверка</h2>
+<p><strong>Вопросы для обсуждения</strong></p>
+<ol>
+<li>Как установить, что при сортировке ничего не потеряно?</li>
+<li>Какая часть при выборе уже на окончательных местах?</li>
+<li>Зачем перед сдвигом сохранять вставляемое значение?</li>
+<li>Какие входные данные требуют мало сравнений при вставках?</li>
+<li>Как вторичный порядок по номеру устраняет неоднозначность при одинаковом времени?</li>
+</ol>
+<p><strong>Короткий тест. Выберите один ответ.</strong></p>
+<ol>
+<li>Сколько сравнений при выборе для 4 элементов? A) 3 · B) 6 · C) 12</li>
+<li>На каком ряду вставки обходятся без сдвигов? A) 1 2 3 · B) 3 2 1 · C) 3 1 2</li>
+<li>Сколько сравнений значений при N = 1? A) 2 · B) 1 · C) 0</li>
+<li>Как расположатся равные ключи при устойчивой сортировке? A) обратно · B) в исходном порядке · C) произвольно</li>
+</ol>
+</section><section id="section-9"><h2>9. Требования к результатам работы и критерии оценивания</h2>
+<p>Обязательны упражнения раздела 4, программа для кейса и один индивидуальный вариант. Укажите в отчёте имя, группу, дату, номер варианта, ограничения и обоснование алгоритма. Для каждой программы приложите редактируемый файл <code>.cpp</code> и таблицу испытаний с входом, ожидаемым и фактическим выводом и итогом сравнения. Дополнение выполните в отдельной копии.</p>
+<p><em>Таблица 3. Рекомендуемые критерии оценивания.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Критерий</th>
+<th style="text-align: right;">Баллы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Описание входа, выхода, границ и решение упражнений</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Объяснение проходов и сравнений</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Работающая программа для кейса</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Решение варианта и обоснование алгоритма</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Тесты, трассировка и разбор ошибки</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td><strong>Итого</strong></td>
+<td style="text-align: right;"><strong>10</strong></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-10"><h2>10. Ответы и указания для самопроверки</h2>
+<ol>
+<li><strong>B.</strong> 3 + 2 + 1 = 6.</li>
+<li><strong>A.</strong> Новое значение каждый раз подходит в конец готовой части.</li>
+<li><strong>C.</strong> Нет пары для сравнения.</li>
+<li><strong>B.</strong> Устойчивость сохраняет относительный порядок равных ключей.</li>
+</ol>
+<p><strong>4.1.</strong> 1, 3, 2. Первая позиция уже окончательная.</p>
+<p><strong>4.2.</strong> Обмен минимума 1 с 2a даёт 1, 2b, 2a.</p>
+<p><strong>4.3.</strong> Только сдвиги. Завершающее сравнение может не вызвать сдвига.</p>
+</section><section id="references"><h2>Список использованной литературы</h2>
+<p><a id="ref-1"></a>[1] O. R. Yalgʻashev, E. Sh. Mamayev, <em>Dasturlash I, II-qism fanining oʻquv dasturi</em>. Samarqand, 2026. M11, A15.</p>
+<p><a id="ref-2"></a>[2] Sh. A. Nazirov, R. V. Qobulov, M. R. Babajanov, <em>C va C++ TILI</em>. Toshkent, TATU, 2012. § 3.5. <a href="https://library-samdukf.uz/wp-content/uploads/2022/12/C-va-C-TILI-oquv-qollanma-A.XAydarov.pdf">Учебное пособие</a>.</p>
+<p><a id="ref-3"></a>[3] P. E. Black, “selection sort,” 2022, and “insertion sort,” 2023, <em>Dictionary of Algorithms and Data Structures</em>, NIST. <a href="https://xlinux.nist.gov/dads/HTML/selectionSort.html">Selection sort</a> · <a href="https://xlinux.nist.gov/dads/HTML/insertionSort.html">Insertion sort</a>.</p>
+</section><nav class="lab-neighbours" aria-label="Практическая работа"><a href="../A14/index_ru.html">← A14 · Линейный и двоичный поиск</a><a href="../A16/index_ru.html">A16 · Символы и строки →</a></nav></article></div></main><footer><div class="wrap"><span>Программирование I</span><a href="../index_ru.html">Все практические работы</a></div></footer><button class="to-top" title="Наверх" aria-label="Наверх" hidden>↑</button></body></html>

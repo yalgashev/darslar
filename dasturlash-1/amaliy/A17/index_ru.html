@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>Практическая работа A17. Создание структурированных данных и обработка наборов записей</title><link rel="stylesheet" href="../../../css/style.css"><link rel="stylesheet" href="../../../dasturlash-1/amaliy/practice.css"><script defer src="../../../js/main.js"></script></head>
+<body><a class="skip" href="#main">К содержанию</a><div class="read-progress" aria-hidden="true"></div><header class="top"><div class="top-in"><a class="brand" href="../../../index_ru.html"><img class="brand-logo" src="../../../assets/samdu-logo.png" width="48" height="48" alt=""><span>Самаркандский государственный университет</span></a><a class="home-link" href="../index_ru.html">← Все практические работы</a><div class="right"><button class="toc-toggle" data-toc-toggle aria-controls="contents" aria-expanded="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m3-12h5m-5 4h5m-5 4h3"/></svg><span>Содержание</span></button><div class="controls"><div class="font-tools" role="group" aria-label="Размер текста">
+<button data-size="-2" title="Уменьшить текст">A−</button><button data-size="0" title="Обычный размер">A</button><button data-size="2" title="Увеличить текст">A+</button></div>
+<button class="theme" aria-pressed="false" aria-label="Тёмная тема" title="Тёмная тема"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14A8 8 0 0110 4a8.5 8.5 0 1010 10z"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<div class="langs" aria-label="Язык"><a lang="uz" hreflang="uz" href="index.html" >UZ</a><a lang="ru" hreflang="ru" href="index_ru.html" aria-current="page">RU</a></div></div></div></div></header>
+<main id="main" class="wrap practice-main"><div class="chapter-hero practical-cover"><p class="eyebrow">Практическая работа A17</p><h1>Создание структурированных данных и обработка наборов записей</h1><div class="resource-actions"><a download href="A17.uz-ru.docx">Скачать Word</a><a href="../../../maruza13/index_ru.html#interactive-lab">Интерактивное задание лекции 13</a></div></div><div class="reading-layout"><aside id="contents" class="toc"><div class="toc-head"><b>Содержание</b><button data-toc-close aria-label="Закрыть">×</button></div><nav aria-label="Содержание"><a href="#plan" data-spy="plan">План работы</a><a href="#section-1" data-spy="section-1">1. Цель работы и ожидаемые результаты</a><a href="#section-2" data-spy="section-2">2. Краткие теоретические сведения</a><a href="#section-3" data-spy="section-3">3. Разбор типовых задач</a><a href="#section-4" data-spy="section-4">4. Учебные упражнения</a><a href="#section-5" data-spy="section-5">5. Практический кейс</a><a href="#section-6" data-spy="section-6">6. Задания для самостоятельной работы</a><a href="#section-7" data-spy="section-7">7. Проверка решений и типичные ошибки</a><a href="#section-8" data-spy="section-8">8. Контрольные вопросы и самопроверка</a><a href="#section-9" data-spy="section-9">9. Требования к результатам работы и критерии оценивания</a><a href="#section-10" data-spy="section-10">10. Ответы и указания для самопроверки</a><a href="#references" data-spy="references">Список использованной литературы</a></nav></aside><div class="scrim" hidden></div><article class="textbook practical-text">
+<p>В описи мастерской рядом стоят код оборудования, номер комнаты и количество единиц. При исправлении количества или поиске наибольшего остатка важно сохранить связь между тремя полями.</p>
+<section id="plan"><h2>План работы</h2>
+<ol>
+<li>Выбрать поля записи и их типы.</li>
+<li>Отобрать записи одной комнаты и найти обладателя максимума.</li>
+<li>Обновить запись по ключу и проверить сводку.</li>
+</ol>
+</section><section id="section-1"><h2>1. Цель работы и ожидаемые результаты</h2>
+<p>Цель — представить данные одного объекта структурой и обработать последовательность таких записей. Понадобятся циклы, условия, строки, последовательности и линейный поиск. <a href="#ref-1">[1]</a></p>
+<ul>
+<li>Подбирает типы для кода и численной характеристики.</li>
+<li>Явно представляет отсутствие подходящей записи.</li>
+<li>Обосновывает выбор записи при равенстве значений.</li>
+<li>Проверяет сумму после обновления вручную.</li>
+</ul>
+</section><section id="section-2"><h2>2. Краткие теоретические сведения</h2>
+<p>Структура объединяет поля одного объекта, в том числе поля разных типов. В <code>struct Item</code> строка <code>code</code> хранит код оборудования, целые поля <code>room</code> и <code>units</code> — комнату и количество единиц. Запись <code>Item item{&quot;007&quot;, 2, 8};</code> инициализирует три поля в порядке объявления. Строка <code>&quot;007&quot;</code> сохраняет начальные нули. <a href="#ref-2">[2]</a></p>
+<p>Оператор точки обращается к полю конкретной записи. Присваивание <code>items[i].units = 6;</code> меняет только количество в записи с индексом <code>i</code>. Члены <code>struct</code> по умолчанию открыты. После закрывающей фигурной скобки определения типа ставят точку с запятой. <a href="#ref-3">[3]</a></p>
+<p>При отборе сначала проверяют комнату. Затем подходящую запись сравнивают с текущим лидером. По индексу лидера можно обратиться к любому его полю. Первое совпадение принимают даже при нулевом остатке.</p>
+<p>На рисунке 1 выбрана комната 2. Каждая строка показывает очередную запись и код лидера после её обработки.</p>
+<p><img src="figures/best_record.ru.svg" alt="Выбор максимального остатка в комнате 2" /></p>
+<p><em>Рисунок 1. Выбор максимального остатка в комнате 2</em></p>
+</section><section id="section-3"><h2>3. Разбор типовых задач</h2>
+<h3 id="section-4">3.1. Наибольший остаток в комнате</h3>
+<p>Сначала даны <code>n</code> и номер комнаты <code>target</code>, затем <code>n</code> записей <code>code room units</code>. Число записей от 0 до 100, номера комнат от 1 до 9, остатки от 0 до 1000 единиц. Код состоит из 1–8 прописных ASCII-букв или цифр и уникален. Вход соответствует условиям.</p>
+<p>Выведите код и остаток оборудования с наибольшим количеством в указанной комнате. При равенстве выберите первую запись во входе. Если подходящих записей нет, выведите <code>NONE</code>. Прочитайте записи в вектор. Значение <code>best = -1</code> означает, что нужная комната пока не встретилась. После первого совпадения лидер меняется лишь при строго большем остатке. Просмотр требует одного прохода по <code>n</code> записям.</p>
+<p><strong>Полная программа на C++17.</strong> <a href="examples/room_records.cpp">Исходный файл</a></p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;string&gt;
+#include &lt;vector&gt;
+
+struct Item {
+    std::string code;
+    int room;
+    int units;
+};
+
+int main() {
+    int n, target;
+    std::cin &gt;&gt; n &gt;&gt; target;
+    std::vector&lt;Item&gt; items(n);
+    for (Item&amp; item : items) {
+        std::cin &gt;&gt; item.code &gt;&gt; item.room &gt;&gt; item.units;
+    }
+
+    int best = -1;
+    for (int i = 0; i &lt; n; ++i) {
+        if (items[i].room != target) {
+            continue;
+        }
+        if (best == -1 || items[i].units &gt; items[best].units) {
+            best = i;
+        }
+    }
+
+    if (best == -1) {
+        std::cout &lt;&lt; &quot;NONE\n&quot;;
+    } else {
+        std::cout &lt;&lt; items[best].code &lt;&lt; ' ' &lt;&lt; items[best].units &lt;&lt; '\n';
+    }
+}
+</code></pre>
+<p><strong>Ввод</strong></p>
+<pre><code class="language-text">4 2
+A 2 8
+B 1 9
+C 2 8
+D 2 11
+</code></pre>
+<p><strong>Ожидаемый вывод</strong></p>
+<pre><code class="language-text">D 11
+</code></pre>
+<p>В примере с рисунка 1 у <code>B</code> остаток 9, но комната 1. Количество <code>C</code> равно количеству <code>A</code>. Лидер меняется только при обработке <code>D</code>, поэтому программа печатает <code>D 11</code>.</p>
+</section><section id="section-4"><h2>4. Учебные упражнения</h2>
+<p><strong>4.1.</strong> Проследите <code>A 2 0</code>, <code>B 1 9</code>, <code>C 2 0</code> для комнаты 2. Запишите <code>best</code> после каждого шага.</p>
+<p><strong>4.2.</strong> Код с ошибкой: <code>for (Item item : items) { item.units = 0; }</code>. Объясните, почему остатки в списке сохранились, и исправьте цикл.</p>
+<p><strong>4.3.</strong> Измените условие так, чтобы при равенстве побеждала последняя запись. Предскажите ответ на входе из упражнения 4.1.</p>
+</section><section id="section-5"><h2>5. Практический кейс</h2>
+<p><strong>Одна поправка кладовщика.</strong> При пересчёте кладовщик уточнил остаток одного оборудования. После поправки ему нужны общее количество в комнате и код позиции с наибольшим остатком. Прочитайте <code>n target</code> и <code>n</code> записей в формате и пределах примера. В конце даны <code>key newUnits</code> — код и новое целое количество от 0 до 1000. Если код найден, замените прежнее количество новым. Если кода нет, сохраните исходный список.</p>
+<p>Выведите одной строкой сумму, код и количество у лидера. При равенстве максимумов возьмите первую запись во входе. Для комнаты без записей выведите ровно <code>0 NONE</code>. Сначала примените поправку, затем рассчитайте сводку. Укажите в отчёте, какое поле изменилось. Для приёмки воспроизведите три проверки, обоснуйте выбор изменённой записи и добавьте тест с нулевым остатком в нужной комнате. По желанию примените две поправки подряд.</p>
+<p><em>Таблица 1. Проверки для кейса. ↵ обозначает переход на новую строку, ∅ — пустую строку.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Ввод</th>
+<th>Ожидаемый вывод</th>
+<th>Что проверяется</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>3 2</code> ↵ <code>A 2 6</code> ↵ <code>B 2 4</code> ↵ <code>C 1 9</code> ↵ <code>B 6</code></td>
+<td><code>12 A 6</code></td>
+<td>Равенство после обновления</td>
+</tr>
+<tr>
+<td><code>2 2</code> ↵ <code>A 2 3</code> ↵ <code>B 1 9</code> ↵ <code>X 8</code></td>
+<td><code>3 A 3</code></td>
+<td>Неизвестный код</td>
+</tr>
+<tr>
+<td><code>0 3</code> ↵ <code>A 2</code></td>
+<td><code>0 NONE</code></td>
+<td>Пустой список</td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-6"><h2>6. Задания для самостоятельной работы</h2>
+<p>В каждом варианте сначала даны <code>n t</code>, затем <code>n</code> записей <code>id g v</code>. Здесь <code>n</code> от 0 до 100, <code>id</code> — уникальный код из 1–8 прописных ASCII-букв или цифр, <code>g</code> — группа от 1 до 9, <code>v</code> — целое значение от 0 до 1000. Параметр <code>t</code> лежит в диапазоне 1–9 для группы или 0–1000 для значения. Поля могут разделяться пробелами или переводами строки. При равенстве, если не оговорено иное, выбирайте первую запись. При отсутствии совпадений для кода или списка выводите <code>NONE</code>, для количества и суммы — <code>0</code>.</p>
+<p>Выполните один назначенный вариант. К образцу добавьте граничную проверку и собственный тест. Для каждого заранее запишите ожидаемый вывод.</p>
+<p><em>Таблица 2. Индивидуальные варианты. ↵ обозначает переход на новую строку, ∅ — пустую строку.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>№ и задание</th>
+<th>Пример ввода</th>
+<th>Ожидаемый вывод</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Выведите число позиций в группе <code>t</code> и суммарный остаток.</td>
+<td><code>3 2 A 2 8 B 1 9 C 2 0</code></td>
+<td><code>2 8</code></td>
+</tr>
+<tr>
+<td>2. Выведите код позиции с наименьшим остатком в группе <code>t</code>. При равенстве берите последнюю.</td>
+<td><code>3 1 M 1 2 N 2 0 P 1 2</code></td>
+<td><code>P</code></td>
+</tr>
+<tr>
+<td>3. Выведите код и группу первого заказа со значением <code>v</code> не ниже <code>t</code>, независимо от группы. При отсутствии заказа выведите <code>NONE</code>.</td>
+<td><code>3 8 A 1 7 B 3 8 C 1 10</code></td>
+<td><code>B 3</code></td>
+</tr>
+<tr>
+<td>4. Посчитайте грузы со значением <code>v</code> меньше <code>t</code> и укажите код последнего. Если таких нет, выведите <code>0 NONE</code>.</td>
+<td><code>4 4 A 1 4 B 2 2 C 1 3 D 2 9</code></td>
+<td><code>2 C</code></td>
+</tr>
+<tr>
+<td>5. Выведите коды позиций группы <code>t</code> с нулевым остатком в порядке ввода.</td>
+<td><code>4 2 R 2 0 S 1 0 T 2 1 U 2 0</code></td>
+<td><code>R U</code></td>
+</tr>
+<tr>
+<td>6. Выведите код записи, оценка которой ближе всего к <code>t</code>. При равном расстоянии выберите меньшую оценку.</td>
+<td><code>4 10 X 1 12 Y 2 8 Z 1 8 K 3 15</code></td>
+<td><code>Y</code></td>
+</tr>
+<tr>
+<td>7. Сколько разных групп представлено среди записей со значением <code>v</code> не ниже <code>t</code>? Выведите целое число.</td>
+<td><code>4 5 A 1 7 B 2 3 C 1 8 D 3 5</code></td>
+<td><code>2</code></td>
+</tr>
+<tr>
+<td>8. Выведите разность максимального и минимального остатков в группе <code>t</code>. Для пустой группы выведите <code>0</code>.</td>
+<td><code>3 4 A 4 6 B 4 1 C 2 20</code></td>
+<td><code>5</code></td>
+</tr>
+<tr>
+<td>9. Выведите первый и последний коды записей со значением <code>v</code>, равным <code>t</code>. Без совпадений выведите <code>NONE</code>.</td>
+<td><code>4 3 A 1 3 B 2 1 C 5 3 D 2 0</code></td>
+<td><code>A C</code></td>
+</tr>
+<tr>
+<td>10. Сложите остатки по каждой группе. Выведите по возрастанию номера представленных групп с суммой не ниже <code>t</code>.</td>
+<td><code>4 7 A 2 4 B 1 8 C 2 3 D 3 1</code></td>
+<td><code>1 2</code></td>
+</tr>
+<tr>
+<td>11. Выведите максимальное значение группы <code>t</code> и число записей с этим значением. Для пустой группы выведите <code>NONE</code>.</td>
+<td><code>4 5 A 5 8 B 5 8 C 2 9 D 5 2</code></td>
+<td><code>8 2</code></td>
+</tr>
+<tr>
+<td>12. Среди записей вне группы <code>t</code> выберите запись с наибольшим значением. Выведите её группу и код либо <code>NONE</code>.</td>
+<td><code>3 1 X 1 20 Y 3 8 Z 2 8</code></td>
+<td><code>3 Y</code></td>
+</tr>
+<tr>
+<td>13. Выведите в порядке ввода коды позиций группы <code>t</code> с остатком выше среднего по группе. Не округляйте при сравнении.</td>
+<td><code>4 2 X 2 1 Y 2 2 W 1 100 Z 2 2</code></td>
+<td><code>Y Z</code></td>
+</tr>
+<tr>
+<td>14. Упорядочьте записи группы <code>t</code> по ASCII-порядку кодов и выведите коды. Разрешён готовый алгоритм сортировки.</td>
+<td><code>4 1 C 1 2 A 1 7 B 2 1 D 1 0</code></td>
+<td><code>A C D</code></td>
+</tr>
+<tr>
+<td>15. Оставьте записи группы <code>t</code>. Для каждой пары соседей этой последовательности выведите код второй записи, если её значение выше предыдущего.</td>
+<td><code>5 3 A 3 2 B 1 9 C 3 4 D 3 1 E 3 3</code></td>
+<td><code>C E</code></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-7"><h2>7. Проверка решений и типичные ошибки</h2>
+<p>Обращение к <code>items[-1]</code> выходит за границы. В условии с <code>||</code> сначала проверяйте <code>best == -1</code>. Когда левая часть истинна, правая не вычисляется. Проверьте пустой ввод записей и отсутствие выбранной комнаты.</p>
+<p>В образце строки <code>2 4 / A 4 0 / B 4 0</code> дают <code>A 0</code>. С <code>&gt;=</code> получилось бы <code>B 0</code>, что нарушает правило равенства. Добавьте собственную проверку и объясните, ошибку в каком поле или сравнении она обнаруживает.</p>
+</section><section id="section-8"><h2>8. Контрольные вопросы и самопроверка</h2>
+<p><strong>Вопросы для обсуждения</strong></p>
+<ol>
+<li>Почему для кода <code>007</code> опасно выбирать целочисленный тип?</li>
+<li>Если хранить лишь максимальный остаток, каких сведений не хватит для ответа?</li>
+<li>Как отличить два нулевых остатка в комнате от отсутствия её записей?</li>
+<li>Когда сводка устареет, если применить поправку после подсчёта суммы?</li>
+<li>Какая связь нарушится, если отсортировать количества отдельно от записей?</li>
+</ol>
+<p><strong>Короткий тест. Выберите один ответ.</strong></p>
+<ol>
+<li>Какое выражение равно 3 для <code>Item x{&quot;Q7&quot;, 3, 0};</code>? A) <code>x.units</code> B) <code>x.room</code> C) <code>x.code</code></li>
+<li>Что означает <code>best == -1</code>? A) совпадений пока нет B) остаток нулевой C) последний индекс</li>
+<li>Какой цикл позволяет изменить исходную запись? A) <code>for (Item x : items)</code> B) <code>for (const Item&amp; x : items)</code> C) <code>for (Item&amp; x : items)</code></li>
+<li>Что выведет образец при <code>n = 0</code> и <code>target = 1</code>? A) <code>0</code> B) <code>NONE</code> C) <code>1 0</code></li>
+</ol>
+</section><section id="section-9"><h2>9. Требования к результатам работы и критерии оценивания</h2>
+<p>Обязательны упражнения раздела 4, программа для кейса и один индивидуальный вариант. Укажите в отчёте имя, группу, дату, номер варианта, ограничения и обоснование алгоритма. Для каждой программы приложите редактируемый файл <code>.cpp</code> и таблицу испытаний с входом, ожидаемым и фактическим выводом и итогом сравнения. Дополнение выполните в отдельной копии.</p>
+<p><em>Таблица 3. Рекомендуемые критерии оценивания.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Критерий</th>
+<th style="text-align: right;">Баллы</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Описание входа, выхода, границ и решение упражнений</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Типы полей, отбор записей и правило равенства</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Работающая программа для кейса</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Решение варианта и обоснование алгоритма</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Тесты, трассировка и разбор ошибки</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td><strong>Итого</strong></td>
+<td style="text-align: right;"><strong>10</strong></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-10"><h2>10. Ответы и указания для самопроверки</h2>
+<ol>
+<li><strong>B.</strong> Второе объявленное поле — <code>room</code>.</li>
+<li><strong>A.</strong> Здесь −1 отличается от любого допустимого индекса.</li>
+<li><strong>C.</strong> Изменяемая ссылка позволяет менять сам элемент.</li>
+<li><strong>B.</strong> Цикл не выполняется, лидер не выбран.</li>
+</ol>
+<p><strong>4.1.</strong> Индексы начинаются с нуля. После шагов получаем <code>0, 0, 0</code>. Итог <code>A 0</code>.</p>
+<p><strong>4.2.</strong> Цикл менял копии. Запись <code>Item&amp; item</code> даёт ссылку на очередной элемент.</p>
+<p><strong>4.3.</strong> При <code>&gt;=</code> вместо <code>&gt;</code> равное количество обновляет <code>best</code>. Ответ <code>C 0</code>.</p>
+</section><section id="references"><h2>Список использованной литературы</h2>
+<p><a id="ref-1"></a>[1] O. R. Yalgʻashev, E. Sh. Mamayev, <em>Dasturlash I, II-qism fanining oʻquv dasturi</em>. Samarqand, 2026. M13, A17.</p>
+<p><a id="ref-2"></a>[2] Sh. A. Nazirov, R. V. Qobulov, M. R. Babajanov, <em>C va C++ TILI</em>. Toshkent, TATU, 2012. § 4.1–4.2. <a href="https://library-samdukf.uz/wp-content/uploads/2022/12/C-va-C-TILI-oquv-qollanma-A.XAydarov.pdf">Учебное пособие</a>.</p>
+<p><a id="ref-3"></a>[3] ISO/IEC JTC1/SC22/WG21, <em>Working Draft, Standard for Programming Language C++</em>, N4659, 2017, <a href="https://timsong-cpp.github.io/cppwp/n4659/class.mem">“Class members”</a>.</p>
+</section><nav class="lab-neighbours" aria-label="Практическая работа"><a href="../A16/index_ru.html">← A16 · Символы и строки</a><a href="../A18/index_ru.html">A18 · Копирование и ссылки →</a></nav></article></div></main><footer><div class="wrap"><span>Программирование I</span><a href="../index_ru.html">Все практические работы</a></div></footer><button class="to-top" title="Наверх" aria-label="Наверх" hidden>↑</button></body></html>

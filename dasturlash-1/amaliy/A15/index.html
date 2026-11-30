@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>A15-amaliy iş. Saralaş algoritmlarini qöllaş va ularning natijalarini taqqoslaşga oid misollar</title><link rel="stylesheet" href="../../../css/style.css"><link rel="stylesheet" href="../../../dasturlash-1/amaliy/practice.css"><script defer src="../../../js/main.js"></script></head>
+<body><a class="skip" href="#main">Mazmunga ötiş</a><div class="read-progress" aria-hidden="true"></div><header class="top"><div class="top-in"><a class="brand" href="../../../index.html"><img class="brand-logo" src="../../../assets/samdu-logo.png" width="48" height="48" alt=""><span>Samarqand davlat universiteti</span></a><a class="home-link" href="../index.html">← Barça amaliy işlar</a><div class="right"><button class="toc-toggle" data-toc-toggle aria-controls="contents" aria-expanded="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m3-12h5m-5 4h5m-5 4h3"/></svg><span>Mundarija</span></button><div class="controls"><div class="font-tools" role="group" aria-label="Matn ölçami">
+<button data-size="-2" title="Matnni kiçraytiriş">A−</button><button data-size="0" title="Odatiy ölçam">A</button><button data-size="2" title="Matnni kattalaştiriş">A+</button></div>
+<button class="theme" aria-pressed="false" aria-label="Tun rejimi" title="Tun rejimi"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14A8 8 0 0110 4a8.5 8.5 0 1010 10z"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<div class="langs" aria-label="Til"><a lang="uz" hreflang="uz" href="index.html" aria-current="page">UZ</a><a lang="ru" hreflang="ru" href="index_ru.html" >RU</a></div></div></div></div></header>
+<main id="main" class="wrap practice-main"><div class="chapter-hero practical-cover"><p class="eyebrow">Amaliy iş A15</p><h1>Saralaş algoritmlarini qöllaş va ularning natijalarini taqqoslaşga oid misollar</h1><div class="resource-actions"><a download href="A15.uz-ru.docx">Word faylini yuklab oliş</a><a href="../../../maruza11/index.html#interactive-lab">11-ma’ruzaning interaktiv maşqi</a></div></div><div class="reading-layout"><aside id="contents" class="toc"><div class="toc-head"><b>Mundarija</b><button data-toc-close aria-label="Yopiş">×</button></div><nav aria-label="Mundarija"><a href="#plan" data-spy="plan">Iş rejasi</a><a href="#section-1" data-spy="section-1">1. Işning maqsadi va kutiladigan natijalar</a><a href="#section-2" data-spy="section-2">2. Qisqaça nazariy ma’lumot</a><a href="#section-3" data-spy="section-3">3. Namunaviy masalalar tahlili</a><a href="#section-4" data-spy="section-4">4. Öquv maşqlari</a><a href="#section-5" data-spy="section-5">5. Amaliy vaziyatli topşiriq</a><a href="#section-6" data-spy="section-6">6. Mustaqil iş uçun topşiriqlar</a><a href="#section-7" data-spy="section-7">7. Yeçimlarni tekşiriş va odatiy xatolar</a><a href="#section-8" data-spy="section-8">8. Nazorat savollari va özini tekşiriş</a><a href="#section-9" data-spy="section-9">9. Topşiriladigan natijalar va baholaş mezonlari</a><a href="#section-10" data-spy="section-10">10. Özini tekşiriş uçun javoblar va körsatmalar</a><a href="#references" data-spy="references">Foydalanilgan adabiyotlar</a></nav></aside><div class="scrim" hidden></div><article class="textbook practical-text">
+<p>Bir xil röyxatni saralagan ikki dastur bir xil javob çiqarib, turli miqdorda iş bajarişi mumkin. Qiymatlar tartibini ham, qaysi amal sanalayotganini ham oldindan belgilang.</p>
+<section id="plan"><h2>Iş rejasi</h2>
+<ol>
+<li>Saralaş kaliti, yönaliş va tenglikni aniqlaş.</li>
+<li>Tanlaş va kiritiş bilan saralaşni ikkita nusxada bajariş.</li>
+<li>Oraliq holat, yakuniy tartib hamda taqqoslaşlar sonini tekşiriş.</li>
+</ol>
+</section><section id="section-1"><h2>1. Işning maqsadi va kutiladigan natijalar</h2>
+<p>Massivdagi qiymatlarni mustaqil tartiblang va ikki algoritmning natijasini soliştiring. A12 va A14 dan indeks, massivdan ötiş va tartiblangan ketma-ketlik tuşunçalari kerak. <a href="#ref-1">[1]</a></p>
+<ul>
+<li>ikki algoritm uçun bir xil kirişni saqlaysiz;</li>
+<li>har qadamda qaysi qism saralanganini belgilaysiz;</li>
+<li>yakuniy natijada tartibni va takrorlar soni saqlanganini tekşirasiz.</li>
+</ul>
+</section><section id="section-2"><h2>2. Qisqaça nazariy ma’lumot</h2>
+<p>Tanlaş orqali saralaşda <code>i</code> dan oxirigaça eng kiçik element izlanadi. Uni <code>i</code> örniga almaştirganda bir pozitsiya yakuniy örnini oladi. <code>n</code> element uçun kalitlarni soliştiriş soni <code>(n−1)+(n−2)+…+1</code>, ya’ni <code>n(n−1)/2</code>. Teng qiymatlarni uzoqdan almaştiriş ularning dastlabki örnini özgartirişi mumkin. <a href="#ref-3">[3]</a></p>
+<p>Kiritiş usulida çap taraf tartiblangan. Navbatdagi <code>value</code> vaqtinça saqlanadi. Undan katta qöşnilar öngga siljitiladi, böş öringa <code>value</code> yoziladi. Qat’iy <code>&gt;</code> teng elementni siljitmaydi. Allaqaçon tartiblangan massivda har yangi element uçun bitta qiymat taqqoslanadi. Nazirov va hammualliflar 3.5-bölimda saralaşning yana bir usulida tayanç element yordamida röyxatni qismlarga ajratadilar. Bu işda esa har qadamda tayyor bölgan qismni bevosita kuzatamiz. <a href="#ref-2">[2]</a> <a href="#ref-3">[3]</a></p>
+<p>1-rasmda ajratuvçi tik çiziq tartiblangan qismning oxirini körsatadi.</p>
+<p><img src="figures/insert.uz.svg" alt="Har kiritişdan söng tartiblangan qism." /></p>
+<p><em>1-rasm. Har kiritişdan söng tartiblangan qism.</em></p>
+</section><section id="section-3"><h2>3. Namunaviy masalalar tahlili</h2>
+<h3 id="bir-royxat-ikki-hisoblagic">3.1. Bir röyxat, ikki hisoblagiç</h3>
+<p>Birinçi son <code>n</code> (1–100), keyin −1000…1000 oraliğidagi <code>n</code> ta butun son beriladi. Birinçi satrga kamaymaydigan qiymatlarni, ikkinçisiga tanlaş va kiritiş usullarida bajarilgan qiymat taqqoslaşlari sonini yozing. Bitta böş joy ajratkiç bölsin. Sikl va indeks tekşiruvlari hisobga kirmaydi.</p>
+<p>Ikkala saralaş ham aynan bir xil kirişdan boşlanadi. Kiritişda sanoq qiymatlar soliştirilişidan bevosita oldin oşiriladi. Teng yoki kiçik qöşnida töxtaşga sabab bölgan taqqoslaş ham hisoblanadi.</p>
+<p><strong>Töliq C++17 dasturi.</strong> <a href="examples/sort_compare.cpp">Manba fayli</a></p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+#include &lt;utility&gt;
+#include &lt;vector&gt;
+
+int selectionSort(std::vector&lt;int&gt;&amp; a) {
+    int comparisons = 0;
+    int n = static_cast&lt;int&gt;(a.size());
+    for (int i = 0; i + 1 &lt; n; ++i) {
+        int best = i;
+        for (int j = i + 1; j &lt; n; ++j) {
+            ++comparisons;
+            if (a[j] &lt; a[best]) best = j;
+        }
+        if (best != i) std::swap(a[i], a[best]);
+    }
+    return comparisons;
+}
+
+int insertionSort(std::vector&lt;int&gt;&amp; a) {
+    int comparisons = 0;
+    for (int i = 1; i &lt; static_cast&lt;int&gt;(a.size()); ++i) {
+        int value = a[i];
+        int j = i;
+        while (j &gt; 0) {
+            ++comparisons;
+            if (a[j - 1] &lt;= value) break;
+            a[j] = a[j - 1];
+            --j;
+        }
+        a[j] = value;
+    }
+    return comparisons;
+}
+
+int main() {
+    int n = 0;
+    std::cin &gt;&gt; n;
+    std::vector&lt;int&gt; first(n);
+    for (int&amp; value : first) std::cin &gt;&gt; value;
+    std::vector&lt;int&gt; second = first;
+    int selectCount = selectionSort(first);
+    int insertCount = insertionSort(second);
+    if (first != second) return 1;
+    for (int i = 0; i &lt; n; ++i) {
+        if (i != 0) std::cout &lt;&lt; ' ';
+        std::cout &lt;&lt; first[i];
+    }
+    std::cout &lt;&lt; '\n' &lt;&lt; selectCount &lt;&lt; ' ' &lt;&lt; insertCount &lt;&lt; '\n';
+}
+</code></pre>
+<p><strong>Kiriş</strong></p>
+<pre><code class="language-text">5
+4 1 3 2 5
+</code></pre>
+<p><strong>Kutiladigan çiqiş</strong></p>
+<pre><code class="language-text">1 2 3 4 5
+10 7
+</code></pre>
+<p>Tanlaşda 4 + 3 + 2 + 1 = 10 ta soliştiriş bor. Kiritişda qöşnilar navbati bilan 1, 2, 3 va 1 martadan soliştiriladi. Yiğindi 7.</p>
+</section><section id="section-4"><h2>4. Öquv maşqlari</h2>
+<p><strong>4.1.</strong> <code>3 1 2</code> da tanlaşning birinçi yuritişidan keyingi qatorni yozing.</p>
+<p><strong>4.2.</strong> Ikki teng 2 ni <code>2a, 2b</code> deb belgilang. <code>2a 2b 1</code> ni tanlaş usulida saralang. Tenglik tartibi saqlanadimi?</p>
+<p><strong>4.3.</strong> Hisoblagiçni <code>break</code> dan keyingi siljitişga qöyiş nimani sanaydi?</p>
+</section><section id="section-5"><h2>5. Amaliy vaziyatli topşiriq</h2>
+<p><strong>Poyga natijalari.</strong> Kotib har bir yuguruvçining vaqtini butun sekundda yozadi. <code>n</code> (1–100), keyin <code>n</code> ta vaqt (1–1000 s) kiritiladi. Vaqti kiçik iştirokçi oldinga ötadi. Teng vaqtga ega iştirokçilar avvalgi tartibda qolsin. Çiqişda bitta satrga iştirokçilarning 1 dan boşlanuvçi dastlabki raqamlarini yozing. Bir xil vaqtlar yolğiz raqam bilan almaştirilmaydi.</p>
+<p>Majburiy: raqamlar röyxatining ikki nusxasini yarating. Tanlaşda vaqti teng bölsa kiçik raqamni tanlang; kiritişda ham ayni qoida işlasin. Ikkala röyxat aynan mosligi va har bir raqam bir marta çiqqanini tekşiring. Ixtiyoriy: ikkinçi satrda saralangan vaqtlarni ham çiqaring.</p>
+<p><em>1-jadval. Vaziyatli topşiriq sinovlari. ↵ yangi satrni, ∅ böş satrni bildiradi.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Kiriş</th>
+<th>Kutiladigan çiqiş</th>
+<th>Nima sinaladi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>4</code> ↵ <code>19 17 19 16</code></td>
+<td><code>4 2 1 3</code></td>
+<td>Takrorni ajratiş</td>
+</tr>
+<tr>
+<td><code>1</code> ↵ <code>24</code></td>
+<td><code>1</code></td>
+<td>Bitta iştirokçi</td>
+</tr>
+<tr>
+<td><code>3</code> ↵ <code>20 20 20</code></td>
+<td><code>1 2 3</code></td>
+<td>Hamma vaqt teng</td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-6"><h2>6. Mustaqil iş uçun topşiriqlar</h2>
+<p>Har bir variantda <code>n</code> (1–100), keyin <code>n</code> ta butun qiymat (−100…100) beriladi. Ikkita nusxani tanlaş va kiritiş bilan saralang. Agar maxsus qoida bölmasa, ösuvçi tartib (kiçikdan kattaga) amal qiladi. Satrdagi ajratkiç bitta böş joy. Barça elementlarni, şuningdek takrorlarni saqlang. Tartibni standart saralaş funksiyasisiz hosil qiling.</p>
+<p>Belgilangan bitta variantni bajaring. Namunadan taşqari çegaraviy va özingiz tanlagan yana bitta sinov tuzing. Har birining kutiladigan javobini kodni işga tuşirişdan oldin yozing.</p>
+<p><em>2-jadval. Individual variantlar. ↵ yangi satrni, ∅ böş satrni bildiradi.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>№ va vazifa</th>
+<th>Namuna kirişi</th>
+<th>Kutiladigan çiqiş</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1. Oşxona patnislarining massalarini ösuvçi tartibda çiqaring.</td>
+<td><code>5</code> ↵ <code>18 11 18 9 12</code></td>
+<td><code>9 11 12 18 18</code></td>
+</tr>
+<tr>
+<td>2. Musobaqa ballarini kattadan kiçikka çiqaring.</td>
+<td><code>5</code> ↵ <code>4 8 4 6 9</code></td>
+<td><code>9 8 6 4 4</code></td>
+</tr>
+<tr>
+<td>3. Kalibrlaş xatolarini mutlaq qiymati böyiça ösuvçi tartibda, tenglikda kiçik sonni oldin yozing.</td>
+<td><code>5</code> ↵ <code>2 -1 -2 0 1</code></td>
+<td><code>0 -1 1 -2 2</code></td>
+</tr>
+<tr>
+<td>4. Yuk kodlarining juftlarini avval, toqlarini söng çiqaring. Guruhda qiymat ösa borsin.</td>
+<td><code>5</code> ↵ <code>5 2 7 4 3</code></td>
+<td><code>2 4 3 5 7</code></td>
+</tr>
+<tr>
+<td>5. Avval toq inventar raqamlarini, söng juftlarini çiqaring. Har guruhda kattadan kiçikka.</td>
+<td><code>5</code> ↵ <code>8 1 5 4 2</code></td>
+<td><code>5 1 8 4 2</code></td>
+</tr>
+<tr>
+<td>6. Manfiy bölmagan röyxat kodlarida oxirgi raqam ösib borsin. Tenglikda sonning özi ösa borsin.</td>
+<td><code>5</code> ↵ <code>21 32 11 14 10</code></td>
+<td><code>10 11 21 32 14</code></td>
+</tr>
+<tr>
+<td>7. Haroratlarni 20 °C ga yaqinligiga qarab, tenglikda kiçik qiymatdan boşlab çiqaring.</td>
+<td><code>5</code> ↵ <code>23 19 18 20 21</code></td>
+<td><code>20 19 21 18 23</code></td>
+</tr>
+<tr>
+<td>8. Birinçi satrga tartiblangan röyxatni, ikkinçisiga eng kiçik va eng katta qiymatning farqini (katta minus kiçik) yozing.</td>
+<td><code>4</code> ↵ <code>6 -2 8 5</code></td>
+<td><code>-2 5 6 8</code> ↵ <code>10</code></td>
+</tr>
+<tr>
+<td>9. Buyurtma summalarini saralang. Ikkinçi satrda eng kiçik summa neça marta uçraganini yozing.</td>
+<td><code>5</code> ↵ <code>3 7 3 4 3</code></td>
+<td><code>3 3 3 4 7</code> ↵ <code>3</code></td>
+</tr>
+<tr>
+<td>10. Fayl hajmlarini saralang va ikkinçi satrga turli qiymatlar sonini yozing.</td>
+<td><code>5</code> ↵ <code>2 8 5 2 8</code></td>
+<td><code>2 2 5 8 8</code> ↵ <code>3</code></td>
+</tr>
+<tr>
+<td>11. Uzunliklarni saralang va ikkinçi satrga quyi mediana (nol asosli <code>(n−1)/2</code> indeks, butun böliş) ni yozing.</td>
+<td><code>4</code> ↵ <code>9 3 4 5</code></td>
+<td><code>3 4 5 9</code> ↵ <code>4</code></td>
+</tr>
+<tr>
+<td>12. Natijalarni kamayuvçi tartibda çiqaring. Ikkinçi satrda eng yuqori ball neçta ekanini yozing.</td>
+<td><code>5</code> ↵ <code>6 9 3 9 8</code></td>
+<td><code>9 9 8 6 3</code> ↵ <code>2</code></td>
+</tr>
+<tr>
+<td>13. Har bir ölçovning dastlabki raqamini (1 dan) çiqaring. Kiçik ölçov oldin, tenglikda ilgari olingani oldin.</td>
+<td><code>4</code> ↵ <code>5 2 5 1</code></td>
+<td><code>4 2 1 3</code></td>
+</tr>
+<tr>
+<td>14. Iştirokçi raqamlarini (1 dan) ball kamayişi böyiça çiqaring. Tenglikda kiçik raqam ustun.</td>
+<td><code>4</code> ↵ <code>5 2 5 1</code></td>
+<td><code>1 3 2 4</code></td>
+</tr>
+<tr>
+<td>15. Kelgan röyxatni saralang. Ikkinçi satrga dastlabki röyxatdan qiymati farq qilgan pozitsiyalar sonini yozing.</td>
+<td><code>5</code> ↵ <code>2 1 2 4 3</code></td>
+<td><code>1 2 2 3 4</code> ↵ <code>4</code></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-7"><h2>7. Yeçimlarni tekşiriş va odatiy xatolar</h2>
+<p>Birinçi usul işlagan massiv ikkinçi usulga uzatilsa, tajriba allaqaçon saralangan qiymatlardan boşlanadi. Asl nusxani saqlang va ikkala hisoblagiçni noldan boşlang.</p>
+<p>Bitta element, teskari tartib va barça qiymat teng holatlarni sinang. Öz sinovingizda kamida bitta takror işlating. Natijada har qiymat dastlabki miqdorda qatnaşganini tekşiring; faqat min va maksni soliştiriş yetmaydi.</p>
+</section><section id="section-8"><h2>8. Nazorat savollari va özini tekşiriş</h2>
+<p><strong>Oçiq savollar</strong></p>
+<ol>
+<li>Saralaşdan keyin element yöqolmaganini qanday isbotlaysiz?</li>
+<li>Qaysi qism tanlaşda doim yakuniy örnida?</li>
+<li>Nima uçun kiritişda joriy qiymatni saqlaymiz?</li>
+<li>Qaysi kirişda kiritiş kam soliştiriş qiladi?</li>
+<li>Teng vaqtlarda raqamni soliştiriş qanday noaniqlikni bartaraf etadi?</li>
+</ol>
+<p><strong>Qisqa test. Bitta javobni tanlang.</strong></p>
+<ol>
+<li>4 elementda tanlaş taqqoslaşlari? A) 3 · B) 6 · C) 12</li>
+<li>Qaysi körinişda kiritiş qiymatni siljitmaydi? A) 1 2 3 · B) 3 2 1 · C) 3 1 2</li>
+<li>N = 1 da taqqoslaşlar soni? A) 2 · B) 1 · C) 0</li>
+<li>Barqaror saralaşda teng kalitlar qanday joylaşadi? A) teskari · B) kirgan tartibda · C) ixtiyoriy</li>
+</ol>
+</section><section id="section-9"><h2>9. Topşiriladigan natijalar va baholaş mezonlari</h2>
+<p>Majburiy işga 4-bölim maşqlari, 5-bölimdagi dastur va 6-bölimdan bitta variant kiradi. Hisobotda ism-familiya, guruh, sana, variant raqami, ma’lumotlar çegarasi va algoritm tanlovi körsatilsin. Har bir dastur uçun tahrirlanadigan <code>.cpp</code> fayli va sinov jadvalini topşiring. Jadvalga kiriş, kutiladigan çiqiş, haqiqiy çiqiş va ularning mosligini kiriting. Ixtiyoriy kengaytma alohida nusxada bajariladi.</p>
+<p><em>3-jadval. Tavsiya etilgan baholaş mezonlari.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Mezon</th>
+<th style="text-align: right;">Ball</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Kiriş-çiqiş tavsifi, çegaralar va maşqlar</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Saralaş qadamlarini va taqqoslaşlarni izohlaş</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Vaziyatli topşiriq talablariga mos dastur</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Individual variant va algoritm tanlovining asosi</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Sinovlar, kuzatuv jadvali va xato tahlili</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td><strong>Jami</strong></td>
+<td style="text-align: right;"><strong>10</strong></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-10"><h2>10. Özini tekşiriş uçun javoblar va körsatmalar</h2>
+<ol>
+<li><strong>B.</strong> 3 + 2 + 1 = 6.</li>
+<li><strong>A.</strong> Har yangi qiymat tayyor qismning oxiriga töğri keladi.</li>
+<li><strong>C.</strong> Soliştiriladigan juftlik yöq.</li>
+<li><strong>B.</strong> Barqarorlik teng kalitlarning nisbiy tartibini saqlaydi.</li>
+</ol>
+<p><strong>4.1.</strong> 1, 3, 2. Birinçi pozitsiya yakunlandi.</p>
+<p><strong>4.2.</strong> Eng kiçik 1 va 2a örin almaşsa 1, 2b, 2a bölib qoladi.</p>
+<p><strong>4.3.</strong> Faqat siljitişlar sanaladi. Yakunlovçi taqqoslaş qolib ketadi.</p>
+</section><section id="references"><h2>Foydalanilgan adabiyotlar</h2>
+<p><a id="ref-1"></a>[1] O. R. Yalgʻashev, E. Sh. Mamayev, <em>Dasturlash I, II-qism fanining oʻquv dasturi</em>. Samarqand, 2026. M11, A15.</p>
+<p><a id="ref-2"></a>[2] Sh. A. Nazirov, R. V. Qobulov, M. R. Babajanov, <em>C va C++ TILI</em>. Toshkent, TATU, 2012. § 3.5. <a href="https://library-samdukf.uz/wp-content/uploads/2022/12/C-va-C-TILI-oquv-qollanma-A.XAydarov.pdf">Öquv qöllanma</a>.</p>
+<p><a id="ref-3"></a>[3] P. E. Black, “selection sort,” 2022, and “insertion sort,” 2023, <em>Dictionary of Algorithms and Data Structures</em>, NIST. <a href="https://xlinux.nist.gov/dads/HTML/selectionSort.html">Selection sort</a> · <a href="https://xlinux.nist.gov/dads/HTML/insertionSort.html">Insertion sort</a>.</p>
+</section><nav class="lab-neighbours" aria-label="Amaliy iş"><a href="../A14/index.html">← A14 · Çiziqli va binar qidiriş</a><a href="../A16/index.html">A16 · Belgilar va satrlar →</a></nav></article></div></main><footer><div class="wrap"><span>Dasturlaş I</span><a href="../index.html">Barça amaliy işlar</a></div></footer><button class="to-top" title="Yuqoriga" aria-label="Yuqoriga" hidden>↑</button></body></html>

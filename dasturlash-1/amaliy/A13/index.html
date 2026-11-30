@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="color-scheme" content="light dark"><title>A13-amaliy iş. Ikki ölçamli massivlar va matritsalar ustida amallar bajarişga oid misollar</title><link rel="stylesheet" href="../../../css/style.css"><link rel="stylesheet" href="../../../dasturlash-1/amaliy/practice.css"><script defer src="../../../js/main.js"></script></head>
+<body><a class="skip" href="#main">Mazmunga ötiş</a><div class="read-progress" aria-hidden="true"></div><header class="top"><div class="top-in"><a class="brand" href="../../../index.html"><img class="brand-logo" src="../../../assets/samdu-logo.png" width="48" height="48" alt=""><span>Samarqand davlat universiteti</span></a><a class="home-link" href="../index.html">← Barça amaliy işlar</a><div class="right"><button class="toc-toggle" data-toc-toggle aria-controls="contents" aria-expanded="true"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m3-12h5m-5 4h5m-5 4h3"/></svg><span>Mundarija</span></button><div class="controls"><div class="font-tools" role="group" aria-label="Matn ölçami">
+<button data-size="-2" title="Matnni kiçraytiriş">A−</button><button data-size="0" title="Odatiy ölçam">A</button><button data-size="2" title="Matnni kattalaştiriş">A+</button></div>
+<button class="theme" aria-pressed="false" aria-label="Tun rejimi" title="Tun rejimi"><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14A8 8 0 0110 4a8.5 8.5 0 1010 10z"/></svg><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg></button>
+<div class="langs" aria-label="Til"><a lang="uz" hreflang="uz" href="index.html" aria-current="page">UZ</a><a lang="ru" hreflang="ru" href="index_ru.html" >RU</a></div></div></div></div></header>
+<main id="main" class="wrap practice-main"><div class="chapter-hero practical-cover"><p class="eyebrow">Amaliy iş A13</p><h1>Ikki ölçamli massivlar va matritsalar ustida amallar bajarişga oid misollar</h1><div class="resource-actions"><a download href="A13.uz-ru.docx">Word faylini yuklab oliş</a><a href="../../../maruza11/index.html#interactive-lab">11-ma’ruzaning interaktiv maşqi</a></div></div><div class="reading-layout"><aside id="contents" class="toc"><div class="toc-head"><b>Mundarija</b><button data-toc-close aria-label="Yopiş">×</button></div><nav aria-label="Mundarija"><a href="#plan" data-spy="plan">Iş rejasi</a><a href="#section-1" data-spy="section-1">1. Işning maqsadi va kutiladigan natijalar</a><a href="#section-2" data-spy="section-2">2. Qisqaça nazariy ma’lumot</a><a href="#section-3" data-spy="section-3">3. Namunaviy masala tahlili</a><a href="#section-4" data-spy="section-4">4. Öquv maşqlari</a><a href="#section-5" data-spy="section-5">5. Amaliy vaziyatli topşiriq</a><a href="#section-6" data-spy="section-6">6. Mustaqil iş uçun topşiriqlar</a><a href="#section-7" data-spy="section-7">7. Yeçimlarni tekşiriş va odatiy xatolar</a><a href="#section-8" data-spy="section-8">8. Nazorat savollari va özini tekşiriş</a><a href="#section-9" data-spy="section-9">9. Topşiriladigan natijalar va baholaş mezonlari</a><a href="#section-10" data-spy="section-10">10. Özini tekşiriş uçun javoblar va körsatmalar</a><a href="#references" data-spy="references">Foydalanilgan adabiyotlar</a></nav></aside><div class="scrim" hidden></div><article class="textbook practical-text">
+<p>Ikki satr va uçta ustundan iborat jadvalni aylantirganda oltita son saqlanadi, lekin natija uçta satrga joylaşadi. Sonning yangi koordinatalarini uning eski örnidan topiş mumkin.</p>
+<section id="plan"><h2>Iş rejasi</h2>
+<ol>
+<li>Satr va ustun indekslarini ajratiş.</li>
+<li>Içma-iç sikllar bilan matritsani aylanib çiqiş.</li>
+<li>Transponirlaş, yiğindilar va maxsus ölçamlarni tekşiriş.</li>
+</ol>
+</section><section id="section-1"><h2>1. Işning maqsadi va kutiladigan natijalar</h2>
+<p>Bir ölçamli massivdagi indeks va siklni ikki mustaqil ölçam uçun qöllang. <a href="#ref-1">[1]</a></p>
+<ul>
+<li><code>a[i][j]</code> ni satr hamda ustun bilan boğlaysiz.</li>
+<li>Töğri törtburçak matritsa ölçamlarini tekşirasiz.</li>
+<li>Qoida asosida satr, ustun va diagonal böyiça hisob yuritasiz.</li>
+</ul>
+</section><section id="section-2"><h2>2. Qisqaça nazariy ma’lumot</h2>
+<p><code>int a[10][10]{};</code> har biri 10 ta butun sondan iborat 10 ta satrni yaratadi. Bu işda haqiqiy ölçam r×c alohida kiritiladi. Işçi katak uçun 0 ≤ i &lt; r va 0 ≤ j &lt; c. <a href="#ref-2">[2]</a></p>
+<p>Içma-iç siklning taşqi indeksi satrni, içkisi ustunni bildirsa, kirişdagi sonlar satrma-satr joylaşadi. <code>a[i][j]</code> va <code>a[j][i]</code> turli katakni belgilaşi mumkin. Kvadrat bölmagan matritsada almaştirilgan indeks işçi sohadan ham çiqişi mumkin. <a href="#ref-3">[3]</a></p>
+<p>1-rasmda 7 qiymati (1,0) dan (0,1) ga ötadi. Matritsani transponirlaşda har bir (i,j) katak (j,i) ga köçadi. Faqat natijani çiqariş kerak bölsa, butun ikkinçi matritsani yaratiş şart emas.</p>
+<p><img src="figures/trace.uz.svg" alt="Ikki satrli kirişda (1,0) dagi 7 uç satrli natijada (0,1) da turadi." /></p>
+<p><em>1-rasm. Töğri törtburçak matritsani transponirlaş.</em></p>
+</section><section id="section-3"><h2>3. Namunaviy masala tahlili</h2>
+<h3 id="satr-va-ustunlarni-almastiris">3.1. Satr va ustunlarni almaştiriş</h3>
+<p>r c (1…10) va r satrda c tadan butun son −50…50 beriladi. Çiqişda c satr bölsin, har birida r son. Bitta böş joy bilan ajrating, ölçamni çiqarmang.</p>
+<p>Kirişni avval satrlar böyiça öqing. Natijani yozişda j ustunni tanlaydi, i esa şu ustun böylab yuradi. Demak, har bir asl ustun bitta çiqiş satrini beradi.</p>
+<p><strong>Töliq dastur.</strong> <a href="examples/transpose.cpp">Manba fayli</a></p>
+<pre><code class="language-cpp">#include &lt;iostream&gt;
+
+int main() {
+    int rows = 0, cols = 0;
+    int a[10][10]{};
+    std::cin &gt;&gt; rows &gt;&gt; cols;
+    for (int i = 0; i &lt; rows; ++i)
+        for (int j = 0; j &lt; cols; ++j)
+            std::cin &gt;&gt; a[i][j];
+
+    for (int j = 0; j &lt; cols; ++j) {
+        for (int i = 0; i &lt; rows; ++i) {
+            if (i &gt; 0) std::cout &lt;&lt; ' ';
+            std::cout &lt;&lt; a[i][j];
+        }
+        std::cout &lt;&lt; '\n';
+    }
+}
+</code></pre>
+<p>Yiğiş va işga tuşiriş uçun PowerShell terminalini manba fayli turgan papkada oçing.</p>
+<pre><code class="language-powershell">g++ -std=c++17 -Wall -Wextra -pedantic transpose.cpp -o transpose.exe
+.\transpose.exe
+</code></pre>
+<p><strong>Namuna kiriş</strong></p>
+<pre><code class="language-text">2 3
+2 -1 4
+7 0 3
+</code></pre>
+<p><strong>Kutiladigan çiqiş</strong></p>
+<pre><code class="language-text">2 7
+-1 0
+4 3
+</code></pre>
+<p><strong>Qölda tekşiriş.</strong> j=0 bölganda a[0][0] va a[1][0] olinadi: 2, 7. j=1 da −1, 0, j=2 da 4, 3 çiqadi. Natija 3×2.</p>
+</section><section id="section-4"><h2>4. Öquv maşqlari</h2>
+<ol>
+<li>1×3 jadvalda <code>5 0 -1</code> ni transponirlang. Çiqiş satrlarini yozing.</li>
+<li>2×3 jadvalda (1,2) qiymatini qaysi natija katagida körasiz?</li>
+<li>Taşqi sikl ham, içki sikl ham rows gaça yursa, 2×3 jadvalda qaysi ustun yöqoladi?</li>
+</ol>
+</section><section id="section-5"><h2>5. Amaliy vaziyatli topşiriq</h2>
+<p><strong>Ombordagi özgarişlar jadvali.</strong> Omborçi r ta omborning c kun böyiça sof özgarişlarini qayd etadi (butun dona, qaytiş ham mumkin). Kiriş r c, 1…10, söng r satrda c tadan −50…50 butun qiymat.</p>
+<p>Bitta satrda eng katta yiğindili satr indeksi va yiğindisi, söng eng katta yiğindili ustun indeksi va yiğindisi çiqsin. Hisob 0 dan. Tenglikda kiçik indeks tanlanadi. Hammasi manfiy bölişi mumkin.</p>
+<p>Satr va ustun yiğindilarini qölda ikki alohida röyxatga yozing. Har bir röyxatda birinçi haqiqiy yiğindini boşlanğiç eng yaxşi deb oling. Qabul uçun törtta natija 1-jadvalga aynan mos bölsin.</p>
+<p><em>1-jadval. Amaliy vaziyatni tekşiriş. Kiriş yoki çiqişdagi / belgisi yangi satrni bildiradi.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Kiriş</th>
+<th>Kutiladigan çiqiş</th>
+<th>Sinov maqsadi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>2 3 / 3 -1 0 / 1 2 4</code></td>
+<td><code>1 7 0 4</code></td>
+<td>Ustunlarda tenglik</td>
+</tr>
+<tr>
+<td><code>2 2 / -5 -1 / -2 -4</code></td>
+<td><code>0 -6 1 -5</code></td>
+<td>Manfiy va teng satrlar</td>
+</tr>
+<tr>
+<td><code>1 1 / 0</code></td>
+<td><code>0 0 0 0</code></td>
+<td>Bitta nol katak</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Ixtiyoriy iş.</strong> Kattaroq indeksni tanlaş qoidasini qöllang. Birinçi va ikkinçi sinovdagi özgaradigan maydonlarni ayting.</p>
+</section><section id="section-6"><h2>6. Mustaqil iş uçun topşiriqlar</h2>
+<p><strong>Majburiy iş.</strong> Barça variantlarda r c (1…10), söng butun qiymatlar (−50…50) satrma-satr kiritiladi. Indekslar 0 dan. Bir satrga bir neça natija çiqarilsa, orasida bittadan böş joy qoldiring. Matritsa natijasida har bir satr alohida çiqadi, ölçam qayta yozilmaydi. Kvadrat deyilsa r=c.</p>
+<p><em>2-jadval. Individual variantlar. Namunada / yangi satrni bildiradi.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th style="text-align: right;">№</th>
+<th>Şart va natija</th>
+<th>Kiriş → çiqiş</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: right;">1</td>
+<td>Har satrning yiğindisini bitta satrda çiqaring.</td>
+<td><code>2 3 / 1 2 -1 / 4 0 5</code> → <code>2 9</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">2</td>
+<td>Har ustundagi manfiy sonlar miqdorini bitta satrda çiqaring.</td>
+<td><code>2 3 / -1 2 -2 / 3 -4 -1</code> → <code>1 1 2</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">3</td>
+<td>Eng katta element koordinatalarini çiqaring. Tenglikda birinçi satr, keyin kiçik ustun tanlanadi.</td>
+<td><code>2 3 / 1 8 8 / 8 3 0</code> → <code>0 1</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">4</td>
+<td>Har satrni teskari tartibda çop eting.</td>
+<td><code>2 3 / 1 2 3 / 7 8 9</code> → <code>3 2 1 / 9 8 7</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">5</td>
+<td>Satrlarning tartibini teskarilang, satr içidagi tartibni saqlang.</td>
+<td><code>2 2 / 2 4 / 3 5</code> → <code>3 5 / 2 4</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">6</td>
+<td>Taşqi çegaradagi barça kataklarning yiğindisi. Burçaklarni faqat bir marta sanang.</td>
+<td><code>3 3 / 1 2 3 / 4 20 6 / 7 8 9</code> → <code>40</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">7</td>
+<td>Har satrdagi eng kiçik qiymatlarni bir satrda çiqaring.</td>
+<td><code>2 3 / 4 -1 6 / 2 2 9</code> → <code>-1 2</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">8</td>
+<td><code>i+j</code> juft bölgan kataklar yiğindisini çiqaring.</td>
+<td><code>2 3 / 1 2 3 / 4 5 6</code> → <code>9</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">9</td>
+<td>Birinçi va oxirgi ustunni almaştirib matritsani çiqaring. c=1 da matritsa saqlanadi.</td>
+<td><code>2 3 / 1 2 3 / 4 5 6</code> → <code>3 2 1 / 6 5 4</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">10</td>
+<td>Barça kataklari noldan farqli satrlar sonini çiqaring.</td>
+<td><code>3 2 / 1 2 / 0 5 / -1 -3</code> → <code>2</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">11</td>
+<td>Kvadrat matritsaning asosiy diagonal yiğindisini çiqaring.</td>
+<td><code>2 2 / 5 8 / 3 -2</code> → <code>3</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">12</td>
+<td>Kvadrat matritsada ikkinçi diagonal elementlarini yuqoridan pastga bir satrda çiqaring.</td>
+<td><code>3 3 / 1 2 3 / 4 5 6 / 7 8 9</code> → <code>3 5 7</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">13</td>
+<td>Kvadrat matritsada asosiy diagonaldan qat’iy yuqoridagi juft qiymatlarni sanang.</td>
+<td><code>3 3 / 0 2 7 / 4 1 6 / 8 9 2</code> → <code>2</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">14</td>
+<td>Kvadrat matritsa asosiy diagonalga nisbatan simmetrik bölsa 1, aks holda 0.</td>
+<td><code>2 2 / 1 4 / 4 0</code> → <code>1</code></td>
+</tr>
+<tr>
+<td style="text-align: right;">15</td>
+<td>Har ustunning maksimumini bitta satrda çiqaring, barça sonlar manfiy ham bölişi mumkin.</td>
+<td><code>2 3 / -2 -9 -7 / -5 -1 -6</code> → <code>-2 -1 -6</code></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-7"><h2>7. Yeçimlarni tekşiriş va odatiy xatolar</h2>
+<p><em>3-jadval. Namunaviy dastur uçun sinovlar. / belgisi yangi satrni bildiradi.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Kiriş</th>
+<th>Kutiladigan çiqiş</th>
+<th>Tekşiriladigan xossa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>2 3 / 2 -1 4 / 7 0 3</code></td>
+<td><code>2 7 / -1 0 / 4 3</code></td>
+<td>Töğri törtburçak</td>
+</tr>
+<tr>
+<td><code>1 1 / -5</code></td>
+<td><code>-5</code></td>
+<td>Bitta katak</td>
+</tr>
+<tr>
+<td><code>3 1 / 8 / 0 / -2</code></td>
+<td><code>8 0 -2</code></td>
+<td>Ustundan bitta satr</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Ikkinçi indeksning yuqori çegarasi c. Kvadrat sinovda r bilan c adaşgani körinmasligi mumkin.</li>
+<li>Çegara yiğindisida burçakni ikki marta sanamang. Bitta satr yoki ustun uçun ham tekşiring.</li>
+<li>Eng katta yiğindini nolga tenglaş barça manfiy qiymatlarda notöğri indeks beradi.</li>
+</ul>
+<p>Variantingizda berilgan misol, bitta çegaraviy holat va özingiz tanlagan uçinçi holatni sinang. Har birida dasturni işga tuşirişdan oldin javobni qölda yozing. Uçinçi sinov qaysi xatoni körinadigan qilişini tuşuntiring.</p>
+</section><section id="section-8"><h2>8. Nazorat savollari va özini tekşiriş</h2>
+<p><strong>Oçiq savollar</strong></p>
+<ol>
+<li>Nega transponirlaş kvadrat bilan çeklanmaydi?</li>
+<li>Bitta ustunning yiğindisini qaysi indeks özgarişi beradi?</li>
+<li>Bir xil yiğindida birinçi indeksni saqlaşni qanday asoslaş mumkin?</li>
+<li>Nima uçun faqat 2×2 jadval ikkita çegarani ajrata olmaydi?</li>
+<li>1×1 matritsada diagonallar va taşqi çegara qanday kesişadi?</li>
+</ol>
+<p><strong>Qisqa test. Har bir savolda bitta töğri javob bor.</strong></p>
+<ol>
+<li>2×5 matritsa transponirlansa ölçam qaysi? A) 2×5 · B) 5×2 · C) 5×5</li>
+<li>3×4 da oxirgi katak? A) (2,3) · B) (3,4) · C) (3,2)</li>
+<li>Asosiy diagonaldagi şart? A) i&gt;j · B) i+j=0 · C) i=j</li>
+<li>1×1 matritsada neçta turli burçak katak bor? A) 4 · B) 1 · C) 2</li>
+</ol>
+</section><section id="section-9"><h2>9. Topşiriladigan natijalar va baholaş mezonlari</h2>
+<p>Hisobotda ism, guruh, sana va variant raqamini körsating. 4-bölim maşqlari, amaliy vaziyat va bitta variantni bajaring. Har ikkala yeçim uçun tahrirlanadigan .cpp fayli, kiriş-çiqiş tavsifi, algoritmni tanlaş sababi va sinov natijalarini topşiring. Kutiladigan va kuzatilgan çiqişni alohida yozing.</p>
+<p><em>4-jadval. Tavsiya etilgan baholaş mezonlari.</em></p>
+<div class="lab-table"><table>
+<thead>
+<tr>
+<th>Baholanadigan natija</th>
+<th style="text-align: right;">Ball</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ma’lumot va çegaralarni aniq tavsiflaş</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Satr va ustun böyiça töğri indekslaş</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Majburiy maşqlar va amaliy vaziyat</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Individual variantning töğri dasturi</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>Qölda tekşiriş, uçta sinov va izoh</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td><strong>Jami</strong></td>
+<td style="text-align: right;"><strong>10</strong></td>
+</tr>
+</tbody>
+</table></div>
+</section><section id="section-10"><h2>10. Özini tekşiriş uçun javoblar va körsatmalar</h2>
+<p><strong>Qisqa test javoblari</strong></p>
+<ol>
+<li><strong>B</strong>. Satr va ustun soni almaşadi.</li>
+<li><strong>A</strong>. Indekslar 0 dan.</li>
+<li><strong>C</strong>. Satr va ustun indekslari teng.</li>
+<li><strong>B</strong>. Barça burçaklar ayni katak.</li>
+</ol>
+<p><strong>Maşqlarga körsatmalar</strong></p>
+<ol>
+<li>Uçta satr ketma-ket <code>5</code>, <code>0</code>, <code>-1</code>.</li>
+<li>Yangi indeks (2,1), ya’ni uçinçi satrning ikkinçi elementi.</li>
+<li>Indeksi 2 bölgan oxirgi ustun çiqarilmaydi.</li>
+</ol>
+</section><section id="references"><h2>Foydalanilgan adabiyotlar</h2>
+<p><a id="ref-1"></a>[1] O. R. Yalğaşev va E. Ş. Mamayev, <em>Dasturlaş I, II-qism fanining öquv dasturi</em>. Samarqand, Şarof Raşidov nomidagi Samarqand davlat universiteti, 2026. 1-semestr, M11, A13.</p>
+<p><a id="ref-2"></a>[2] Т. А. Павловская, <em>C/C++. Программирование на языке высокого уровня</em>. Санкт-Петербург, Питер, 2003, гл. 1, с. 58–61. <a href="https://djvu.online/file/jqAgJiX1ZVMRQ">Muallifning darsligi</a>.</p>
+<p><a id="ref-3"></a>[3] R. Smith (muh.), <em>Working Draft, Standard for Programming Language C++</em>, ISO/IEC JTC1/SC22/WG21, N4659, 2017. <a href="https://timsong-cpp.github.io/cppwp/n4659/dcl.array">Arrays</a>.</p>
+</section><nav class="lab-neighbours" aria-label="Amaliy iş"><a href="../A12/index.html">← A12 · Bir ölçamli massivlar</a><a href="../A14/index.html">A14 · Çiziqli va binar qidiriş →</a></nav></article></div></main><footer><div class="wrap"><span>Dasturlaş I</span><a href="../index.html">Barça amaliy işlar</a></div></footer><button class="to-top" title="Yuqoriga" aria-label="Yuqoriga" hidden>↑</button></body></html>
